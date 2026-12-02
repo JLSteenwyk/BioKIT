@@ -35,6 +35,8 @@ contract tests.
 *1.1.5*: Updated dependency pinning to fix installation failures and moved supported
 Python versions to 3.11, 3.12, and 3.13 only.
 
+*Unreleased*: BioKIT now requires Python 3.12 or newer and is tested on Python 3.12–3.15.
+
 *1.1.24*: Added ``transition_transversion_ratio`` (alias: ``ti_tv``) command
 to calculate the transition/transversion ratio from a nucleotide
 alignment. Counts pairwise substitutions across all alignment columns;
