@@ -17,7 +17,7 @@ class CharacterFrequency(Text):
 
         if output_format == "tsv":
             for char, freq in char_freq.items():
-                print(f"{char}\t{round(freq/sum_of_chars, 4)}")
+                print(f"{char}\t{round(freq / sum_of_chars, 4)}")
             return
 
         rows = [
