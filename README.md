@@ -96,12 +96,12 @@ deactivate
 
 <br />
 
-To install via anaconda, execute the following command:
+To use BioKIT in a conda environment, create one with Python 3.12 or newer and install BioKIT with pip:
 ```shell
-conda install -c jlsteenwyk jlsteenwyk-biokit
+conda create -n biokit python=3.12
+conda activate biokit
+pip install jlsteenwyk-biokit
 ```
-Visit here for more information:
-https://anaconda.org/JLSteenwyk/jlsteenwyk-biokit
 
 <br />
 
