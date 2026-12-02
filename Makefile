@@ -2,7 +2,7 @@ PYTHON := $(if $(wildcard venv/bin/python),venv/bin/python,python3)
 
 ## Run alignment-based functions
 run.alignment_summary:
-	python3 -m biokit-runner alignment_summary ./tests/sample_files/simple.fa 
+	python3 -m biokit alignment_summary ./tests/sample_files/simple.fa 
 
 ## Install, develop, and testing make commands
 dev.setup:
