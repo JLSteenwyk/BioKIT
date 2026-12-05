@@ -35,6 +35,13 @@ contract tests.
 *1.1.5*: Updated dependency pinning to fix installation failures and moved supported
 Python versions to 3.11, 3.12, and 3.13 only.
 
+*1.3.0*: Added ``codon_usage`` (alias: ``cu``), a codon usage table with
+counts, frequency per thousand codons, fraction within each amino acid, and RSCU,
+pooled or per gene (``-g/--per-gene``). Added ``parity_rule_2_plot`` (aliases:
+``pr2``, ``pr2_plot``) for parity rule 2 analysis at four-fold degenerate sites.
+``effective_number_of_codons`` gains ``-r/--ratio``, which adds GC3s, the expected
+ENC, and the ENC ratio, and ``--ratio-plot``, which saves a histogram of the ratio.
+
 *1.2.0*: BioKIT now requires Python 3.12 or newer and is tested on Python 3.12–3.15.
 1.1.24 was not published to PyPI, so this release also brings
 ``transition_transversion_ratio`` (alias: ``ti_tv``) to PyPI.

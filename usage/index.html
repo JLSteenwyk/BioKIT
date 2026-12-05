@@ -71,9 +71,11 @@
 <li class="toctree-l3"><a class="reference internal" href="#gc-content-second-codon-position">GC content second codon position</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#gc-content-third-codon-position">GC content third codon position</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#gc-content-four-fold-degenerate-sites">GC content four-fold degenerate sites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#codon-usage-table">Codon usage table</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#effective-number-of-codons-enc">Effective number of codons (ENC)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#codon-adaptation-index-cai">Codon adaptation index (CAI)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#neutrality-plot">Neutrality plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#parity-rule-2-pr2-plot">Parity rule 2 (PR2) plot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#gene-wise-relative-synonymous-codon-usage-grscu">Gene-wise relative synonymous codon usage (gRSCU)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#relative-synonymous-codon-usage">Relative synonymous codon usage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#translate-sequence">Translate sequence</a></li>
@@ -557,6 +559,32 @@ divisible by three.</p>
 <div class="line"><br /></div>
 </div>
 </section>
+<section id="codon-usage-table">
+<h3>Codon usage table<a class="headerlink" href="#codon-usage-table" title="Link to this heading"></a></h3>
+<p>Function names: codon_usage; cu <br/>
+Command line interface: bk_codon_usage; bk_cu</p>
+<p>Create a codon usage table. For each codon, report the encoded
+amino acid, the count, the frequency per thousand codons, the
+fraction of the amino acid’s codons that it accounts for, and its
+relative synonymous codon usage (RSCU).</p>
+<p>By default, counts are pooled across all sequences. With
+<code class="docutils literal notranslate"><span class="pre">-g/--per-gene</span></code>, a table is reported for each sequence, with the
+gene identifier in the first column. Sequences whose length is not
+divisible by 3 are skipped, as are codons with ambiguous characters.
+Stop codons are reported with the amino acid <code class="docutils literal notranslate"><span class="pre">*</span></code>. Codons are
+written with U, matching <code class="docutils literal notranslate"><span class="pre">relative_synonymous_codon_usage</span></code>.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>codon_usage<span class="w"> </span>&lt;fasta&gt;<span class="w"> </span><span class="o">[</span>-g/--per-gene<span class="o">]</span><span class="w"> </span><span class="o">[</span>-tt/--translation_table<span class="w"> </span>&lt;code&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>-f/--format<span class="w"> </span>&lt;tsv<span class="p">|</span>json<span class="p">|</span>yaml&gt;<span class="o">]</span>
+</pre></div>
+</div>
+<p>Options: <br/>
+<em>&lt;fasta&gt;</em>: first argument after function name should be a CDS fasta file <br/>
+<em>-g/--per-gene</em>: report a codon usage table for each sequence <br/>
+<em>-tt/--translation_table</em>: code for the translation table to be used. Default: 1 (standard code) <br/>
+<em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</section>
 <section id="effective-number-of-codons-enc">
 <h3>Effective number of codons (ENC)<a class="headerlink" href="#effective-number-of-codons-enc" title="Link to this heading"></a></h3>
 <p>Function names: effective_number_of_codons; enc <br/>
@@ -572,7 +600,14 @@ vs. GC3 plot). With <code class="docutils literal notranslate"><span class="pre"
 gene plus the expected curve under mutation-only bias is saved
 as a PNG. The expected curve uses Wright’s formulation
 <code class="docutils literal notranslate"><span class="pre">ENC</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">+</span> <span class="pre">s</span> <span class="pre">+</span> <span class="pre">29</span> <span class="pre">/</span> <span class="pre">(s²</span> <span class="pre">+</span> <span class="pre">(1-s)²)</span></code> where s = GC3.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>effective_number_of_codons<span class="w"> </span>&lt;fasta&gt;<span class="w"> </span><span class="o">[</span>-tt/--translation_table<span class="w"> </span>&lt;code&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>-v/--verbose<span class="o">]</span><span class="w"> </span><span class="o">[</span>-p/--plot<span class="o">]</span><span class="w"> </span><span class="o">[</span>-o/--output<span class="w"> </span>&lt;file&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>-f/--format<span class="w"> </span>&lt;tsv<span class="p">|</span>json<span class="p">|</span>yaml&gt;<span class="o">]</span>
+<p>With <code class="docutils literal notranslate"><span class="pre">-r/--ratio</span></code>, three columns are added: GC3s (GC content at
+third positions of synonymous codons, which excludes stop codons and
+single-codon amino acids such as Met and Trp), the expected ENC given
+GC3s, and the ENC ratio, (expected − observed) / expected. Ratios near
+0 fit mutation bias alone; larger positive ratios suggest that other
+factors, such as selection, also shape codon usage.
+<code class="docutils literal notranslate"><span class="pre">--ratio-plot</span></code> saves a histogram of the ENC ratio.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>effective_number_of_codons<span class="w"> </span>&lt;fasta&gt;<span class="w"> </span><span class="o">[</span>-tt/--translation_table<span class="w"> </span>&lt;code&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>-v/--verbose<span class="o">]</span><span class="w"> </span><span class="o">[</span>-p/--plot<span class="o">]</span><span class="w"> </span><span class="o">[</span>-o/--output<span class="w"> </span>&lt;file&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>-r/--ratio<span class="o">]</span><span class="w"> </span><span class="o">[</span>--ratio-plot<span class="w"> </span><span class="o">[</span>&lt;file&gt;<span class="o">]]</span><span class="w"> </span><span class="o">[</span>-f/--format<span class="w"> </span>&lt;tsv<span class="p">|</span>json<span class="p">|</span>yaml&gt;<span class="o">]</span>
 </pre></div>
 </div>
 <p>Options: <br/>
@@ -581,6 +616,8 @@ as a PNG. The expected curve uses Wright’s formulation
 <em>-v/--verbose</em>: include per-gene GC3 alongside ENC <br/>
 <em>-p/--plot</em>: generate ENC vs. GC3 scatter with expected curve (saved as PNG) <br/>
 <em>-o/--output</em>: output file path for the plot (default: enc_plot.png) <br/>
+<em>-r/--ratio</em>: add GC3s, expected ENC, and ENC ratio columns <br/>
+<em>--ratio-plot</em>: save a histogram of the ENC ratio (default: enc_ratio_plot.png); implies <code class="docutils literal notranslate"><span class="pre">-r/--ratio</span></code> <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -640,6 +677,37 @@ plot with the regression line is saved as a PNG.</p>
 <em>-v/--verbose</em>: include per-gene GC12 and GC3 values <br/>
 <em>-p/--plot</em>: generate a scatter plot with the regression line (saved as PNG) <br/>
 <em>-o/--output</em>: output file path for the plot (default: neutrality_plot.png) <br/>
+<em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</section>
+<section id="parity-rule-2-pr2-plot">
+<h3>Parity rule 2 (PR2) plot<a class="headerlink" href="#parity-rule-2-pr2-plot" title="Link to this heading"></a></h3>
+<p>Function names: parity_rule_2_plot; pr2; pr2_plot <br/>
+Command line interface: bk_parity_rule_2_plot; bk_pr2; bk_pr2_plot</p>
+<p>Parity rule 2 analysis (Sueoka 1995). For each gene, calculate the
+AT-bias, A3/(A3+T3), and the GC-bias, G3/(G3+C3), at the third
+positions of four-fold degenerate codons. Without mutation or
+selection biases between the two DNA strands, both values are 0.5.
+Deviations from 0.5 indicate that mutation bias, selection, or both
+shape codon usage. PR2 plots are often read alongside the neutrality
+plot and the ENC vs. GC3 plot.</p>
+<p>Default output is the mean AT-bias and GC-bias across genes and the
+number of genes scored. With <code class="docutils literal notranslate"><span class="pre">-v/--verbose</span></code>, per-gene values and the
+number of four-fold degenerate sites are also included. Genes without
+both A/T and G/C at four-fold degenerate sites are listed but not
+scored. With <code class="docutils literal notranslate"><span class="pre">-p/--plot</span></code>, a scatter of AT-bias against GC-bias is
+saved as a PNG.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>parity_rule_2_plot<span class="w"> </span>&lt;fasta&gt;<span class="w"> </span><span class="o">[</span>-tt/--translation_table<span class="w"> </span>&lt;code&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>-v/--verbose<span class="o">]</span><span class="w"> </span><span class="o">[</span>-p/--plot<span class="o">]</span><span class="w"> </span><span class="o">[</span>-o/--output<span class="w"> </span>&lt;file&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>-f/--format<span class="w"> </span>&lt;tsv<span class="p">|</span>json<span class="p">|</span>yaml&gt;<span class="o">]</span>
+</pre></div>
+</div>
+<p>Options: <br/>
+<em>&lt;fasta&gt;</em>: first argument after function name should be a CDS fasta file <br/>
+<em>-tt/--translation_table</em>: code for the translation table to be used. Default: 1 (standard code) <br/>
+<em>-v/--verbose</em>: include per-gene AT-bias, GC-bias, and four-fold degenerate site counts <br/>
+<em>-p/--plot</em>: generate a scatter plot of AT-bias against GC-bias (saved as PNG) <br/>
+<em>-o/--output</em>: output file path for the plot (default: pr2_plot.png) <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
 <div class="line-block">
 <div class="line"><br /></div>
