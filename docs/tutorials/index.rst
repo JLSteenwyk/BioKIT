@@ -10,15 +10,14 @@ provides a step-by-step outline for how to conduct some of these analyses.
 
 1. summarize genome assembly metrics,
 2. summarize multiple sequence alignment properties,
-3. calculate relative synonymous codon usage (RSCU), and 
-4. calculate a novel metric for estimating codon optimization, gene-wise RSCU (or gw-RSCU). 
+3. calculate relative synonymous codon usage (RSCU),
+4. calculate a novel metric for estimating codon optimization, gene-wise RSCU (or gw-RSCU), and
+5. examine what shapes codon usage bias with a codon usage table, ENC, and PR2.
 
 |
 
 1. Summarize genome assembly metrics
 ####################################
-
-^^^^^
 
 BioKIT implements numerous functions that can be used to evaluate diverse properties of a genome assembly.
 
@@ -63,8 +62,6 @@ calculate N50 of the genome assembly using the following command:
 
 2. Summarize multiple sequence alignment properties
 ###################################################
-
-^^^^^
 
 The properties of multiple sequence alignments are commonly reported in studies. To
 demonstrate how to calculate diverse properties of multiple sequence alignments, we
@@ -112,8 +109,6 @@ the number of constant sites can be calculated using the following command:
 
 3. Calculate relative synonymous codon usage bias
 #################################################
-
-^^^^^
 
 Patterns of codon usage can be examined to reveal biases favoring some codons over others.
 In this section, we will calculate patterns of relative synonymous codon usage (RSCU) among
@@ -204,8 +199,6 @@ over represented codon and CGG is the most under represented codon.
 4. Estimating codon optimization
 ################################
 
-^^^^^
-
 Estimates of codon optimization can be used to identify genes that are expressed at 
 high levels and are important for organismal ecology. Here, we will calculate gw-RSCU,
 a measure of codon optimization, in the coding sequences of *Saccharomyces cerevisiae*,
@@ -237,6 +230,104 @@ gene identifier, the second, third, and fourth columns are the mean, median, and
 standard deviation of RSCU values observed in the gene. Our analyses demonstrate
 that the mean gw-RSCU performs best to examine codon optimization. These metrics
 can also be used to examine gene-wise codon usage biases.
+
+|
+
+5. Examine what shapes codon usage bias
+#######################################
+
+Codon usage bias reflects both mutation bias and selection. This section uses the
+same *Saccharomyces cerevisiae* coding sequences to build a codon usage table,
+compare each gene's effective number of codons (ENC) with the value expected
+from mutation bias alone, and test parity rule 2 (PR2).
+
+.. centered::
+   Download test data:
+   :download:`GCA_000146045.2_R64_cds_from_genomic.fna</data/GCA_000146045.2_R64_cds_from_genomic.fna>`
+
+**Codon usage table**
+
+To count every codon across all genes, use the following command:
+
+.. code-block:: shell
+
+   biokit codon_usage GCA_000146045.2_R64_cds_from_genomic.fna
+
+   codon   amino_acid  count   per_thousand  fraction  rscu
+   UAA     *           2849    0.9713        0.474     1.4221
+   UAG     *           1382    0.4712        0.23      0.6899
+   UGA     *           1779    0.6065        0.296     0.888
+   GCA     A           47732   16.2731       0.2966    1.1865
+   GCC     A           35608   12.1397       0.2213    0.8851
+   GCG     A           18151   6.1882        0.1128    0.4512
+   GCU     A           59432   20.262        0.3693    1.4773
+   ...     ...         ...     ...           ...       ...
+
+Here, only the first seven codons are shown. Each row gives the codon count, its
+frequency per thousand codons, its fraction among codons for the same amino acid,
+and RSCU. For example, AGA encodes 47% of arginines, while CGG encodes 4%.
+Use ``-g/--per-gene`` to report one table per gene.
+
+**Effective number of codons**
+
+ENC ranges from 20, when one codon is used per amino acid, to 61, when all
+synonymous codons are used equally. Even without selection, GC content at
+synonymous third positions (GC3s) lowers the expected ENC. ``-r/--ratio``
+reports GC3s, the expected ENC (Wright 1990), and the ENC ratio,
+(expected − observed) / expected:
+
+.. code-block:: shell
+
+   biokit enc GCA_000146045.2_R64_cds_from_genomic.fna -r
+
+   lcl|BK006935.2_cds_DAA06918.1_1 27.8242  0.5043  60.5     0.5401
+   lcl|BK006935.2_cds_DAA06919.1_2 59.5904  0.4324  59.3923  -0.0033
+   lcl|BK006935.2_cds_DAA06920.1_3 45.5943  0.2911  51.6694  0.1176
+   lcl|BK006935.2_cds_DAA06921.1_4 61.0     0.352   55.6796  -0.0956
+   lcl|BK006935.2_cds_DAA06922.1_5 56.263   0.3577  56.0132  -0.0045
+   ...                             ...      ...     ...      ...
+
+The columns are the gene identifier, ENC, GC3s, expected ENC, and the ENC ratio.
+Ratios near 0 fit mutation bias alone. Across the 5,972 genes with an ENC, the
+mean ratio is 0.10, and 848 genes have ratios above 0.2, which suggests selection
+on codon usage in a subset of genes. ENC is reported as None for 31 short genes
+that lack amino acids from a degeneracy class. ``--ratio-plot`` saves a histogram
+of the ratios.
+
+To plot ENC against GC3s with the expected curve, use ``-p/--plot``:
+
+.. code-block:: shell
+
+   biokit enc GCA_000146045.2_R64_cds_from_genomic.fna -p -o enc_plot.png
+
+.. image:: ../_static/img/tutorial_enc_plot.png
+   :width: 70%
+   :align: center
+
+Most genes fall on or just below the curve. Genes far below it use fewer codons
+than GC3s alone predicts.
+
+**Parity rule 2**
+
+Without mutation or selection bias between the two DNA strands, A and T, and G
+and C, are used equally at four-fold degenerate sites (Sueoka 1995). To test this,
+use the following command:
+
+.. code-block:: shell
+
+   biokit pr2 GCA_000146045.2_R64_cds_from_genomic.fna -p -o pr2_plot.png
+
+   0.4435  mean_AT_bias
+   0.4262  mean_GC_bias
+   6003    n
+
+.. image:: ../_static/img/tutorial_pr2_plot.png
+   :width: 70%
+   :align: center
+
+Both means fall below 0.5, so yeast genes favor T over A and C over G at
+four-fold degenerate sites. Use ``-v/--verbose`` to report AT-bias and GC-bias
+for each gene.
 
 |
 
