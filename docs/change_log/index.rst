@@ -35,7 +35,7 @@ contract tests.
 *1.1.5*: Updated dependency pinning to fix installation failures and moved supported
 Python versions to 3.11, 3.12, and 3.13 only.
 
-*Unreleased*: Added ``codon_usage`` (alias: ``cu``), a codon usage table with
+*1.3.0*: Added ``codon_usage`` (alias: ``cu``), a codon usage table with
 counts, frequency per thousand codons, fraction within each amino acid, and RSCU,
 pooled or per gene (``-g/--per-gene``). Added ``parity_rule_2_plot`` (aliases:
 ``pr2``, ``pr2_plot``) for parity rule 2 analysis at four-fold degenerate sites.
