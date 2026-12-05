@@ -159,8 +159,13 @@ class Biokit(object):
                     - calculate the GC content of four-fold degenerate
                       sites among coding sequences
 
+                codon_usage (alias: cu)
+                    - codon usage table with counts, frequency per
+                      thousand, fraction, and RSCU, pooled or per gene
+
                 effective_number_of_codons (alias: enc)
-                    - Wright's (1990) ENC for each coding sequence
+                    - Wright's (1990) ENC for each coding sequence,
+                      optionally with the ENC ratio
 
                 codon_adaptation_index (alias: cai)
                     - Sharp & Li (1987) CAI for each coding sequence
@@ -169,6 +174,10 @@ class Biokit(object):
                 neutrality_plot
                     - GC12 vs. GC3 regression to diagnose mutation
                       vs. selection pressure on codon usage
+
+                parity_rule_2_plot (alias: pr2, pr2_plot)
+                    - parity rule 2 (PR2) analysis of A/T and G/C
+                      balance at four-fold degenerate sites
 
                 gene_wise_relative_synonymous_codon_usage (alias: gene_wise_rscu; gw_rscu; grscu)
                     - calculates relative synonymous codon usage
@@ -363,7 +372,10 @@ class Biokit(object):
             "gc2": self.gc_content_second_position,
             "gc3": self.gc_content_third_position,
             "gc4": self.gc_content_four_fold_degenerate_sites,
+            "cu": self.codon_usage,
             "enc": self.effective_number_of_codons,
+            "pr2": self.parity_rule_2_plot,
+            "pr2_plot": self.parity_rule_2_plot,
             "cai": self.codon_adaptation_index,
             "gene_wise_rscu": self.gene_wise_relative_synonymous_codon_usage,
             "gw_rscu": self.gene_wise_relative_synonymous_codon_usage,
@@ -1119,6 +1131,78 @@ class Biokit(object):
         )
 
     @staticmethod
+    def codon_usage(argv):
+        parser = ArgumentParser(
+            **PARSER_KWARGS,
+            description=textwrap.dedent(
+                f"""\
+                {help_header}
+
+                Create a codon usage table. For each codon, report
+                the encoded amino acid, the count, the frequency per
+                thousand codons, the fraction of the amino acid's
+                codons that it accounts for, and its relative
+                synonymous codon usage (RSCU).
+
+                By default, counts are pooled across all sequences.
+                With -g/--per-gene, a table is reported for each
+                sequence, with the gene identifier in the first
+                column.
+
+                Sequences whose length is not divisible by 3 are
+                skipped, as are codons with ambiguous characters.
+                Stop codons are reported with the amino acid "*".
+                Custom genetic codes can be used as input and should
+                be formatted with the codon in the first column and the
+                resulting amino acid in the second column.
+
+                Aliases:
+                  codon_usage, cu
+                Command line interfaces:
+                  bk_codon_usage, bk_cu
+
+                Usage:
+                biokit codon_usage <fasta> [-g/--per-gene]
+                [-tt/--translation_table <code>]
+                [-f/--format <tsv|json|yaml>]
+
+                Options
+                =====================================================
+                <fasta>                     first argument after
+                                            function name should be
+                                            a CDS fasta file
+
+                -g, --per-gene              report a codon usage table
+                                            for each sequence
+
+                -tt/--translation_table     Code for the translation table
+                                            to be used. Default: 1, which
+                                            is the standard code.
+
+                -f/--format                 output format
+                                            (tsv, json, yaml)
+                                            Default: tsv
+
+                {translation_table_codes}
+                """  # noqa
+            ),
+        )
+        parser.add_argument("fasta", type=str, help=SUPPRESS)
+        parser.add_argument(
+            "-g", "--per-gene", "--per_gene", dest="per_gene",
+            action="store_true", required=False, help=SUPPRESS,
+        )
+        parser.add_argument(
+            "-tt", "--translation_table", type=str, required=False, help=SUPPRESS
+        )
+        parser.add_argument(
+            "-f", "--format", type=str, required=False,
+            choices=["tsv", "json", "yaml"], help=SUPPRESS,
+        )
+        args = parser.parse_args(argv)
+        _run_service("coding_sequences.codon_usage", "CodonUsage", args)
+
+    @staticmethod
     def effective_number_of_codons(argv):
         parser = ArgumentParser(
             **PARSER_KWARGS,
@@ -1140,6 +1224,15 @@ class Biokit(object):
                 plus the expected curve under mutation-only bias is
                 saved as a PNG.
 
+                With -r/--ratio, three columns are added: GC3s (GC
+                content at third positions of synonymous codons),
+                the expected ENC under mutation-only bias given
+                GC3s, and the ENC ratio, (expected - observed) /
+                expected. Ratios near 0 fit mutation bias alone;
+                larger positive ratios suggest additional factors,
+                such as selection, shaping codon usage.
+                --ratio-plot saves a histogram of the ENC ratio.
+
                 Aliases:
                   effective_number_of_codons, enc
                 Command line interfaces:
@@ -1149,6 +1242,7 @@ class Biokit(object):
                 biokit effective_number_of_codons <fasta>
                 [-tt/--translation_table <code>]
                 [-v/--verbose] [-p/--plot] [-o/--output <file>]
+                [-r/--ratio] [--ratio-plot [<file>]]
                 [-f/--format <tsv|json|yaml>]
 
                 Options
@@ -1174,6 +1268,14 @@ class Biokit(object):
                 -o, --output                output file path for the
                                             plot (default: enc_plot.png)
 
+                -r, --ratio                 add GC3s, expected ENC, and
+                                            ENC ratio columns
+
+                --ratio-plot [<file>]       save a histogram of the ENC
+                                            ratio (default:
+                                            enc_ratio_plot.png); implies
+                                            -r/--ratio
+
                 -f/--format                 output format
                                             (tsv, json, yaml)
                                             Default: tsv
@@ -1196,6 +1298,13 @@ class Biokit(object):
         parser.add_argument(
             "-f", "--format", type=str, required=False,
             choices=["tsv", "json", "yaml"], help=SUPPRESS,
+        )
+        parser.add_argument(
+            "-r", "--ratio", action="store_true", required=False, help=SUPPRESS
+        )
+        parser.add_argument(
+            "--ratio-plot", "--ratio_plot", dest="ratio_plot", nargs="?",
+            const="enc_ratio_plot.png", default=None, required=False, help=SUPPRESS,
         )
         args = parser.parse_args(argv)
         _run_service(
@@ -1354,6 +1463,94 @@ class Biokit(object):
         )
         args = parser.parse_args(argv)
         _run_service("coding_sequences.neutrality_plot", "NeutralityPlot", args)
+
+    @staticmethod
+    def parity_rule_2_plot(argv):
+        parser = ArgumentParser(
+            **PARSER_KWARGS,
+            description=textwrap.dedent(
+                f"""\
+                {help_header}
+
+                Parity rule 2 (PR2) analysis (Sueoka 1995). For each
+                gene, calculate the AT-bias, A3/(A3+T3), and the
+                GC-bias, G3/(G3+C3), at the third positions of
+                four-fold degenerate codons. Without mutation or
+                selection biases between the two DNA strands, both
+                values are 0.5. Deviations from 0.5 indicate that
+                mutation bias, selection, or both shape codon usage.
+
+                Default output is the mean AT-bias and GC-bias
+                across genes and the number of genes scored. With
+                -v/--verbose, per-gene values and the number of
+                four-fold degenerate sites are also included. With
+                -p/--plot, a scatter of AT-bias against GC-bias is
+                saved as a PNG.
+
+                Sequences whose length is not divisible by 3 are
+                skipped. Genes without both A/T and G/C at four-fold
+                degenerate sites are listed with -v/--verbose but
+                are not scored.
+
+                Aliases:
+                  parity_rule_2_plot, pr2, pr2_plot
+                Command line interfaces:
+                  bk_parity_rule_2_plot, bk_pr2, bk_pr2_plot
+
+                Usage:
+                biokit parity_rule_2_plot <fasta>
+                [-tt/--translation_table <code>] [-v/--verbose]
+                [-p/--plot] [-o/--output <file>]
+                [-f/--format <tsv|json|yaml>]
+
+                Options
+                =====================================================
+                <fasta>                     first argument after
+                                            function name should be
+                                            a CDS fasta file
+
+                -tt/--translation_table     Code for the translation table
+                                            to be used. Default: 1, which
+                                            is the standard code.
+
+                -v, --verbose               include per-gene AT-bias,
+                                            GC-bias, and four-fold
+                                            degenerate site counts
+
+                -p, --plot                  generate a scatter plot of
+                                            AT-bias against GC-bias
+                                            (saved as PNG)
+
+                -o, --output                output file path for the
+                                            plot (default: pr2_plot.png)
+
+                -f/--format                 output format
+                                            (tsv, json, yaml)
+                                            Default: tsv
+
+                {translation_table_codes}
+                """  # noqa
+            ),
+        )
+        parser.add_argument("fasta", type=str, help=SUPPRESS)
+        parser.add_argument(
+            "-tt", "--translation_table", type=str, required=False, help=SUPPRESS
+        )
+        parser.add_argument(
+            "-v", "--verbose", action="store_true", required=False, help=SUPPRESS
+        )
+        parser.add_argument(
+            "-p", "--plot", action="store_true", required=False, help=SUPPRESS
+        )
+        parser.add_argument(
+            "-o", "--output", type=str, required=False, help=SUPPRESS
+        )
+        parser.add_argument(
+            "-f", "--format", type=str, required=False,
+            choices=["tsv", "json", "yaml"], help=SUPPRESS,
+        )
+        args = parser.parse_args(argv)
+        _run_service("coding_sequences.parity_rule_2_plot", "ParityRule2Plot", args)
 
     @staticmethod
     def gene_wise_relative_synonymous_codon_usage(argv):
@@ -3649,6 +3846,14 @@ def gc_content_four_fold_degenerate_sites(argv=None):
 
 def neutrality_plot(argv=None):
     Biokit.neutrality_plot(sys.argv[1:])
+
+
+def parity_rule_2_plot(argv=None):
+    Biokit.parity_rule_2_plot(sys.argv[1:])
+
+
+def codon_usage(argv=None):
+    Biokit.codon_usage(sys.argv[1:])
 
 
 def effective_number_of_codons(argv=None):

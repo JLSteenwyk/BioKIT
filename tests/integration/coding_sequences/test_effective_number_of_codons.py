@@ -65,3 +65,22 @@ class TestEffectiveNumberOfCodons(object):
             Biokit()
         assert os.path.exists(out_path)
         assert os.path.getsize(out_path) > 0
+
+
+@pytest.mark.integration
+class TestEffectiveNumberOfCodonsRatio(object):
+    SAMPLE = f"{Path(__file__).parent.parent.parent}/sample_files/GCF_000146045.2_R64_cds_from_genomic.small.fna"
+
+    def test_ratio_columns(self, capsys):
+        with patch.object(sys, "argv", ["biokit", "enc", self.SAMPLE, "-r"]):
+            Biokit()
+        lines = capsys.readouterr().out.strip().split("\n")
+        assert lines[0] == "lcl|NC_001133.9_cds_NP_009332.1_1\t27.5804\t0.5043\t60.5\t0.5441"
+
+    def test_ratio_plot(self, capsys, tmp_path):
+        out_path = str(tmp_path / "ratio.png")
+        with patch.object(sys, "argv", ["biokit", "enc", self.SAMPLE, "--ratio-plot", out_path, "-f", "json"]):
+            Biokit()
+        data = json.loads(capsys.readouterr().out)
+        assert set(data[0]) == {"gene_id", "ENC", "GC3s", "ENC_expected", "ENC_ratio"}
+        assert os.path.getsize(out_path) > 0

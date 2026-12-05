@@ -3,6 +3,7 @@ from typing import Any
 
 __all__ = [
     "CodonAdaptationIndex",
+    "CodonUsage",
     "EffectiveNumberOfCodons",
     "GCContentFirstPosition",
     "GCContentFourFoldDegenerateSites",
@@ -10,12 +11,14 @@ __all__ = [
     "GCContentThirdPosition",
     "GeneWiseRelativeSynonymousCodonUsage",
     "NeutralityPlot",
+    "ParityRule2Plot",
     "RelativeSynonymousCodonUsage",
     "TranslateSequence",
 ]
 
 _LAZY_IMPORTS = {
     "CodonAdaptationIndex": ".codon_adaptation_index",
+    "CodonUsage": ".codon_usage",
     "EffectiveNumberOfCodons": ".effective_number_of_codons",
     "GCContentFirstPosition": ".gc_content_first_position",
     "GCContentFourFoldDegenerateSites": ".gc_content_four_fold_degenerate_sites",
@@ -23,6 +26,7 @@ _LAZY_IMPORTS = {
     "GCContentThirdPosition": ".gc_content_third_position",
     "GeneWiseRelativeSynonymousCodonUsage": ".gene_wise_relative_synonymous_codon_usage",
     "NeutralityPlot": ".neutrality_plot",
+    "ParityRule2Plot": ".parity_rule_2_plot",
     "RelativeSynonymousCodonUsage": ".relative_synonymous_codon_usage",
     "TranslateSequence": ".translate_sequence",
 }

@@ -137,3 +137,54 @@ def test_enc_expected_curve_at_known_points():
     assert abs(EffectiveNumberOfCodons._expected_enc(0.5) - 60.5) < 0.01
     assert abs(EffectiveNumberOfCodons._expected_enc(0.0) - 31.0) < 0.01
     assert abs(EffectiveNumberOfCodons._expected_enc(1.0) - 32.0) < 0.01
+
+
+def _ratio_args(fasta, ratio=False, ratio_plot=None, verbose=False, format=None):
+    args = _args(fasta, verbose=verbose, format=format)
+    args.ratio = ratio
+    args.ratio_plot = ratio_plot
+    return args
+
+
+def test_enc_ratio_columns_and_values(tmp_path, capsys):
+    # Third positions of synonymous codons: GCT, GCC, GCA, GCG (Ala x2 each)
+    # and AAA, AAG (Lys x2 each) -> GC3s = 6/12 = 0.5; ATG (Met) and TGG
+    # (Trp) are single-codon amino acids and excluded from GC3s.
+    seq = ("GCTGCCGCAGCGAAAAAG" * 2) + "ATGTGG"
+    fa = _write_cds(tmp_path, [("g1", seq)])
+    EffectiveNumberOfCodons(_ratio_args(fa, ratio=True, format="json")).run()
+    row = json.loads(capsys.readouterr().out)[0]
+    assert list(row) == ["gene_id", "ENC", "GC3s", "ENC_expected", "ENC_ratio"]
+    assert row["GC3s"] == 0.5
+    # Wright (1990): 2 + s + 29 / (s^2 + (1 - s)^2) = 2.5 + 58, capped at 61
+    assert row["ENC_expected"] == 60.5
+    assert row["ENC_ratio"] == round((60.5 - row["ENC"]) / 60.5, 4)
+
+
+def test_enc_ratio_with_verbose_keeps_gc3(tmp_path, capsys):
+    fa = _write_cds(tmp_path, [("g1", "GCTGCCGCAGCGATG")])
+    EffectiveNumberOfCodons(_ratio_args(fa, ratio=True, verbose=True)).run()
+    fields = capsys.readouterr().out.strip().split("\t")
+    assert len(fields) == 6
+    # GC3 counts Met; GC3s does not
+    gc3, gc3s = float(fields[2]), float(fields[3])
+    assert gc3 == 0.6
+    assert gc3s == 0.5
+
+
+def test_enc_default_output_unchanged_without_ratio(tmp_path, capsys):
+    fa = _write_cds(tmp_path, [("g1", "GCTGCCGCAGCGATG")])
+    EffectiveNumberOfCodons(_ratio_args(fa)).run()
+    assert len(capsys.readouterr().out.strip().split("\t")) == 2
+
+
+def test_enc_ratio_plot_implies_ratio(tmp_path, capsys):
+    fa = _write_cds(tmp_path, [
+        ("g1", "GCTGCCGCAGCGAAAAAG" * 3),
+        ("g2", "GCTGCTGCTGCTAAAAAA" * 3),
+    ])
+    out_path = str(tmp_path / "ratio.png")
+    EffectiveNumberOfCodons(_ratio_args(fa, ratio_plot=out_path)).run()
+    lines = capsys.readouterr().out.strip().split("\n")
+    assert all(len(line.split("\t")) == 5 for line in lines)
+    assert os.path.getsize(out_path) > 0

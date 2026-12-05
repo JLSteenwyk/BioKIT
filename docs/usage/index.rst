@@ -447,6 +447,35 @@ Options: |br|
 
 |
 
+Codon usage table
+#################
+Function names: codon_usage; cu |br|
+Command line interface: bk_codon_usage; bk_cu
+
+Create a codon usage table. For each codon, report the encoded
+amino acid, the count, the frequency per thousand codons, the
+fraction of the amino acid's codons that it accounts for, and its
+relative synonymous codon usage (RSCU).
+
+By default, counts are pooled across all sequences. With
+``-g/--per-gene``, a table is reported for each sequence, with the
+gene identifier in the first column. Sequences whose length is not
+divisible by 3 are skipped, as are codons with ambiguous characters.
+Stop codons are reported with the amino acid ``*``. Codons are
+written with U, matching ``relative_synonymous_codon_usage``.
+
+.. code-block:: shell
+
+   biokit codon_usage <fasta> [-g/--per-gene] [-tt/--translation_table <code>] [-f/--format <tsv|json|yaml>]
+
+Options: |br|
+*<fasta>*: first argument after function name should be a CDS fasta file |br|
+*-g/\-\-per-gene*: report a codon usage table for each sequence |br|
+*-tt/\-\-translation_table*: code for the translation table to be used. Default: 1 (standard code) |br|
+*-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
+
+|
+
 Effective number of codons (ENC)
 ################################
 Function names: effective_number_of_codons; enc |br|
@@ -466,9 +495,17 @@ gene plus the expected curve under mutation-only bias is saved
 as a PNG. The expected curve uses Wright's formulation
 ``ENC = 2 + s + 29 / (s² + (1-s)²)`` where s = GC3.
 
+With ``-r/--ratio``, three columns are added: GC3s (GC content at
+third positions of synonymous codons, which excludes stop codons and
+single-codon amino acids such as Met and Trp), the expected ENC given
+GC3s, and the ENC ratio, (expected − observed) / expected. Ratios near
+0 fit mutation bias alone; larger positive ratios suggest that other
+factors, such as selection, also shape codon usage.
+``--ratio-plot`` saves a histogram of the ENC ratio.
+
 .. code-block:: shell
 
-   biokit effective_number_of_codons <fasta> [-tt/--translation_table <code>] [-v/--verbose] [-p/--plot] [-o/--output <file>] [-f/--format <tsv|json|yaml>]
+   biokit effective_number_of_codons <fasta> [-tt/--translation_table <code>] [-v/--verbose] [-p/--plot] [-o/--output <file>] [-r/--ratio] [--ratio-plot [<file>]] [-f/--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a CDS fasta file |br|
@@ -476,6 +513,8 @@ Options: |br|
 *-v/\-\-verbose*: include per-gene GC3 alongside ENC |br|
 *-p/\-\-plot*: generate ENC vs. GC3 scatter with expected curve (saved as PNG) |br|
 *-o/\-\-output*: output file path for the plot (default: enc_plot.png) |br|
+*-r/\-\-ratio*: add GC3s, expected ENC, and ENC ratio columns |br|
+*\-\-ratio-plot*: save a histogram of the ENC ratio (default: enc_ratio_plot.png); implies ``-r/--ratio`` |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
 |
@@ -542,6 +581,40 @@ Options: |br|
 *-v/\-\-verbose*: include per-gene GC12 and GC3 values |br|
 *-p/\-\-plot*: generate a scatter plot with the regression line (saved as PNG) |br|
 *-o/\-\-output*: output file path for the plot (default: neutrality_plot.png) |br|
+*-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
+
+|
+
+Parity rule 2 (PR2) plot
+########################
+Function names: parity_rule_2_plot; pr2; pr2_plot |br|
+Command line interface: bk_parity_rule_2_plot; bk_pr2; bk_pr2_plot
+
+Parity rule 2 analysis (Sueoka 1995). For each gene, calculate the
+AT-bias, A3/(A3+T3), and the GC-bias, G3/(G3+C3), at the third
+positions of four-fold degenerate codons. Without mutation or
+selection biases between the two DNA strands, both values are 0.5.
+Deviations from 0.5 indicate that mutation bias, selection, or both
+shape codon usage. PR2 plots are often read alongside the neutrality
+plot and the ENC vs. GC3 plot.
+
+Default output is the mean AT-bias and GC-bias across genes and the
+number of genes scored. With ``-v/--verbose``, per-gene values and the
+number of four-fold degenerate sites are also included. Genes without
+both A/T and G/C at four-fold degenerate sites are listed but not
+scored. With ``-p/--plot``, a scatter of AT-bias against GC-bias is
+saved as a PNG.
+
+.. code-block:: shell
+
+   biokit parity_rule_2_plot <fasta> [-tt/--translation_table <code>] [-v/--verbose] [-p/--plot] [-o/--output <file>] [-f/--format <tsv|json|yaml>]
+
+Options: |br|
+*<fasta>*: first argument after function name should be a CDS fasta file |br|
+*-tt/\-\-translation_table*: code for the translation table to be used. Default: 1 (standard code) |br|
+*-v/\-\-verbose*: include per-gene AT-bias, GC-bias, and four-fold degenerate site counts |br|
+*-p/\-\-plot*: generate a scatter plot of AT-bias against GC-bias (saved as PNG) |br|
+*-o/\-\-output*: output file path for the plot (default: pr2_plot.png) |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
 |
