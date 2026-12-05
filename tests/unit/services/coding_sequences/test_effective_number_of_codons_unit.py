@@ -27,11 +27,34 @@ def _write_cds(tmp_path, seqs):
     return str(fa)
 
 
+# One codon per amino acid in the standard code, ending in G/C or in A/T.
+# Each set covers every degeneracy class: 2-fold (9 aa), 3-fold (Ile),
+# 4-fold (5 aa) and 6-fold (Leu, Ser, Arg), plus Met and Trp.
+GC_ENDING = {
+    "F": "TTC", "Y": "TAC", "H": "CAC", "Q": "CAG", "N": "AAC", "K": "AAG",
+    "D": "GAC", "E": "GAG", "C": "TGC", "I": "ATC", "V": "GTG", "P": "CCG",
+    "T": "ACC", "A": "GCG", "G": "GGG", "L": "CTG", "S": "TCC", "R": "CGG",
+}
+AT_ENDING = {
+    "F": "TTT", "Y": "TAT", "H": "CAT", "Q": "CAA", "N": "AAT", "K": "AAA",
+    "D": "GAT", "E": "GAA", "C": "TGT", "I": "ATT", "V": "GTT", "P": "CCT",
+    "T": "ACT", "A": "GCT", "G": "GGT", "L": "TTA", "S": "TCT", "R": "CGT",
+}
+TWO_FOLD = "FYHQNKDEC"
+FOUR_FOLD = "VPTAG"
+SIX_FOLD = "LSR"
+
+
+def _gene(aas, codon_sets, copies=2):
+    """Each amino acid in ``aas`` encoded ``copies`` times by each codon set."""
+    return "ATGTGG" + "".join(
+        codons[aa] * copies for aa in aas for codons in codon_sets
+    )
+
+
 def test_enc_minimum_for_extreme_bias(tmp_path, capsys):
-    # Met (1 codon) + Ala (use one of 4 Ala codons exclusively)
-    # ENC should be 20: 2 singleton AAs + 18/(F=1)... but only 2 AAs are used.
-    # Wright's formula gives the theoretical minimum of 20.
-    seq = ("ATG" * 50) + ("GCT" * 50)
+    # One codon per amino acid: every F is 1, so ENC = 2 + 9 + 1 + 5 + 3 = 20.
+    seq = _gene(GC_ENDING, [GC_ENDING], copies=5)
     fa = _write_cds(tmp_path, [("biased", seq)])
     EffectiveNumberOfCodons(_args(fa)).run()
     line = capsys.readouterr().out.strip()
@@ -40,16 +63,89 @@ def test_enc_minimum_for_extreme_bias(tmp_path, capsys):
     assert float(enc) == 20.0
 
 
-def test_enc_maximum_for_balanced_six_codon_family(tmp_path, capsys):
-    # All 6 Leu codons used equally → F_6 = 1/6 → ENC = 61
-    seq = ""
-    for codon in ("CTT", "CTC", "CTA", "CTG", "TTA", "TTG"):
-        seq += codon * 10
+def test_enc_maximum_when_every_codon_used_equally(tmp_path, capsys):
+    # Equal use of every codon gives F slightly below 1/k, so the sum
+    # exceeds 61 and is capped at the number of sense codons.
+    from biokit.services.coding_sequences.base import CodingSequence
+
+    table = CodingSequence().read_translation_table("1")
+    seq = "".join(
+        codon.replace("U", "T") * 10 for codon, aa in table.items() if aa != "*"
+    )
     fa = _write_cds(tmp_path, [("balanced", seq)])
     EffectiveNumberOfCodons(_args(fa)).run()
     line = capsys.readouterr().out.strip()
     _, enc = line.split("\t")
     assert float(enc) == 61.0
+
+
+def test_enc_cap_follows_translation_table(tmp_path, capsys):
+    # In code 4, UGA encodes Trp, so there are 62 sense codons.
+    from biokit.services.coding_sequences.base import CodingSequence
+
+    table = CodingSequence().read_translation_table("4")
+    seq = "".join(
+        codon.replace("U", "T") * 10 for codon, aa in table.items() if aa != "*"
+    )
+    fa = _write_cds(tmp_path, [("balanced", seq)])
+    EffectiveNumberOfCodons(_args(fa, translation_table="4")).run()
+    _, enc = capsys.readouterr().out.strip().split("\t")
+    assert float(enc) == 62.0
+
+
+def test_enc_two_codons_used_equally(tmp_path, capsys):
+    # Each amino acid: two codons, twice each (n = 4) -> F = (4 * 0.5 - 1) / 3
+    # = 1/3, so ENC = 2 + 9 * 3 + 3 + 5 * 3 + 3 * 3 = 56.
+    seq = _gene(GC_ENDING, [GC_ENDING, AT_ENDING])
+    fa = _write_cds(tmp_path, [("g1", seq)])
+    EffectiveNumberOfCodons(_args(fa)).run()
+    _, enc = capsys.readouterr().out.strip().split("\t")
+    assert float(enc) == 56.0
+
+
+def test_enc_ignores_amino_acids_seen_once(tmp_path, capsys):
+    # Same gene as above, but Cys appears once. F is undefined for n = 1,
+    # so Cys is left out of the two-fold average and ENC stays 56.
+    aas = [aa for aa in GC_ENDING if aa != "C"]
+    seq = _gene(aas, [GC_ENDING, AT_ENDING]) + "TGC"
+    fa = _write_cds(tmp_path, [("g1", seq)])
+    EffectiveNumberOfCodons(_args(fa)).run()
+    _, enc = capsys.readouterr().out.strip().split("\t")
+    assert float(enc) == 56.0
+
+
+def test_enc_missing_isoleucine_uses_two_and_four_fold_mean(tmp_path, capsys):
+    # Two-fold amino acids use one codon (F2 = 1); four- and six-fold use
+    # two codons equally (F4 = F6 = 1/3); no Ile. Wright (1990): F3 is the
+    # mean of F2 and F4, 2/3, so ENC = 2 + 9 + 1.5 + 15 + 9 = 36.5.
+    seq = (
+        _gene(TWO_FOLD, [GC_ENDING], copies=4)
+        + _gene(FOUR_FOLD + SIX_FOLD, [GC_ENDING, AT_ENDING])[6:]
+    )
+    fa = _write_cds(tmp_path, [("no_ile", seq)])
+    EffectiveNumberOfCodons(_args(fa)).run()
+    _, enc = capsys.readouterr().out.strip().split("\t")
+    assert float(enc) == 36.5
+
+
+def test_enc_undefined_when_a_class_is_missing(tmp_path, capsys):
+    # No six-fold amino acid is observed, so ENC cannot be calculated.
+    seq = _gene(TWO_FOLD + "I" + FOUR_FOLD, [GC_ENDING, AT_ENDING])
+    fa = _write_cds(tmp_path, [("no_six_fold", seq)])
+    EffectiveNumberOfCodons(_args(fa, format="json")).run()
+    assert json.loads(capsys.readouterr().out)[0]["ENC"] is None
+
+
+def test_enc_skips_zero_homozygosity(tmp_path, capsys):
+    # Leu, Ser and Arg each appear twice with two different codons, so
+    # F = (2 * 0.5 - 1) / 1 = 0. These are left out, as in codonW, which
+    # leaves the six-fold class empty and ENC undefined.
+    seq = _gene(TWO_FOLD + "I" + FOUR_FOLD, [GC_ENDING, AT_ENDING]) + "".join(
+        GC_ENDING[aa] + AT_ENDING[aa] for aa in SIX_FOLD
+    )
+    fa = _write_cds(tmp_path, [("zero_f", seq)])
+    EffectiveNumberOfCodons(_args(fa, format="json")).run()
+    assert json.loads(capsys.readouterr().out)[0]["ENC"] is None
 
 
 def test_enc_skips_sequences_not_divisible_by_3(tmp_path, capsys):
@@ -65,16 +161,14 @@ def test_enc_skips_sequences_not_divisible_by_3(tmp_path, capsys):
 
 
 def test_enc_verbose_includes_gc3(tmp_path, capsys):
-    # 100% GC at third position: gene = ATG (Met) + repeated GCG (Ala)
-    seq = "ATG" + "GCG" * 30
+    # Every third position is G or C, including Met (ATG) and Trp (TGG).
+    seq = _gene(GC_ENDING, [GC_ENDING], copies=5)
     fa = _write_cds(tmp_path, [("gc3_high", seq)])
     EffectiveNumberOfCodons(_args(fa, verbose=True)).run()
     fields = capsys.readouterr().out.strip().split("\t")
     assert fields[0] == "gc3_high"
-    # ENC parses
-    float(fields[1])
-    # GC3 should be very high (G at every 3rd position; M's 3rd pos is G too)
-    assert float(fields[2]) > 0.9
+    assert float(fields[1]) == 20.0
+    assert float(fields[2]) == 1.0
 
 
 def test_enc_multiple_genes(tmp_path, capsys):
@@ -147,18 +241,18 @@ def _ratio_args(fasta, ratio=False, ratio_plot=None, verbose=False, format=None)
 
 
 def test_enc_ratio_columns_and_values(tmp_path, capsys):
-    # Third positions of synonymous codons: GCT, GCC, GCA, GCG (Ala x2 each)
-    # and AAA, AAG (Lys x2 each) -> GC3s = 6/12 = 0.5; ATG (Met) and TGG
-    # (Trp) are single-codon amino acids and excluded from GC3s.
-    seq = ("GCTGCCGCAGCGAAAAAG" * 2) + "ATGTGG"
+    # Synonymous third positions are half G/C and half A/T, so GC3s = 0.5;
+    # Met and Trp are single-codon amino acids and excluded from GC3s.
+    seq = _gene(GC_ENDING, [GC_ENDING, AT_ENDING])
     fa = _write_cds(tmp_path, [("g1", seq)])
     EffectiveNumberOfCodons(_ratio_args(fa, ratio=True, format="json")).run()
     row = json.loads(capsys.readouterr().out)[0]
     assert list(row) == ["gene_id", "ENC", "GC3s", "ENC_expected", "ENC_ratio"]
     assert row["GC3s"] == 0.5
-    # Wright (1990): 2 + s + 29 / (s^2 + (1 - s)^2) = 2.5 + 58, capped at 61
+    assert row["ENC"] == 56.0
+    # Wright (1990): 2 + s + 29 / (s^2 + (1 - s)^2) = 2.5 + 58
     assert row["ENC_expected"] == 60.5
-    assert row["ENC_ratio"] == round((60.5 - row["ENC"]) / 60.5, 4)
+    assert row["ENC_ratio"] == round((60.5 - 56.0) / 60.5, 4)
 
 
 def test_enc_ratio_with_verbose_keeps_gc3(tmp_path, capsys):

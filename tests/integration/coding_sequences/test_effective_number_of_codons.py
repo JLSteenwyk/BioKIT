@@ -56,6 +56,18 @@ class TestEffectiveNumberOfCodons(object):
         for row in data:
             assert set(row.keys()) == {"gene_id", "ENC"}
 
+    def test_enc_matches_codonw(self, capsys):
+        # Reference values from codonW's enc() (codonw-slim), rounded.
+        testargs = ["biokit", "enc", SAMPLE]
+        with patch.object(sys, "argv", testargs):
+            Biokit()
+        lines = capsys.readouterr().out.strip().split("\n")
+        assert lines == [
+            "lcl|NC_001133.9_cds_NP_009332.1_1\t27.8242",
+            "lcl|NC_001133.9_cds_NP_878038.1_2\t59.5904",
+            "lcl|NC_001133.9_cds_NP_009333.1_3\t45.5943",
+        ]
+
     def test_enc_plot(self, tmp_path):
         out_path = str(tmp_path / "enc.png")
         testargs = [
@@ -75,7 +87,7 @@ class TestEffectiveNumberOfCodonsRatio(object):
         with patch.object(sys, "argv", ["biokit", "enc", self.SAMPLE, "-r"]):
             Biokit()
         lines = capsys.readouterr().out.strip().split("\n")
-        assert lines[0] == "lcl|NC_001133.9_cds_NP_009332.1_1\t27.5804\t0.5043\t60.5\t0.5441"
+        assert lines[0] == "lcl|NC_001133.9_cds_NP_009332.1_1\t27.8242\t0.5043\t60.5\t0.5401"
 
     def test_ratio_plot(self, capsys, tmp_path):
         out_path = str(tmp_path / "ratio.png")

@@ -5,7 +5,7 @@ from .base import CodingSequence
 from ...helpers.files import iter_fasta_entries
 
 
-ENC_MAX = 61.0
+ENC_MAX = 61.0  # cap for Wright's expected curve (standard code)
 
 
 class EffectiveNumberOfCodons(CodingSequence):
@@ -87,18 +87,18 @@ class EffectiveNumberOfCodons(CodingSequence):
             # with the gene's contribution to ENC.
             pos3 = "".join(pos3_chars)
             gc3 = self._gc_fraction(pos3)
+            # Wright's expected ENC and the ENC plot use GC3s: third positions
+            # of synonymous codons only (excludes stops and single-codon
+            # amino acids such as Met and Trp in the standard code).
+            gc3s = self._gc_fraction("".join(synonymous_pos3_chars))
             row: dict[str, Any] = {
                 "gene_id": seq_id,
                 "ENC": round(enc, 4) if enc is not None else None,
                 "GC3": round(gc3, 4),
+                "GC3s": round(gc3s, 4),
             }
             if self.ratio:
-                # Wright's expected ENC uses GC3s: third positions of
-                # synonymous codons only (excludes stops and single-codon
-                # amino acids such as Met and Trp in the standard code).
-                gc3s = self._gc_fraction("".join(synonymous_pos3_chars))
                 expected = self._expected_enc(gc3s)
-                row["GC3s"] = round(gc3s, 4)
                 row["ENC_expected"] = round(expected, 4)
                 row["ENC_ratio"] = (
                     round((expected - enc) / expected, 4) if enc is not None else None
@@ -120,57 +120,49 @@ class EffectiveNumberOfCodons(CodingSequence):
         codon_counts: Counter[str],
         synonymous_families: dict[str, list[str]],
     ) -> float | None:
-        # Compute F per amino acid (only for families with codons observed)
-        f_by_family_size: dict[int, list[float]] = defaultdict(list)
-        family_size_counts: dict[int, int] = defaultdict(int)
-        for aa, codons in synonymous_families.items():
-            family_size = len(codons)
-            family_size_counts[family_size] += 1
-            if family_size == 1:
+        """Wright's (1990) effective number of codons, following codonW.
+
+        F = (n * sum(p_i^2) - 1) / (n - 1) is estimated for each amino acid
+        observed at least twice, then averaged within each degeneracy class
+        (amino acids with the same number of synonymous codons). Amino acids
+        seen fewer than twice, or with F of zero, are left out of the average.
+        ENC = K1 + sum(K_k / mean F_k), where K_k is the number of amino acids
+        with k codons. If Ile, the only three-fold amino acid, is missing,
+        its F is the mean of the two- and four-fold averages. If any other
+        class has no usable amino acid, ENC is undefined and None is returned.
+        """
+        class_sizes: Counter[int] = Counter()
+        f_values: dict[int, list[float]] = defaultdict(list)
+        for codons in synonymous_families.values():
+            size = len(codons)
+            class_sizes[size] += 1
+            if size == 1:
                 continue
             n = sum(codon_counts.get(c, 0) for c in codons)
-            if n == 0:
+            if n < 2:
                 continue
-            if n == 1:
-                f = 1.0
+            squared_sum = sum((codon_counts.get(c, 0) / n) ** 2 for c in codons)
+            f = (n * squared_sum - 1) / (n - 1)
+            # codonW's threshold; F of zero (every codon used equally
+            # often in a small sample) would divide by zero.
+            if f > 1e-7:
+                f_values[size].append(f)
+
+        mean_f = {size: sum(fs) / len(fs) for size, fs in f_values.items()}
+        enc = float(class_sizes[1])
+        for size in sorted(class_sizes):
+            if size == 1:
+                continue
+            if size in mean_f:
+                f_bar = mean_f[size]
+            elif size == 3 and class_sizes[3] == 1 and 2 in mean_f and 4 in mean_f:
+                f_bar = (mean_f[2] + mean_f[4]) / 2
             else:
-                squared_sum = sum(
-                    (codon_counts.get(c, 0) / n) ** 2 for c in codons
-                )
-                f = (n * squared_sum - 1) / (n - 1)
-            # Clamp F into [1/family_size, 1] (numerical safety)
-            f = max(min(f, 1.0), 1.0 / family_size)
-            f_by_family_size[family_size].append(f)
+                return None
+            enc += class_sizes[size] / f_bar
 
-        if not f_by_family_size and family_size_counts[1] == 0:
-            return None
-
-        mean_f: dict[int, float] = {
-            size: sum(values) / len(values) for size, values in f_by_family_size.items()
-        }
-
-        # Wright's interpolation: if F̄₃ is missing, estimate from F̄₂ and F̄₄
-        # (mean). More generally, for any missing family size present in the
-        # genetic code, fall back to a sensible estimate.
-        all_sizes = [size for size, count in family_size_counts.items() if count > 0]
-        for size in all_sizes:
-            if size == 1 or size in mean_f:
-                continue
-            neighbors = [mean_f[s] for s in mean_f.keys()]
-            if not neighbors:
-                continue
-            mean_f[size] = sum(neighbors) / len(neighbors)
-
-        enc = float(family_size_counts.get(1, 0))
-        for size, count in family_size_counts.items():
-            if size == 1 or count == 0:
-                continue
-            f_bar = mean_f.get(size)
-            if f_bar is None or f_bar <= 0:
-                continue
-            enc += count / f_bar
-
-        return min(enc, ENC_MAX)
+        max_enc = float(sum(len(codons) for codons in synonymous_families.values()))
+        return min(enc, max_enc)
 
     @staticmethod
     def _expected_enc(s: float) -> float:
@@ -192,18 +184,18 @@ class EffectiveNumberOfCodons(CodingSequence):
         import matplotlib.pyplot as plt
         import numpy as np
 
-        gc3 = [row["GC3"] for row in per_gene if row["ENC"] is not None]
+        gc3s = [row["GC3s"] for row in per_gene if row["ENC"] is not None]
         enc = [row["ENC"] for row in per_gene if row["ENC"] is not None]
 
         xs = np.linspace(0.0, 1.0, 200)
         expected = [self._expected_enc(float(x)) for x in xs]
 
         fig, ax = plt.subplots()
-        ax.scatter(gc3, enc, s=18, alpha=0.6, edgecolor="none", label="genes")
+        ax.scatter(gc3s, enc, s=18, alpha=0.6, edgecolor="none", label="genes")
         ax.plot(xs, expected, color="black", linewidth=1.5, label="expected (no selection)")
-        ax.set_xlabel("GC3")
+        ax.set_xlabel("GC3s")
         ax.set_ylabel("ENC")
-        ax.set_title("ENC vs. GC3")
+        ax.set_title("ENC vs. GC3s")
         ax.set_xlim(0, 1)
         ax.set_ylim(20, 65)
         ax.legend(loc="best")

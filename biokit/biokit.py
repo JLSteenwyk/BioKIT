@@ -1215,14 +1215,17 @@ class Biokit(object):
                 (extreme bias — one codon per amino acid) to 61
                 (no bias — synonymous codons used equally).
                 Sequences whose length is not divisible by 3 are
-                skipped. Stop codons are not counted.
+                skipped. Stop codons are not counted. ENC follows
+                Wright (1990) and codonW: amino acids seen fewer
+                than twice are left out, a missing Ile class takes
+                the mean of the two- and four-fold classes, and
+                ENC is None if any other class is missing.
 
                 Default output is one row per gene with
                 gene_id and ENC. With -v/--verbose, GC3 is also
-                included (consistent with the ENC vs. GC3 plot).
-                With -p/--plot, a scatter of ENC vs. GC3 per gene
-                plus the expected curve under mutation-only bias is
-                saved as a PNG.
+                included. With -p/--plot, a scatter of ENC vs.
+                GC3s per gene plus the expected curve under
+                mutation-only bias is saved as a PNG.
 
                 With -r/--ratio, three columns are added: GC3s (GC
                 content at third positions of synonymous codons),
@@ -1260,7 +1263,7 @@ class Biokit(object):
                                             alongside ENC
 
                 -p, --plot                  generate a scatter of ENC
-                                            vs. GC3 per gene with the
+                                            vs. GC3s per gene with the
                                             expected curve under
                                             mutation-only bias
                                             (saved as PNG)
