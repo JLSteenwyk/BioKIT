@@ -29,6 +29,9 @@
         <a href="https://pepy.tech/badge/jlsteenwyk-biokit">
           <img src="https://static.pepy.tech/personalized-badge/jlsteenwyk-biokit?period=total&units=international_system&left_color=grey&right_color=blue&left_text=PyPi%20Downloads">
         </a>
+        <a href="https://anaconda.org/bioconda/jlsteenwyk-biokit">
+          <img src="https://img.shields.io/conda/dn/bioconda/jlsteenwyk-biokit?label=bioconda%20downloads" alt="Bioconda downloads">
+        </a>
         <a href="https://lbesson.mit-license.org/" alt="License">
             <img src="https://img.shields.io/badge/License-MIT-blue.svg">
         </a>
@@ -96,12 +99,13 @@ deactivate
 
 <br />
 
-To use BioKIT in a conda environment, create one with Python 3.12 or newer and install BioKIT with pip:
+To install via anaconda, create an environment with BioKIT from Bioconda:
 ```shell
-conda create -n biokit python=3.12
+conda create -n biokit -c conda-forge -c bioconda jlsteenwyk-biokit
 conda activate biokit
-pip install jlsteenwyk-biokit
 ```
+Visit here for more information: https://anaconda.org/bioconda/jlsteenwyk-biokit<br />
+The `jlsteenwyk` channel on Anaconda.org only has old releases (up to 0.0.9), so install from Bioconda instead.
 
 <br />
 

@@ -68,14 +68,16 @@ To deactivate your virtual environment, use the following command:
 
 |
 
-To use BioKIT in a conda environment, create one with Python 3.12 or newer
-and install BioKIT with pip:
+To install via anaconda, create an environment with BioKIT from
+`Bioconda <https://anaconda.org/bioconda/jlsteenwyk-biokit>`_:
 
 .. code-block:: shell
 
-	conda create -n biokit python=3.12
+	conda create -n biokit -c conda-forge -c bioconda jlsteenwyk-biokit
 	conda activate biokit
-	pip install jlsteenwyk-biokit
+
+The ``jlsteenwyk`` channel on Anaconda.org only has old releases (up to
+0.0.9), so install from Bioconda instead.
 
 |
 
