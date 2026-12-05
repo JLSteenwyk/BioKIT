@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 
+import os
 import sys
 import textwrap
 import importlib
@@ -21,7 +22,14 @@ PARSER_KWARGS = {
 def _run_service(service_module, service_class, args):
     module = importlib.import_module(f".services.{service_module}", package=__package__)
     service = getattr(module, service_class)
-    service(args).run()
+    try:
+        service(args).run()
+    except BrokenPipeError:
+        # The reader closed the pipe early (e.g. ``biokit enc cds.fa | head``).
+        # Point stdout at devnull so the flush at exit does not raise again.
+        devnull = os.open(os.devnull, os.O_WRONLY)
+        os.dup2(devnull, sys.stdout.fileno())
+        sys.exit(1)
 
 help_header = fr"""
                  ____  _       _  _______ _______
