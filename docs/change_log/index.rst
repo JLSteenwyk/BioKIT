@@ -35,13 +35,15 @@ contract tests.
 *1.1.5*: Updated dependency pinning to fix installation failures and moved supported
 Python versions to 3.11, 3.12, and 3.13 only.
 
-*Unreleased*: ``effective_number_of_codons`` now follows Wright (1990) and
+*1.3.1*: ``effective_number_of_codons`` now follows Wright (1990) and
 matches codonW. Amino acids seen once no longer count as fully biased, a
 missing three-fold class (Ile) is filled with the mean of the two- and
 four-fold classes, and ENC is reported as None when any other class is
 missing. ENC is capped at the number of sense codons in the translation
 table. The ENC plot now uses GC3s, as in Wright's expected curve. ENC values
 differ from earlier releases for most genes.
+Piping output into a command that stops reading early, such as ``head``, no
+longer prints a ``BrokenPipeError`` traceback.
 
 *1.3.0*: Added ``codon_usage`` (alias: ``cu``), a codon usage table with
 counts, frequency per thousand codons, fraction within each amino acid, and RSCU,
