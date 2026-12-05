@@ -24,7 +24,7 @@ CLASSIFIERS = [
     "Topic :: Scientific/Engineering",
 ]
 
-REQUIRES = ["biopython>=1.82", "matplotlib>=3.6.0", "numpy>=1.24.0", "cython"]
+REQUIRES = ["biopython>=1.82", "matplotlib>=3.6.0", "numpy>=1.24.0"]
 
 setup(
     name="jlsteenwyk-biokit",

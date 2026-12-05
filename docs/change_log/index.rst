@@ -35,6 +35,9 @@ contract tests.
 *1.1.5*: Updated dependency pinning to fix installation failures and moved supported
 Python versions to 3.11, 3.12, and 3.13 only.
 
+*Unreleased*: Removed ``cython`` from the runtime requirements; BioKIT never
+imported it.
+
 *1.3.1*: ``effective_number_of_codons`` now follows Wright (1990) and
 matches codonW. Amino acids seen once no longer count as fully biased, a
 missing three-fold class (Ile) is filled with the mean of the two- and

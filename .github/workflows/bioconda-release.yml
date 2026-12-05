@@ -1,0 +1,121 @@
+name: Sync Bioconda release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Published stable PyPI version (X.Y.Z or vX.Y.Z)
+        required: true
+        type: string
+      dry_run:
+        description: Build and test without pushing or opening a pull request
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: biokit-bioconda-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: >-
+      github.repository == 'JLSteenwyk/BioKIT' &&
+      (github.event_name == 'workflow_dispatch' || !github.event.release.prerelease)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      changed: ${{ steps.generate.outputs.changed }}
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: bioconda/bioconda-recipes
+          ref: master
+          path: bioconda
+          sparse-checkout: recipes/jlsteenwyk-biokit
+          persist-credentials: false
+      - uses: conda-incubator/setup-miniconda@be893c923ea9cf1cf7cd510fbdde27c7e18cbdcb # v4.1.0
+        with:
+          miniforge-version: latest
+          python-version: '3.12'
+          channels: conda-forge,bioconda
+          channel-priority: strict
+          activate-environment: recipe-sync
+      - name: Install recipe tooling
+        run: |
+          conda install --yes --override-channels -c conda-forge conda-build
+          python -m pip install -r scripts/bioconda/requirements.txt pytest
+          python -m pytest tests/unit/test_bioconda_release.py -q -p no:cacheprovider
+      - name: Generate recipe from the published artifacts
+        id: generate
+        env:
+          RELEASE_VERSION: ${{ inputs.version || github.event.release.tag_name }}
+        run: |
+          mkdir -p sync-artifact
+          python scripts/bioconda/sync.py --version "$RELEASE_VERSION" \
+            --recipe bioconda/recipes/jlsteenwyk-biokit --output sync-artifact/result.json
+          python - <<'PY'
+          import json, os, pathlib, shutil, subprocess
+          path = pathlib.Path('sync-artifact/result.json')
+          result = json.loads(path.read_text())
+          result['recipe_tree'] = subprocess.check_output(
+              ['git', '-C', 'bioconda', 'rev-parse', 'HEAD:recipes/jlsteenwyk-biokit'], text=True
+          ).strip()
+          path.write_text(json.dumps(result, indent=2) + '\n')
+          shutil.copytree('bioconda/recipes/jlsteenwyk-biokit', 'sync-artifact/recipe')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write(f"changed={str(result['changed']).lower()}\n")
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write(f"Recipe synchronization result: `{json.dumps(result)}`\n")
+          PY
+      - name: Build and test the Conda package
+        if: steps.generate.outputs.changed == 'true'
+        run: >-
+          conda-build bioconda/recipes/jlsteenwyk-biokit
+          --override-channels
+          -c https://conda.anaconda.org/conda-forge
+          -c https://conda.anaconda.org/bioconda --no-anaconda-upload
+      - name: Retain generated recipe for inspection, including on build failure
+        if: always() && steps.generate.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bioconda-recipe
+          path: sync-artifact
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    needs: build
+    if: >-
+      needs.build.outputs.changed == 'true' &&
+      (github.event_name == 'release' || !inputs.dry_run)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bioconda-recipe
+          path: sync-artifact
+      - name: Push recipe and open or update the upstream pull request
+        env:
+          GH_TOKEN: ${{ secrets.BIOCONDA_GITHUB_TOKEN }}
+          BIOCONDA_FORK: ${{ vars.BIOCONDA_FORK || 'JLSteenwyk/bioconda-recipes' }}
+        run: >-
+          python scripts/bioconda/publish.py --artifact sync-artifact
+          --checkout publish-checkout --fork "$BIOCONDA_FORK"

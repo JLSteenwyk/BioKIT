@@ -21,6 +21,10 @@ jobs:
         make lint
         make typecheck
         make guard.private-api
+    - name: Test Bioconda release tooling
+      run: |
+        pip install -r scripts/bioconda/requirements.txt
+        python -m pytest tests/unit/test_bioconda_release.py -q
 
   test-fast:
     runs-on: macos-latest
