@@ -594,12 +594,18 @@ each coding sequence. ENC ranges from 20 (extreme bias — one codon
 per amino acid) to 61 (no bias — synonymous codons used equally).</p>
 <p>Sequences whose length is not divisible by 3 are skipped. Stop
 codons are not counted.</p>
+<p>ENC follows Wright (1990) and matches codonW. Homozygosity (F) is
+averaged within each class of amino acids with the same number of
+codons. Amino acids seen fewer than twice are left out. If isoleucine
+is missing, its F is the mean of the two- and four-fold averages. If
+any other class is missing, ENC is reported as None, which is common
+for very short genes.</p>
 <p>Default output is one row per gene with gene_id and ENC. With
-<code class="docutils literal notranslate"><span class="pre">-v/--verbose</span></code>, GC3 is also included (consistent with the ENC
-vs. GC3 plot). With <code class="docutils literal notranslate"><span class="pre">-p/--plot</span></code>, a scatter of ENC vs. GC3 per
-gene plus the expected curve under mutation-only bias is saved
-as a PNG. The expected curve uses Wright’s formulation
-<code class="docutils literal notranslate"><span class="pre">ENC</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">+</span> <span class="pre">s</span> <span class="pre">+</span> <span class="pre">29</span> <span class="pre">/</span> <span class="pre">(s²</span> <span class="pre">+</span> <span class="pre">(1-s)²)</span></code> where s = GC3.</p>
+<code class="docutils literal notranslate"><span class="pre">-v/--verbose</span></code>, GC3 is also included. With <code class="docutils literal notranslate"><span class="pre">-p/--plot</span></code>, a
+scatter of ENC vs. GC3s per gene plus the expected curve under
+mutation-only bias is saved as a PNG. The expected curve uses
+Wright’s formulation <code class="docutils literal notranslate"><span class="pre">ENC</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">+</span> <span class="pre">s</span> <span class="pre">+</span> <span class="pre">29</span> <span class="pre">/</span> <span class="pre">(s²</span> <span class="pre">+</span> <span class="pre">(1-s)²)</span></code> where
+s = GC3s.</p>
 <p>With <code class="docutils literal notranslate"><span class="pre">-r/--ratio</span></code>, three columns are added: GC3s (GC content at
 third positions of synonymous codons, which excludes stop codons and
 single-codon amino acids such as Met and Trp), the expected ENC given
@@ -614,7 +620,7 @@ factors, such as selection, also shape codon usage.
 <em>&lt;fasta&gt;</em>: first argument after function name should be a CDS fasta file <br/>
 <em>-tt/--translation_table</em>: code for the translation table to be used. Default: 1 (standard code) <br/>
 <em>-v/--verbose</em>: include per-gene GC3 alongside ENC <br/>
-<em>-p/--plot</em>: generate ENC vs. GC3 scatter with expected curve (saved as PNG) <br/>
+<em>-p/--plot</em>: generate ENC vs. GC3s scatter with expected curve (saved as PNG) <br/>
 <em>-o/--output</em>: output file path for the plot (default: enc_plot.png) <br/>
 <em>-r/--ratio</em>: add GC3s, expected ENC, and ENC ratio columns <br/>
 <em>--ratio-plot</em>: save a histogram of the ENC ratio (default: enc_ratio_plot.png); implies <code class="docutils literal notranslate"><span class="pre">-r/--ratio</span></code> <br/>
@@ -692,7 +698,7 @@ positions of four-fold degenerate codons. Without mutation or
 selection biases between the two DNA strands, both values are 0.5.
 Deviations from 0.5 indicate that mutation bias, selection, or both
 shape codon usage. PR2 plots are often read alongside the neutrality
-plot and the ENC vs. GC3 plot.</p>
+plot and the ENC vs. GC3s plot.</p>
 <p>Default output is the mean AT-bias and GC-bias across genes and the
 number of genes scored. With <code class="docutils literal notranslate"><span class="pre">-v/--verbose</span></code>, per-gene values and the
 number of four-fold degenerate sites are also included. Genes without

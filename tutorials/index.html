@@ -53,6 +53,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#summarize-multiple-sequence-alignment-properties">2. Summarize multiple sequence alignment properties</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#calculate-relative-synonymous-codon-usage-bias">3. Calculate relative synonymous codon usage bias</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#estimating-codon-optimization">4. Estimating codon optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#examine-what-shapes-codon-usage-bias">5. Examine what shapes codon usage bias</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../dev/developer_workflow.html">Developer Workflow</a></li>
@@ -92,15 +93,15 @@ provides a step-by-step outline for how to conduct some of these analyses.</p>
 <ol class="arabic simple">
 <li><p>summarize genome assembly metrics,</p></li>
 <li><p>summarize multiple sequence alignment properties,</p></li>
-<li><p>calculate relative synonymous codon usage (RSCU), and</p></li>
-<li><p>calculate a novel metric for estimating codon optimization, gene-wise RSCU (or gw-RSCU).</p></li>
+<li><p>calculate relative synonymous codon usage (RSCU),</p></li>
+<li><p>calculate a novel metric for estimating codon optimization, gene-wise RSCU (or gw-RSCU), and</p></li>
+<li><p>examine what shapes codon usage bias with a codon usage table, ENC, and PR2.</p></li>
 </ol>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
 <section id="summarize-genome-assembly-metrics">
 <h2>1. Summarize genome assembly metrics<a class="headerlink" href="#summarize-genome-assembly-metrics" title="Link to this heading"></a></h2>
-<hr class="docutils" />
 <p>BioKIT implements numerous functions that can be used to evaluate diverse properties of a genome assembly.</p>
 <p>In this tutorial, we will examine the contig-level genome assembly of <em>Escherichia coli</em> strain ATCC 11775,
 which was obtained from NCBI in September of 2021. <br/></p>
@@ -138,7 +139,6 @@ calculate N50 of the genome assembly using the following command:</p>
 </section>
 <section id="summarize-multiple-sequence-alignment-properties">
 <h2>2. Summarize multiple sequence alignment properties<a class="headerlink" href="#summarize-multiple-sequence-alignment-properties" title="Link to this heading"></a></h2>
-<hr class="docutils" />
 <p>The properties of multiple sequence alignments are commonly reported in studies. To
 demonstrate how to calculate diverse properties of multiple sequence alignments, we
 will use the following single gene alignment from <a class="reference external" href="https://journals.asm.org/doi/10.1128/mbio.00925-19?permanently=true">Steenwyk et al. 2019, mBio</a>.</p>
@@ -178,7 +178,6 @@ the number of constant sites can be calculated using the following command:</p>
 </section>
 <section id="calculate-relative-synonymous-codon-usage-bias">
 <h2>3. Calculate relative synonymous codon usage bias<a class="headerlink" href="#calculate-relative-synonymous-codon-usage-bias" title="Link to this heading"></a></h2>
-<hr class="docutils" />
 <p>Patterns of codon usage can be examined to reveal biases favoring some codons over others.
 In this section, we will calculate patterns of relative synonymous codon usage (RSCU) among
 genes encoded in the genome of <em>Saccharomyces cerevisiae</em>, the model budding yeast.</p>
@@ -263,7 +262,6 @@ over represented codon and CGG is the most under represented codon.</p>
 </section>
 <section id="estimating-codon-optimization">
 <h2>4. Estimating codon optimization<a class="headerlink" href="#estimating-codon-optimization" title="Link to this heading"></a></h2>
-<hr class="docutils" />
 <p>Estimates of codon optimization can be used to identify genes that are expressed at
 high levels and are important for organismal ecology. Here, we will calculate gw-RSCU,
 a measure of codon optimization, in the coding sequences of <em>Saccharomyces cerevisiae</em>,
@@ -290,6 +288,83 @@ gene identifier, the second, third, and fourth columns are the mean, median, and
 standard deviation of RSCU values observed in the gene. Our analyses demonstrate
 that the mean gw-RSCU performs best to examine codon optimization. These metrics
 can also be used to examine gene-wise codon usage biases.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</section>
+<section id="examine-what-shapes-codon-usage-bias">
+<h2>5. Examine what shapes codon usage bias<a class="headerlink" href="#examine-what-shapes-codon-usage-bias" title="Link to this heading"></a></h2>
+<p>Codon usage bias reflects both mutation bias and selection. This section uses the
+same <em>Saccharomyces cerevisiae</em> coding sequences to build a codon usage table,
+compare each gene’s effective number of codons (ENC) with the value expected
+from mutation bias alone, and test parity rule 2 (PR2).</p>
+<p class="centered">
+<strong>Download test data:
+<a class="reference download internal" download="" href="../_downloads/64dd148fa98c5be91afed219d664da9a/GCA_000146045.2_R64_cds_from_genomic.fna"><code class="xref download docutils literal notranslate"><span class="pre">GCA_000146045.2_R64_cds_from_genomic.fna</span></code></a></strong></p><p><strong>Codon usage table</strong></p>
+<p>To count every codon across all genes, use the following command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>codon_usage<span class="w"> </span>GCA_000146045.2_R64_cds_from_genomic.fna
+
+codon<span class="w">   </span>amino_acid<span class="w">  </span>count<span class="w">   </span>per_thousand<span class="w">  </span>fraction<span class="w">  </span>rscu
+UAA<span class="w">     </span>*<span class="w">           </span><span class="m">2849</span><span class="w">    </span><span class="m">0</span>.9713<span class="w">        </span><span class="m">0</span>.474<span class="w">     </span><span class="m">1</span>.4221
+UAG<span class="w">     </span>*<span class="w">           </span><span class="m">1382</span><span class="w">    </span><span class="m">0</span>.4712<span class="w">        </span><span class="m">0</span>.23<span class="w">      </span><span class="m">0</span>.6899
+UGA<span class="w">     </span>*<span class="w">           </span><span class="m">1779</span><span class="w">    </span><span class="m">0</span>.6065<span class="w">        </span><span class="m">0</span>.296<span class="w">     </span><span class="m">0</span>.888
+GCA<span class="w">     </span>A<span class="w">           </span><span class="m">47732</span><span class="w">   </span><span class="m">16</span>.2731<span class="w">       </span><span class="m">0</span>.2966<span class="w">    </span><span class="m">1</span>.1865
+GCC<span class="w">     </span>A<span class="w">           </span><span class="m">35608</span><span class="w">   </span><span class="m">12</span>.1397<span class="w">       </span><span class="m">0</span>.2213<span class="w">    </span><span class="m">0</span>.8851
+GCG<span class="w">     </span>A<span class="w">           </span><span class="m">18151</span><span class="w">   </span><span class="m">6</span>.1882<span class="w">        </span><span class="m">0</span>.1128<span class="w">    </span><span class="m">0</span>.4512
+GCU<span class="w">     </span>A<span class="w">           </span><span class="m">59432</span><span class="w">   </span><span class="m">20</span>.262<span class="w">        </span><span class="m">0</span>.3693<span class="w">    </span><span class="m">1</span>.4773
+...<span class="w">     </span>...<span class="w">         </span>...<span class="w">     </span>...<span class="w">           </span>...<span class="w">       </span>...
+</pre></div>
+</div>
+<p>Here, only the first seven codons are shown. Each row gives the codon count, its
+frequency per thousand codons, its fraction among codons for the same amino acid,
+and RSCU. For example, AGA encodes 47% of arginines, while CGG encodes 4%.
+Use <code class="docutils literal notranslate"><span class="pre">-g/--per-gene</span></code> to report one table per gene.</p>
+<p><strong>Effective number of codons</strong></p>
+<p>ENC ranges from 20, when one codon is used per amino acid, to 61, when all
+synonymous codons are used equally. Even without selection, GC content at
+synonymous third positions (GC3s) lowers the expected ENC. <code class="docutils literal notranslate"><span class="pre">-r/--ratio</span></code>
+reports GC3s, the expected ENC (Wright 1990), and the ENC ratio,
+(expected − observed) / expected:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>enc<span class="w"> </span>GCA_000146045.2_R64_cds_from_genomic.fna<span class="w"> </span>-r
+
+lcl<span class="p">|</span>BK006935.2_cds_DAA06918.1_1<span class="w"> </span><span class="m">27</span>.8242<span class="w">  </span><span class="m">0</span>.5043<span class="w">  </span><span class="m">60</span>.5<span class="w">     </span><span class="m">0</span>.5401
+lcl<span class="p">|</span>BK006935.2_cds_DAA06919.1_2<span class="w"> </span><span class="m">59</span>.5904<span class="w">  </span><span class="m">0</span>.4324<span class="w">  </span><span class="m">59</span>.3923<span class="w">  </span>-0.0033
+lcl<span class="p">|</span>BK006935.2_cds_DAA06920.1_3<span class="w"> </span><span class="m">45</span>.5943<span class="w">  </span><span class="m">0</span>.2911<span class="w">  </span><span class="m">51</span>.6694<span class="w">  </span><span class="m">0</span>.1176
+lcl<span class="p">|</span>BK006935.2_cds_DAA06921.1_4<span class="w"> </span><span class="m">61</span>.0<span class="w">     </span><span class="m">0</span>.352<span class="w">   </span><span class="m">55</span>.6796<span class="w">  </span>-0.0956
+lcl<span class="p">|</span>BK006935.2_cds_DAA06922.1_5<span class="w"> </span><span class="m">56</span>.263<span class="w">   </span><span class="m">0</span>.3577<span class="w">  </span><span class="m">56</span>.0132<span class="w">  </span>-0.0045
+...<span class="w">                             </span>...<span class="w">      </span>...<span class="w">     </span>...<span class="w">      </span>...
+</pre></div>
+</div>
+<p>The columns are the gene identifier, ENC, GC3s, expected ENC, and the ENC ratio.
+Ratios near 0 fit mutation bias alone. Across the 5,972 genes with an ENC, the
+mean ratio is 0.10, and 848 genes have ratios above 0.2, which suggests selection
+on codon usage in a subset of genes. ENC is reported as None for 31 short genes
+that lack amino acids from a degeneracy class. <code class="docutils literal notranslate"><span class="pre">--ratio-plot</span></code> saves a histogram
+of the ratios.</p>
+<p>To plot ENC against GC3s with the expected curve, use <code class="docutils literal notranslate"><span class="pre">-p/--plot</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>enc<span class="w"> </span>GCA_000146045.2_R64_cds_from_genomic.fna<span class="w"> </span>-p<span class="w"> </span>-o<span class="w"> </span>enc_plot.png
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../_images/tutorial_enc_plot.png"><img alt="../_images/tutorial_enc_plot.png" class="align-center" src="../_images/tutorial_enc_plot.png" style="width: 70%;" />
+</a>
+<p>Most genes fall on or just below the curve. Genes far below it use fewer codons
+than GC3s alone predicts.</p>
+<p><strong>Parity rule 2</strong></p>
+<p>Without mutation or selection bias between the two DNA strands, A and T, and G
+and C, are used equally at four-fold degenerate sites (Sueoka 1995). To test this,
+use the following command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>pr2<span class="w"> </span>GCA_000146045.2_R64_cds_from_genomic.fna<span class="w"> </span>-p<span class="w"> </span>-o<span class="w"> </span>pr2_plot.png
+
+<span class="m">0</span>.4435<span class="w">  </span>mean_AT_bias
+<span class="m">0</span>.4262<span class="w">  </span>mean_GC_bias
+<span class="m">6003</span><span class="w">    </span>n
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../_images/tutorial_pr2_plot.png"><img alt="../_images/tutorial_pr2_plot.png" class="align-center" src="../_images/tutorial_pr2_plot.png" style="width: 70%;" />
+</a>
+<p>Both means fall below 0.5, so yeast genes favor T over A and C over G at
+four-fold degenerate sites. Use <code class="docutils literal notranslate"><span class="pre">-v/--verbose</span></code> to report AT-bias and GC-bias
+for each gene.</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>

@@ -100,6 +100,13 @@ expanded integration coverage with output format consistency and CLI output
 contract tests.</p>
 <p><em>1.1.5</em>: Updated dependency pinning to fix installation failures and moved supported
 Python versions to 3.11, 3.12, and 3.13 only.</p>
+<p><em>Unreleased</em>: <code class="docutils literal notranslate"><span class="pre">effective_number_of_codons</span></code> now follows Wright (1990) and
+matches codonW. Amino acids seen once no longer count as fully biased, a
+missing three-fold class (Ile) is filled with the mean of the two- and
+four-fold classes, and ENC is reported as None when any other class is
+missing. ENC is capped at the number of sense codons in the translation
+table. The ENC plot now uses GC3s, as in Wright’s expected curve. ENC values
+differ from earlier releases for most genes.</p>
 <p><em>1.3.0</em>: Added <code class="docutils literal notranslate"><span class="pre">codon_usage</span></code> (alias: <code class="docutils literal notranslate"><span class="pre">cu</span></code>), a codon usage table with
 counts, frequency per thousand codons, fraction within each amino acid, and RSCU,
 pooled or per gene (<code class="docutils literal notranslate"><span class="pre">-g/--per-gene</span></code>). Added <code class="docutils literal notranslate"><span class="pre">parity_rule_2_plot</span></code> (aliases:

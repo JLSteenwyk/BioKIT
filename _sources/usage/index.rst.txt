@@ -488,12 +488,19 @@ per amino acid) to 61 (no bias — synonymous codons used equally).
 Sequences whose length is not divisible by 3 are skipped. Stop
 codons are not counted.
 
+ENC follows Wright (1990) and matches codonW. Homozygosity (F) is
+averaged within each class of amino acids with the same number of
+codons. Amino acids seen fewer than twice are left out. If isoleucine
+is missing, its F is the mean of the two- and four-fold averages. If
+any other class is missing, ENC is reported as None, which is common
+for very short genes.
+
 Default output is one row per gene with gene_id and ENC. With
-``-v/--verbose``, GC3 is also included (consistent with the ENC
-vs. GC3 plot). With ``-p/--plot``, a scatter of ENC vs. GC3 per
-gene plus the expected curve under mutation-only bias is saved
-as a PNG. The expected curve uses Wright's formulation
-``ENC = 2 + s + 29 / (s² + (1-s)²)`` where s = GC3.
+``-v/--verbose``, GC3 is also included. With ``-p/--plot``, a
+scatter of ENC vs. GC3s per gene plus the expected curve under
+mutation-only bias is saved as a PNG. The expected curve uses
+Wright's formulation ``ENC = 2 + s + 29 / (s² + (1-s)²)`` where
+s = GC3s.
 
 With ``-r/--ratio``, three columns are added: GC3s (GC content at
 third positions of synonymous codons, which excludes stop codons and
@@ -511,7 +518,7 @@ Options: |br|
 *<fasta>*: first argument after function name should be a CDS fasta file |br|
 *-tt/\-\-translation_table*: code for the translation table to be used. Default: 1 (standard code) |br|
 *-v/\-\-verbose*: include per-gene GC3 alongside ENC |br|
-*-p/\-\-plot*: generate ENC vs. GC3 scatter with expected curve (saved as PNG) |br|
+*-p/\-\-plot*: generate ENC vs. GC3s scatter with expected curve (saved as PNG) |br|
 *-o/\-\-output*: output file path for the plot (default: enc_plot.png) |br|
 *-r/\-\-ratio*: add GC3s, expected ENC, and ENC ratio columns |br|
 *\-\-ratio-plot*: save a histogram of the ENC ratio (default: enc_ratio_plot.png); implies ``-r/--ratio`` |br|
@@ -596,7 +603,7 @@ positions of four-fold degenerate codons. Without mutation or
 selection biases between the two DNA strands, both values are 0.5.
 Deviations from 0.5 indicate that mutation bias, selection, or both
 shape codon usage. PR2 plots are often read alongside the neutrality
-plot and the ENC vs. GC3 plot.
+plot and the ENC vs. GC3s plot.
 
 Default output is the mean AT-bias and GC-bias across genes and the
 number of genes scored. With ``-v/--verbose``, per-gene values and the
