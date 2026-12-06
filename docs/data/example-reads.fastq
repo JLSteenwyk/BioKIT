@@ -1,0 +1,12 @@
+@intact
+ACGTTGCA
++
+IIIIIIII
+@trimmed
+CGTACGTTAA
++
+IIIIII!III
+@discarded
+TTGGAA
++
+II!III

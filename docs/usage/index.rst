@@ -4,7 +4,10 @@ Command reference
 =================
 
 Choose a category to find commands for your input. Each entry lists the
-command names, standalone executables, arguments, and options.
+command names, standalone executables, arguments, and options. In the
+usage lines, angle brackets denote values you supply and square brackets
+enclose optional arguments. For commands you can run on example files,
+see the :doc:`tutorials </tutorials/index>`.
 
 .. contents::
    :local:
@@ -17,7 +20,7 @@ General usage
 Calling functions
 #################
 
-.. code-block:: shell
+.. code-block:: text
 
    biokit <command> [optional command arguments]
 
@@ -64,7 +67,7 @@ Command line interface: bk_alignment_length; bk_aln_len
 
 Calculate the length of an alignment.
 
-.. code-block:: shell
+.. code-block:: text
 
 	biokit alignment_length <fasta>
 
@@ -86,9 +89,9 @@ as a two column file wherein the first column is the
 recoded character and the second column is the character
 in the alignment.
 
-.. code-block:: shell
+.. code-block:: text
 
-	biokit alignment_recoding <fasta> [-c/--code <code>]
+	biokit alignment_recoding <fasta> --code <code>
 
 Codes for which recoding scheme to use: |br|
 **RY-nucleotide** |br|
@@ -190,15 +193,14 @@ Alignment summary
 Function names: alignment_summary; aln_summary |br|
 Command line interface: bk_alignment_summary; bk_aln_summary
 
-Summary statistics for an alignment. Reported
-statistics include alignment length, number of taxa,
-number of parsimony sites, number of variable sites,
-number of constant sites, frequency of each character
-(including gaps, which are considered to be '-' or '?').
+Report alignment length, record count, site classifications, and character
+counts. In BioKIT 1.4.0, the variable-site total uses the same rule as the
+parsimony-informative total. See :doc:`the alignment example </tutorials/alignment>`
+for the effect of singleton changes.
 
-.. code-block:: shell
+.. code-block:: text
 
-	biokit alignment_summary <fasta> [-f/--format <tsv|json|yaml>]
+	biokit alignment_summary <fasta> [--format <tsv|json|yaml>]
 
 Options: |br|
 *<alignment>*: first argument after function name should be an alignment file |br|
@@ -209,34 +211,33 @@ Consensus sequence
 Function names: consensus_sequence; con_seq |br|
 Command line interface: bk_consensus_sequence; bk_con_seq
 
-Generates a consequence from a multiple sequence alignment file in FASTA format.
+Generate a consensus sequence from a multiple sequence alignment in FASTA format.
 
-.. code-block:: shell
+.. code-block:: text
 
-	biokit consensus_sequence <fasta> -t/--threshold <threshold> -ac/--ambiguous_character <ambiguous character>
+	biokit consensus_sequence <fasta> [--threshold <threshold>] [--ambiguous_character <character>]
 
 Options: |br|
-*<fasta>*: first argument after function name should be an alignment fasta file
-*<threshold>*: threshold for how common a residue must be to be represented
-*<ambiguous character>*: the ambiguity character to use. Default is 'N'
+*<fasta>*: aligned FASTA input |br|
+``--threshold`` sets the minimum fraction of non-gap residues supporting the consensus (default 0.7). |br|
+``--ambiguous_character`` sets the symbol for ties or insufficient support (default ``N``).
 
 Constant sites
 ##############
 Function names: constant_sites; con_sites |br|
 Command line interface: bk_constant_sites; bk_con_sites
 
-Calculate the number of constant sites in an alignment.
+After ignoring ``-`` and ``?``, BioKIT 1.4.0 reports a column as constant
+when exactly one character occurs at least twice. The column may also
+contain characters that occur only once. See :doc:`the worked example
+</tutorials/alignment>` for the distinction from a strictly invariant site.
 
-Constant sites are defined as a site in an
-alignment with the same nucleotide or amino
-acid sequence (excluding gaps) among all taxa.
+.. code-block:: text
 
-.. code-block:: shell
-
-	biokit constant_sites <fasta> [-v/\-\-verbose] [-f/--format <tsv|json|yaml>]
+	biokit constant_sites <fasta> [--verbose] [--format <tsv|json|yaml>]
 
 Options: |br|
-*<alignment>*: first argument after function name should be an alignment file
+*<alignment>*: first argument after function name should be an alignment file |br|
 *-v/\-\-verbose*: optional argument to print site-by-site categorization |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
@@ -246,15 +247,13 @@ Function names: parsimony_informative_sites; pi_sites; pis |br|
 Command line interface: bk_parsimony_informative_sites; bk_pi_sites; bk_pis
 
 Calculate the number of parsimony informative
-sites in an alignment.
+sites in an alignment. A column is parsimony-informative if it contains
+at least two different characters that each occur twice or more after
+excluding gaps (``-``) and missing values (``?``).
 
-Parsimony informative sites are defined as a
-site in an alignment with at least two nucleotides
-or amino acids that occur at least twice.
+.. code-block:: text
 
-.. code-block:: shell
-
-	biokit parsimony_informative_sites <fasta> [-v/\-\-verbose] [-f/--format <tsv|json|yaml>]
+	biokit parsimony_informative_sites <fasta> [--verbose] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<alignment>*: first argument after function name should be an alignment file |br|
@@ -268,13 +267,13 @@ Command line interface: bk_position_specific_score_matrix; bk_pssm
 
 Generates a position specific score matrix for an alignment.
 
-.. code-block:: shell
+.. code-block:: text
 
-	biokit position_specific_score_matrix <fasta> [-ac/--ambiguous_character <ambiguous character>]
+	biokit position_specific_score_matrix <fasta> [--ambiguous_character <ambiguous character>]
 
 Options: |br|
-*<fasta>*: first argument after function name should be an alignment fasta file
-*<ambiguous character>*: the ambiguity character to use. Default is 'N'
+*<fasta>*: aligned FASTA input |br|
+``--ambiguous_character`` specifies one additional character to ignore. By default BioKIT excludes ``-`` and ``?``.
 
 Transition/transversion ratio (Ti/Tv)
 #####################################
@@ -296,9 +295,9 @@ with a per-site classification (``transition``, ``transversion``,
 pairwise transversion is present, even when transitions are also
 present.
 
-.. code-block:: shell
+.. code-block:: text
 
-	biokit transition_transversion_ratio <fasta> [-v/--verbose] [-f/--format <tsv|json|yaml>]
+	biokit transition_transversion_ratio <fasta> [--verbose] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a nucleotide alignment fasta file |br|
@@ -310,16 +309,14 @@ Variable sites
 Function names: variable_sites; var_sites; vs |br|
 Command line interface: bk_variable_sites; bk_var_sites; bk_vs
 
-Calculate the number of variable sites in an
-alignment.
+In BioKIT 1.4.0, this command counts columns where at least two distinct
+characters each appear at least twice after ignoring ``-`` and ``?``.
+Columns that vary only through singleton characters are excluded.
+See :doc:`the alignment tutorial </tutorials/alignment>`.
 
-Variable sites are defined as a site in an
-alignment with at least two nucleotide or amino
-acid characters among all taxa.
+.. code-block:: text
 
-.. code-block:: shell
-
-	biokit variable_sites <fasta> [-v/\-\-verbose] [-f/--format <tsv|json|yaml>]
+	biokit variable_sites <fasta> [--verbose] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<alignment>*: first argument after function name should be an alignment file |br|
@@ -339,9 +336,9 @@ The input must be the coding sequence of a gene or
 genes. All genes are assumed to have sequence lengths
 divisible by three.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit gc_content_first_position <fasta> [-v/--verbose]
+   biokit gc_content_first_position <fasta> [--verbose]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -357,9 +354,9 @@ The input must be the coding sequence of a gene or
 genes. All genes are assumed to have sequence lengths
 divisible by three.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit gc_content_second_position <fasta> [-v/--verbose]
+   biokit gc_content_second_position <fasta> [--verbose]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -375,9 +372,9 @@ The input must be the coding sequence of a gene or
 genes. All genes are assumed to have sequence lengths
 divisible by three.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit gc_content_third_position <fasta> [-v/--verbose]
+   biokit gc_content_third_position <fasta> [--verbose]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -395,9 +392,9 @@ The input must be the coding sequence of a gene or
 genes. All genes are assumed to have sequence lengths
 divisible by three.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit gc_content_four_fold_degenerate_sites <fasta> [-tt/--translation_table <code>] [-v/--verbose]
+   biokit gc_content_four_fold_degenerate_sites <fasta> [--translation_table <code>] [--verbose]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -421,9 +418,9 @@ divisible by 3 are skipped, as are codons with ambiguous characters.
 Stop codons are reported with the amino acid ``*``. Codons are
 written with U, matching ``relative_synonymous_codon_usage``.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit codon_usage <fasta> [-g/--per-gene] [-tt/--translation_table <code>] [-f/--format <tsv|json|yaml>]
+   biokit codon_usage <fasta> [--per-gene] [--translation_table <code>] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a CDS fasta file |br|
@@ -461,13 +458,14 @@ With ``-r/--ratio``, three columns are added: GC3s (GC content at
 third positions of synonymous codons, which excludes stop codons and
 single-codon amino acids such as Met and Trp), the expected ENC given
 GC3s, and the ENC ratio, (expected − observed) / expected. Ratios near
-0 fit mutation bias alone; larger positive ratios suggest that other
-factors, such as selection, also shape codon usage.
+0 place a gene close to the expected curve. Positive ratios place it
+below the curve. See :doc:`the yeast example </tutorials/codon-bias>`
+for an interpretation of the output.
 ``--ratio-plot`` saves a histogram of the ENC ratio.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit effective_number_of_codons <fasta> [-tt/--translation_table <code>] [-v/--verbose] [-p/--plot] [-o/--output <file>] [-r/--ratio] [--ratio-plot [<file>]] [-f/--format <tsv|json|yaml>]
+   biokit effective_number_of_codons <fasta> [--translation_table <code>] [--verbose] [--plot] [--output <file>] [--ratio] [--ratio-plot [<file>]] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a CDS fasta file |br|
@@ -491,18 +489,17 @@ adaptiveness values (w_i) are derived from the reference, and
 each query gene is scored as the geometric mean of w_i across
 its synonymous codons.
 
-CAI ranges from 0 to 1; a value near 1 means the query gene's
-codon usage closely matches the reference (often interpreted as
-high expression potential). Sequences whose length is not
+CAI ranges from 0 to 1. Values near 1 indicate that the gene favors
+codons common in the reference set. Sequences whose length is not
 divisible by 3 are skipped. Single-codon families (Met, Trp
 under the standard code) and stop codons do not contribute. A
 pseudocount of 0.5 is added to reference codons with zero
 observations so that CAI remains defined for query genes that
 contain them.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit codon_adaptation_index <fasta> -r/--reference <reference_fasta> [-tt/--translation_table <code>] [-v/--verbose] [-f/--format <tsv|json|yaml>]
+   biokit codon_adaptation_index <fasta> --reference <reference_fasta> [--translation_table <code>] [--verbose] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a query CDS fasta file |br|
@@ -516,23 +513,21 @@ Neutrality plot
 Function names: neutrality_plot |br|
 Command line interface: bk_neutrality_plot
 
-Generate a neutrality plot: per-gene GC12 vs. GC3 with linear
-regression.
-
-The regression slope is a classical codon usage diagnostic.
-A slope near 1 indicates that codon usage is largely driven
-by mutation (similar pressure on all three codon positions),
-while a slope near 0 indicates that GC12 is constrained by
-selection while GC3 drifts.
+Fit a linear regression across genes with third-position GC content
+(GC3) as the predictor and mean GC content at the first two codon
+positions (GC12) as the response. A slope near 1 indicates that GC12
+changes about as much as GC3 across genes. A slope near 0 indicates
+little linear change in GC12 as GC3 varies. Inferring a cause such as
+selection or mutation bias requires additional evidence.
 
 Default output is the regression summary (slope, intercept,
 r-squared, n). With ``-v/--verbose``, the per-gene GC12 and
 GC3 values are also included. With ``-p/--plot``, a scatter
 plot with the regression line is saved as a PNG.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit neutrality_plot <fasta> [-v/--verbose] [-p/--plot] [-o/--output <file>] [-f/--format <tsv|json|yaml>]
+   biokit neutrality_plot <fasta> [--verbose] [--plot] [--output <file>] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a CDS fasta file |br|
@@ -548,22 +543,21 @@ Command line interface: bk_parity_rule_2_plot; bk_pr2; bk_pr2_plot
 
 Parity rule 2 analysis (Sueoka 1995). For each gene, calculate the
 AT-bias, A3/(A3+T3), and the GC-bias, G3/(G3+C3), at the third
-positions of four-fold degenerate codons. Without mutation or
-selection biases between the two DNA strands, both values are 0.5.
-Deviations from 0.5 indicate that mutation bias, selection, or both
-shape codon usage. PR2 plots are often read alongside the neutrality
-plot and the ENC vs. GC3s plot.
+positions of four-fold degenerate codons. A value of 0.5 marks equal
+use of the two bases in that pair. Deviations describe the direction
+and magnitude of base-use asymmetry. See
+:doc:`the worked PR2 example </tutorials/codon-bias>`.
 
 Default output is the mean AT-bias and GC-bias across genes and the
 number of genes scored. With ``-v/--verbose``, per-gene values and the
-number of four-fold degenerate sites are also included. Genes without
-both A/T and G/C at four-fold degenerate sites are listed but not
-scored. With ``-p/--plot``, a scatter of AT-bias against GC-bias is
+number of four-fold degenerate sites are also included. A gene
+contributes to the means only when both A3+T3 and G3+C3 are positive.
+With ``-p/--plot``, a scatter of AT-bias against GC-bias is
 saved as a PNG.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit parity_rule_2_plot <fasta> [-tt/--translation_table <code>] [-v/--verbose] [-p/--plot] [-o/--output <file>] [-f/--format <tsv|json|yaml>]
+   biokit parity_rule_2_plot <fasta> [--translation_table <code>] [--verbose] [--plot] [--output <file>] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a CDS fasta file |br|
@@ -578,31 +572,20 @@ Gene-wise relative synonymous codon usage (gRSCU)
 Function names: gene_wise_relative_synonymous_codon_usage; gene_wise_rscu; gw_rscu; grscu |br|
 Command line interface: bk_gene_wise_relative_synonymous_codon_usage; bk_gene_wise_rscu; bk_gw_rscu; bk_grscu
 
-Calculate gene-wise relative synonymous codon usage (gRSCU).
-
-Codon usage bias examines biases for codon usage of
-a particular gene. We adapted RSCU to be applied to
-individual genes rather than only codons. Specifically,
-gRSCU is the mean (or median) RSCU value observed
-in a particular gene. This provides insight into how
-codon usage bias influences codon usage for a particular
-gene. This function also outputs the standard deviation
-of RSCU values for a given gene.
-
-The output is col 1: the gene identifier; col 2: the
-gRSCU based on the mean RSCU value observed in a gene;
-col 3: the gRSCU based on the median RSCU value observed
-in a gene; and the col 4: the standard deviation of
-RSCU values observed in a gene.
+Calculate pooled RSCU across the input coding sequences, then look up the
+value for every recognized codon occurrence in each gene. The four output
+columns are FASTA ID, mean, median, and sample standard deviation of those
+values. Use the same input collection when comparing gene scores.
+See :ref:`the yeast example <tutorial-gene-wise-rscu>`.
 
 Custom genetic codes can be used as input and should
 be formatted with the codon in the first column and the
 resulting amino acid in the second column.
 
-.. code-block:: shell
+.. code-block:: text
 
    biokit gene_wise_relative_synonymous_codon_usage <fasta>
-   [-tt/--translation_table <code>] [-f/--format <tsv|json|yaml>]
+   [--translation_table <code>] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -620,16 +603,17 @@ Calculate relative synonymous codon usage.
 Relative synonymous codon usage is the ratio
 of the observed frequency of codons over the
 expected frequency given that all the synonymous
-codons for the same amino acids are used equally.
+codons for the same amino acids are used equally. See the
+:doc:`yeast codon-usage tutorial </tutorials/codon-usage>` for an example.
 
 Custom genetic codes can be used as input and should
 be formatted with the codon in the first column and the
 resulting amino acid in the second column.
 
-.. code-block:: shell
+.. code-block:: text
 
    biokit relative_synonymous_codon_usage <fasta>
-   [-tt/--translation_table <code>] [-f/--format <tsv|json|yaml>]
+   [--translation_table <code>] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -653,9 +637,9 @@ Custom genetic codes can be used as input and should
 be formatted with the codon in the first column and the
 resulting amino acid in the second column.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit translate_sequence <fasta> [-tt/--translation_table <code> -o/--output <output_file>]
+   biokit translate_sequence <fasta> [--translation_table <code>] [--output <output_file>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -667,6 +651,12 @@ to it.
 
 FASTQ file functions
 --------------------
+
+Use uncompressed files ending in ``.fastq`` or ``.fq`` for subsetting
+and trimming. BioKIT replaces that suffix to generate output paths.
+With a different suffix, a generated path can coincide with an input file.
+For a step-by-step example with explicit output names, see
+:doc:`the single-end trimming tutorial </tutorials/fastq>`.
 
 FASTQ read lengths
 ##################
@@ -681,9 +671,9 @@ FASTQ file will be reported. To obtain
 the lengths of all FASTQ reads, use the
 verbose option.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit fastq_read_lengths <fastq> [-v/--verbose] [-f/--format <tsv|json|yaml>]
+   biokit fastq_read_lengths <fastq> [--verbose] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fastq>*: first argument after function name should be a FASTQ file |br|
@@ -701,9 +691,9 @@ Pass ``-`` as the input to read from stdin. By default the FASTA
 output is written to stdout; use ``-o/--output`` to write to a file
 instead.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit fastq_to_fasta <fastq> [-o/--output <file>]
+   biokit fastq_to_fasta <fastq> [--output <file>]
 
 Options: |br|
 *<fastq>*: first argument after function name should be a FASTQ file (or ``-`` for stdin) |br|
@@ -729,9 +719,9 @@ information is maintained.
 
 Files are output with the suffix "_subset.fq"
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit subset_pe_fastq_reads <fastq1> <fastq2> [-p/--percent <percent> -s/--seed <seed> -o/--output_file <output_file>]
+   biokit subset_pe_fastq_reads <fastq1> <fastq2> [--percent <percent>] [--seed <seed>]
 
 Options: |br|
 *<fastq1>*: first argument after function name should be the name of one of the fastq files |br|
@@ -758,9 +748,9 @@ and time.
 
 Output files will have the suffix "_subset.fq"
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit subset_se_fastq_reads <fastq> [-p/--percent <percent> -s/--seed <seed> -o/--output_file <output_file>]
+   biokit subset_se_fastq_reads <fastq> [--percent <percent>] [--seed <seed>] [--output_file <output_file>]
 
 Options: |br|
 *<fastq>*: first argument after function name should be the name of one of the fastq files |br|
@@ -778,14 +768,14 @@ Trim adapters from paired-end FASTQ data.
 FASTQ data will be trimmed according to
 exact match to known adapter sequences.
 
-Output file has the suffix "_adapter_removed.fq"
-or can be named by the user with the
-output_file argument.
+With ``.fq`` or ``.fastq`` inputs, paired reads have the output suffix
+``_paired_adapter_trimmed.fq``. Surviving reads whose mate was removed
+have the suffix ``_unpaired_adapter_trimmed.fq``.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit trim_pe_adapters_fastq <fastq1> <fastq2> [-a/--adapters TruSeq2-PE -l/--length 20]
-   [-f/--format <tsv|json|yaml>]
+   biokit trim_pe_adapters_fastq <fastq1> <fastq2> [--adapters <name>] [--length <length>]
+   [--format <tsv|json|yaml>]
 
 
 Adapters available: |br|
@@ -820,10 +810,10 @@ reads that passed quality thresholds are
 saved to files with the suffix
 "_unpaired_trimmed.fq."
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit trim_pe_fastq <fastq1> <fastq2> [-m/--minimum 20 -l/--length 20]
-   [-f/--format <tsv|json|yaml>]
+   biokit trim_pe_fastq <fastq1> <fastq2> [--minimum <quality>] [--length <length>]
+   [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fastq1>*: first argument after function name should be the name of one of the fastq files |br|
@@ -842,14 +832,13 @@ Trim adapters from single-end FASTQ data.
 FASTQ data will be trimmed according to
 exact match to known adapter sequences.
 
-Output file has the suffix "_adapter_removed.fq"
-or can be named by the user with the
-output_file argument.
+With a ``.fq`` or ``.fastq`` input, the default output suffix is
+``_adapter_trimmed.fq``. Use ``--output_file`` to choose another path.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit trim_se_adapters_fastq <fastq> [-a/--adapters TruSeq2-SE -l/--length 20]
-   [-f/--format <tsv|json|yaml>]
+   biokit trim_se_adapters_fastq <fastq> [--adapters <name>] [--length <length>] [--output_file <file>]
+   [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fastq>*: first argument after function name should be the fastq file |br|
@@ -863,19 +852,16 @@ Trim SE FASTQ reads
 Function names: trim_se_fastq_reads; trim_se_fastq |br|
 Command line interface: bk_trim_se_fastq_reads; bk_trim_se_fastq
 
-Quality trim single-end FASTQ data.
+Trim at the first base below the Phred+33 quality cutoff. Keep a trimmed
+prefix if it meets the length threshold. Reads with all bases above or
+equal to the quality cutoff pass through intact. The default output
+suffix is ``_trimmed.fq`` for inputs ending in ``.fastq`` or ``.fq``.
+See :doc:`the single-end FASTQ tutorial </tutorials/fastq>`.
 
-FASTQ data will be trimmed according to
-quality score and length of the reads.
-Users can specify quality and length
-thresholds. Output file has the suffix
-"_trimmed.fq" or can be named by the user
-with the output_file argument.
+.. code-block:: text
 
-.. code-block:: shell
-
-   biokit trim_se_fastq <fastq> [-m/--minimum 20 -l/--length 20]
-   [-f/--format <tsv|json|yaml>]
+   biokit trim_se_fastq <fastq> [--minimum <quality>] [--length <length>] [--output_file <file>]
+   [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fastq>*: first argument after function name should be the fastq file |br|
@@ -895,10 +881,10 @@ Command line interface: bk_assembly_curve; bk_asm_curve
 Output cumulative length vs. contig rank (sorted by descending length).
 Researchers plot this to visually compare assemblies.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit assembly_curve <fasta> [-p/--plot] [-o/--output <file>]
-   [-f/--format <tsv|json|yaml>]
+   biokit assembly_curve <fasta> [--plot] [--output <file>]
+   [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -918,9 +904,9 @@ either guanines or cytosines. To obtain
 GC content per FASTA entry, use the verbose
 option.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit gc_content <fasta> [-v/--verbose] [-f/--format <tsv|json|yaml>]
+   biokit gc_content <fasta> [--verbose] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -932,27 +918,24 @@ Genome assembly metrics
 Function names: genome_assembly_metrics; assembly_metrics |br|
 Command line interface: bk_genome_assembly_metrics; bk_assembly_metrics
 
-Calculate L50, L90, N50, N90, GC content, assembly size,
-number of scaffolds, number and sum length
-of large scaffolds, frequency of A, T, C, and G.
+Summarize the lengths and composition of FASTA records in an assembly.
+For a worked example with both text and JSON output, follow
+:doc:`the assembly tutorial </tutorials/assembly>`.
 
-L50: The smallest number of contigs whose length sum makes up half of the genome size. |br|
-L90: The smallest number of contigs whose length sum makes up 90% of the genome size. |br|
-N50: The sequence length of the shortest contig at half of the genome size. |br|
-N90: The sequence length of the shortest contig at 90% of the genome size. |br|
-GC content: The fraction of bases that are either guanines or cytosines. |br|
-Assembly size: The sum length of all contigs in an assembly. |br|
-Number of scaffolds: The total number of scaffolds in an assembly. |br|
-Number of large scaffolds: The total number of scaffolds that are greater than the threshold for small scaffolds. |br|
-Sum length of large scaffolds: The sum length of all large scaffolds. |br|
-Frequency of A: The number of occurrences of A corrected by assembly size. |br|
-Frequency of T: The number of occurrences of T corrected by assembly size. |br|
-Frequency of C: The number of occurrences of C corrected by assembly size. |br|
-Frequency of G: The number of occurrences of G corrected by assembly size.
+- **N50 and N90** are contig lengths. Sort the records from longest to
+  shortest and add their lengths. N50 is the length of the contig that
+  first brings the total to at least 50% of the assembly. N90 uses 90%.
+- **L50 and L90** are the numbers of contigs needed to reach those totals.
+- **Assembly size** is the sum of all record lengths. BioKIT also reports
+  the total number of records and the length of the longest.
+- **Large scaffolds** are records longer than the selected threshold.
+  BioKIT reports their count and combined length.
+- **Base composition** includes overall GC content and the fraction of the
+  assembly occupied by each of A, T, C, and G.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit genome_assembly_metrics <fasta> [-t/--threshold <int>] [-f/--format <tsv|json|yaml>]
+   biokit genome_assembly_metrics <fasta> [--threshold <int>] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -967,10 +950,10 @@ Command line interface: bk_l50
 
 Calculates L50 for a genome assembly.
 
-L50 is the smallest number of contigs whose length sum
-makes up half of the genome size.
+Sort contigs from longest to shortest. L50 is the number of contigs
+needed for their cumulative length to reach at least 50% of the assembly.
 
-.. code-block:: shell
+.. code-block:: text
 
    biokit l50 <fasta>
 
@@ -984,10 +967,10 @@ Command line interface: bk_l90
 
 Calculates L90 for a genome assembly.
 
-L90 is the smallest number of contigs whose length sum
-makes up 90% of the genome size.
+Sort contigs from longest to shortest. L90 is the number of contigs
+needed for their cumulative length to reach at least 90% of the assembly.
 
-.. code-block:: shell
+.. code-block:: text
 
    biokit l90 <fasta>
 
@@ -1001,7 +984,7 @@ Command line interface: bk_longest_scaffold; bk_longest_scaff; bk_longest_contig
 
 Determine the length of the longest scaffold in a genome assembly.
 
-.. code-block:: shell
+.. code-block:: text
 
    biokit longest_scaffold <fasta>
 
@@ -1015,9 +998,10 @@ Command line interface: bk_n50
 
 Calculates N50 for a genome assembly.
 
-N50 is the sequence length of the shortest contig at 50% of the genome size.
+Sort contigs from longest to shortest. N50 is the length of the contig
+that brings their cumulative length to at least 50% of the assembly.
 
-.. code-block:: shell
+.. code-block:: text
 
    biokit n50 <fasta>
 
@@ -1031,9 +1015,10 @@ Command line interface: bk_n90
 
 Calculates N90 for a genome assembly.
 
-N90 is the sequence length of the shortest contig at 90% of the genome size.
+Sort contigs from longest to shortest. N90 is the length of the contig
+that brings their cumulative length to at least 90% of the assembly.
 
-.. code-block:: shell
+.. code-block:: text
 
    biokit n90 <fasta>
 
@@ -1049,9 +1034,9 @@ Calculate number and total sequence length of
 large scaffolds. Each value is represented as
 column 1 and column 2 in the output, respectively.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit number_of_large_scaffolds <fasta> [-t/--threshold <int>]
+   biokit number_of_large_scaffolds <fasta> [--threshold <int>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file
@@ -1070,7 +1055,7 @@ determine the number of predicted genes in a
 coding sequence or protein FASTA file with this
 function.
 
-.. code-block:: shell
+.. code-block:: text
 
    biokit number_of_scaffolds <fasta>
 
@@ -1089,7 +1074,7 @@ the length of a genome assembly, but can also be
 used, for example, to determine the sum length
 of all coding sequences.
 
-.. code-block:: shell
+.. code-block:: text
 
    biokit sum_of_scaffold_lengths <fasta>
 
@@ -1109,9 +1094,9 @@ Calculate the frequency of characters in a FASTA file.
 This can be used to determine the frequency of A, T, C, and G
 in a genome or the frequency of amino acids in a proteome.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit character_frequency <fasta> [-f/--format <tsv|json|yaml>]
+   biokit character_frequency <fasta> [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -1137,9 +1122,9 @@ Default output reports aggregated O/E across all sequences.
 With ``-v/--verbose``, reports O/E per sequence (one row per
 sequence, one column per dinucleotide).
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit dinucleotide_odds <fasta> [-v/--verbose] [-f/--format <tsv|json|yaml>]
+   biokit dinucleotide_odds <fasta> [--verbose] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -1192,6 +1177,8 @@ undefined and appears as ``NA`` in TSV and ``null`` in JSON and YAML.
 - ``-f``, ``--format`` selects ``tsv`` (default), ``json``, or ``yaml``.
   TSV includes a header. All formats retain input order and repeated FASTA IDs.
 
+Compare forward and reverse-complement records in the :doc:`strand skew tutorial </tutorials/skew>`.
+
 Get FASTA entry (faidx)
 #######################
 Function names: faidx; get_entry; ge |br|
@@ -1203,9 +1190,9 @@ This function works similarly to the faidx function
 in samtools, but does not require indexing the
 sequence file.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit faidx <fasta> -e/--entry <entry>
+   biokit faidx <fasta> --entry <entry>
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -1225,9 +1212,9 @@ Input and output file formats are specified with the
 input and output files are specified with the \-\-input_file
 and \-\-output_file arguments.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit file_format_converter -i/--input_file <input_file> -iff/--input_file_format <input_file_format>  -o/--output_file <output_file> -off/--output_file_format <output_file_format>
+   biokit file_format_converter --input_file <input_file> --input_file_format <input_file_format>  --output_file <output_file> --output_file_format <output_file_format>
 
 Options: |br|
 *-i/\-\-input_file*: input file name
@@ -1249,9 +1236,9 @@ can be specified as a comma-separated list. For CDS features, the
 ``--translate`` option outputs the protein translation instead of
 the nucleotide sequence.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit genbank_to_fasta <genbank> [-t/--feature_type <type>] [--translate] [-o/--output <file>]
+   biokit genbank_to_fasta <genbank> [--feature_type <type>] [--translate] [--output <file>]
 
 Options: |br|
 *<genbank>*: first argument after function name should be a GenBank flat file |br|
@@ -1274,9 +1261,9 @@ non-ACGT characters (e.g., N) are skipped. With ``--canonical``,
 each k-mer and its reverse complement are collapsed into the
 lexicographically smaller one.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit kmer_frequency <fasta> -k/--kmer_size <int> [--canonical] [-v/--verbose] [-f/--format <tsv|json|yaml>]
+   biokit kmer_frequency <fasta> --kmer_size <int> [--canonical] [--verbose] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -1304,9 +1291,9 @@ With ``--extract``, outputs the ORF sequences as FASTA instead of a
 tabular report. Combine with ``--protein`` to output protein
 translations rather than nucleotide sequences.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit find_orfs <fasta> [-m/--min_length <int>] [-tt/--translation_table <int>] [--extract] [--protein] [-f/--format <tsv|json|yaml>]
+   biokit find_orfs <fasta> [--min_length <int>] [--translation_table <int>] [--extract] [--protein] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -1329,9 +1316,9 @@ sequence with the longest run length, base, and 1-based start
 position. With ``--per-base``, reports the longest run length
 for each of A, C, G, T per sequence.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit homopolymer_runs <fasta> [--per-base] [-f/--format <tsv|json|yaml>]
+   biokit homopolymer_runs <fasta> [--per-base] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -1343,17 +1330,12 @@ Multiple line to single line FASTA
 Function names: multiple_line_to_single_line_fasta; ml2sl |br|
 Command line interface: bk_multiple_line_to_single_line_fasta; bk_ml2sl
 
-Converts FASTA files with multiple lines
-per sequence to a FASTA file with the sequence
-represented on one line.
+Write each record as its FASTA ID and one line of sequence. Redirect
+standard output to save the result. Use a different filename for the output.
 
 .. code-block:: shell
 
-   biokit multiple_line_to_single_line_fasta <fasta> [-o/--output <output_file>]
-
-Options: |br|
-*<fasta>*: first argument after function name should be a fasta file |br|
-*-o/\-\-output*: optional argument to name the output file
+   biokit multiple_line_to_single_line_fasta sequences.fa > unwrapped.fa
 
 FASTA deduplication
 ###################
@@ -1368,9 +1350,9 @@ The first occurrence of each unique sequence is kept.
 Output will have the suffix ".dedup.fa" unless
 the user specifies a different output file name.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit fasta_deduplication <fasta> [-o/--output <output_file>]
+   biokit fasta_deduplication <fasta> [--output <output_file>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -1389,9 +1371,9 @@ Uses BioPython's ProteinAnalysis to compute the charge
 of each protein sequence in a FASTA file at the specified
 pH (default 7.0).
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit protein_charge <fasta> [-p/--pH <pH_value>] [-f/--format <tsv|json|yaml>]
+   biokit protein_charge <fasta> [--pH <pH_value>] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a protein fasta file |br|
@@ -1413,9 +1395,9 @@ Uses BioPython's ProtParam for the computations. Stop characters
 containing other non-standard residues may produce null values
 for some properties.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit protein_properties <fasta> [-f/--format <tsv|json|yaml>]
+   biokit protein_properties <fasta> [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a protein fasta file |br|
@@ -1433,9 +1415,9 @@ fragment sizes for each sequence in a FASTA file.
 Output columns (tab-separated):
 seq_id, enzyme, num_sites, positions, fragment_sizes.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit restriction_sites <fasta> -e/--enzymes <enzyme1,enzyme2,...>
+   biokit restriction_sites <fasta> --enzymes <enzyme1,enzyme2,...>
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -1451,9 +1433,9 @@ Calculate melting temperature (Tm) for nucleotide sequences
 using nearest-neighbor thermodynamics. Designed for short
 sequences such as primers and oligos.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit melting_temperature <fasta> [--na <mM>] [--oligo_conc <nM>] [-f/--format <tsv|json|yaml>]
+   biokit melting_temperature <fasta> [--na <mM>] [--oligo_conc <nM>] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -1474,9 +1456,9 @@ absolute count or ``-p/--percent`` for a percentage. If neither
 is specified, 10 percent is drawn by default. Output is written
 to stdout unless ``-o/--output`` is provided.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit sample_sequences <fasta> [-n/--number <int>] [-p/--percent <float>] [-s/--seed <int>] [-o/--output <file>]
+   biokit sample_sequences <fasta> [--number <int>] [--percent <float>] [--seed <int>] [--output <file>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file (or ``-`` for stdin) |br|
@@ -1498,9 +1480,9 @@ and statistical tests.
 Output will have the suffix ".shuffled.fa" unless
 the user specifies a different output file name.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit shuffle_sequences <fasta> [-o/--output <output_file>] [-s/--seed <seed>]
+   biokit shuffle_sequences <fasta> [--output <output_file>] [--seed <seed>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -1519,9 +1501,9 @@ Remove FASTA entry from multi-FASTA file.
 Output will have the suffix "pruned.fa" unless
 the user specifies a different output file name.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit remove_fasta_entry <fasta> -e/--entry <entry> [-o/--output <output_file>]
+   biokit remove_fasta_entry <fasta> --entry <entry> [--output <output_file>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -1545,9 +1527,9 @@ kept in the resulting file.
 Output will have the suffix "long_seqs.fa" unless
 the user specifies a different output file name.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit remove_short_sequences <fasta> -t/--threshold <threshold> [-o/--output <output_file>]
+   biokit remove_short_sequences <fasta> --threshold <threshold> [--output <output_file>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -1569,9 +1551,9 @@ file wherein the first column is the current FASTA entry name and
 the second column is the new FASTA entry name in the resulting
 output FASTA file.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit rename_fasta_entries <fasta> -i/--idmap <idmap> [-o/--output <output_file>]
+   biokit rename_fasta_entries <fasta> --idmap <idmap> [--output <output_file>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -1586,9 +1568,9 @@ Command line interface: bk_reorder_by_sequence_length; bk_reorder_by_seq_len
 Reorder FASTA file entries from the longest entry
 to the shortest entry.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit reorder_by_sequence_length <fasta> [-o/--output <output_file>]
+   biokit reorder_by_sequence_length <fasta> [--output <output_file>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -1605,9 +1587,9 @@ Generates the sequence complement for all entries
 in a multi-FASTA file. To generate a reverse sequence
 complement, add the -r/--reverse argument.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit sequence_complement <fasta> [-r/--reverse]
+   biokit sequence_complement <fasta> [--reverse]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -1620,9 +1602,9 @@ Command line interface: bk_sequence_length; bk_seq_len
 
 Calculate sequence length of each FASTA entry.
 
-.. code-block:: shell
+.. code-block:: text
 
-   biokit sequence_length <fasta> [-f/--format <tsv|json|yaml>]
+   biokit sequence_length <fasta> [--format <tsv|json|yaml>]
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
@@ -1635,7 +1617,7 @@ Command line interface: bk_single_line_to_multiple_line_fasta; bk_sl2ml
 
 Convert a single-line FASTA file to 60-character wrapped sequence lines.
 
-.. code-block:: shell
+.. code-block:: text
 
    biokit single_line_to_multiple_line_fasta <fasta>
 
