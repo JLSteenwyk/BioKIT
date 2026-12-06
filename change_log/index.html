@@ -127,6 +127,13 @@
   <section id="change-log">
 <span id="id1"></span><h1>Change log<a class="headerlink" href="#change-log" title="Link to this heading"></a></h1>
 <p>Major changes to BioKIT are summarized here.</p>
+<p><em>1.4.2</em> Alignment site counts now ignore missing nucleotide N
+and retain protein N as asparagine. Use <code class="docutils literal notranslate"><span class="pre">--sequence-type</span> <span class="pre">protein</span></code> when
+a protein alignment contains only DNA-compatible letters. Gaps, question
+marks, stop symbols and X are excluded from site classifications.
+GC content uses called bases and pools every FASTA record. Verbose GC
+output preserves repeated IDs and input order. With no called bases,
+standalone and assembly GC return <code class="docutils literal notranslate"><span class="pre">NA</span></code> in text or <code class="docutils literal notranslate"><span class="pre">null</span></code> in JSON and YAML.</p>
 <p><em>1.4.1</em> corrects the classification of alignment sites. After excluding
 <code class="docutils literal notranslate"><span class="pre">-</span></code> and <code class="docutils literal notranslate"><span class="pre">?</span></code>, columns with two or more distinct characters are variable,
 including singleton changes. Columns with one distinct character are
