@@ -6,6 +6,7 @@ import pytest
 from mock import patch
 
 from biokit.biokit import Biokit
+from biokit.version import __version__
 
 here = Path(__file__)
 sample_files = here.parent.parent / "sample_files"
@@ -34,6 +35,13 @@ def _run_cli(args: list[str]) -> str:
             Biokit()
 
     return "\n".join(str(call.args[0]) for call in mocked_print.call_args_list)
+
+
+@pytest.mark.integration
+def test_version_command_and_alias_agree():
+    output = _run_cli(["biokit", "version"])
+    assert f"Version: {__version__}" in output
+    assert _run_cli(["biokit", "v"]) == output
 
 
 def _parse_scalar(value: str):

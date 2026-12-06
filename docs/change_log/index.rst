@@ -36,7 +36,8 @@ Python versions to 3.11, 3.12, and 3.13 only.
 *1.4.0*: Added :ref:`nucleotide skew <nucleotide-skew-command>` (alias
 ``nt_skew``) to report AT and GC skew per DNA FASTA record, with optional
 base counts and TSV, JSON, or YAML output. Removed the unused ``cython``
-runtime dependency.
+runtime dependency. Fixed ``biokit version`` to display the same version
+information as ``biokit v``.
 
 *1.3.1*: ``effective_number_of_codons`` now follows Wright (1990) and
 matches codonW. Amino acids seen once no longer count as fully biased, a

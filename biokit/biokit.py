@@ -451,7 +451,7 @@ class Biokit(object):
         sys.exit(1)
 
     # print version
-    def version(self):
+    def version(self, argv=None):
         print(
             textwrap.dedent(
                 f"""\
