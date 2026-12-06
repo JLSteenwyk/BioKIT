@@ -1,5 +1,3 @@
-.. _developer_workflow:
-
 Developer Workflow
 ==================
 

@@ -113,6 +113,4 @@ biokit -h
 
 ## Development
 
-Common local quality checks and profiling workflows are documented in:
-
-- `docs/dev/developer_workflow.rst`
+See the [contributor guide](CONTRIBUTING.rst) for local quality checks and profiling commands.

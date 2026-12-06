@@ -1,117 +1,78 @@
-.. image:: _static/img/logo.png
-   :width: 55%
-   :align: center
-   :target: https://jlsteenwyk.com/BioKIT
+.. _biokit:
 
-^^^^^
+.. rst-class:: docs-home
 
+Analyze sequences and genome assemblies
+=======================================
 
-BioKIT, a versatile toolkit for processing or conducting analyses
-on alignments, coding sequences, fastq files, and genome files.
+.. container:: docs-intro
 
-If you found BioKIT useful, please cite *BioKIT: a versatile toolkit
-for processing and analyzing diverse types of sequence data*. Genetics. doi: |doiLink|_.
+   Use BioKIT to summarize alignments, measure codon usage, trim FASTQ reads,
+   and assess genome assemblies from the command line.
 
-.. _doiLink: https://academic.oup.com/genetics/advance-article/doi/10.1093/genetics/iyac079/6583183
-.. |doiLink| replace:: 10.1093/genetics/iyac079
+   .. container:: docs-home-actions
+
+      :doc:`Browse commands <usage/index>`
+
+.. _biokit-quick-start:
 
 Quick Start
 -----------
-**1) Installation**
 
-To install using *pip*, we strongly recommend building a virtual environment to avoid 
-software dependency issues. To do so, execute the following commands:
+Download the :download:`example genome assembly <data/GCA_000734955.1_ASM73495v1_genomic.fna>`.
+From the directory containing the file, install BioKIT with Python 3.12 or
+newer and calculate the assembly's N50.
 
-.. code-block:: shell
+.. container:: docs-first-command
 
-	# create virtual environment
-	python -m venv .venv
-	# activate virtual environment
-	source .venv/bin/activate
-	# install biokit
-	pip install jlsteenwyk-biokit
+   .. code-block:: shell
 
-**Note, the virtual environment must be activated to use biokit.**
+      python -m pip install jlsteenwyk-biokit
+      biokit n50 GCA_000734955.1_ASM73495v1_genomic.fna
 
-After using BioKIT, you may wish to deactivate your virtual environment and can do so using the following command:
+BioKIT prints ``124187``. At least half of the assembly is in sequences
+124,187 bases or longer. See :doc:`the installation guide <getting_started/index>`
+for virtual environments, conda, and source installs.
 
-.. code-block:: shell
+Explore the docs
+----------------
 
-	# deactivate virtual environment
-	deactivate
+.. container:: docs-paths
 
-|
+   :doc:`Find a command <usage/index>`
+      Look up inputs, options, and aliases for each BioKIT command.
 
-Similarly, to install from source, we strongly recommend using a virtual environment. To do so, use the
-following commands:
+   :doc:`Follow a tutorial <tutorials/index>`
+      Work through genome assembly statistics, alignment summaries, or codon usage with example data.
 
-.. code-block:: shell
+   :doc:`Get help <frequently_asked_questions/index>`
+      Troubleshoot installation or request a feature.
 
-	# download
-	git clone https://github.com/JLSteenwyk/BioKIT.git
-	cd BioKIT/
-	# create virtual environment
-	python -m venv .venv
-	# activate virtual environment
-	source .venv/bin/activate
-	# install
-	make install
+Citation
+--------
 
-To deactivate your virtual environment, use the following command:
-
-.. code-block:: shell
-
-	# deactivate virtual environment
-	deactivate
-
-**Note, the virtual environment must be activated to use biokit.**
-
-|
-
-To use BioKIT in a conda environment, create one with Python 3.12 or newer
-and install BioKIT with pip:
-
-.. code-block:: shell
-
-	conda create -n biokit python=3.12
-	conda activate biokit
-	pip install jlsteenwyk-biokit
-
-|
-
-**2) Usage**
-
-Get the help message from BioKIT:
-
-.. code-block:: shell
-
-	biokit -h
-
-|
-
-After successful installation, BioKIT can be used in diverse applications.
-In this figure, we showcase three examples, which cover a small number of
-total possibilities, where BioKIT can be used. For each example, steps
-that can be executed by BioKIT are shown in bold.
-
-|workflows|
-
-.. |workflows| image:: _static/img/workflows.png 
-   :width: 100%
-
-
-^^^^
-
+If you use BioKIT, cite Steenwyk et al. (2022), *BioKIT: a versatile toolkit
+for processing and analyzing diverse types of sequence data*, Genetics,
+`doi:10.1093/genetics/iyac079 <https://doi.org/10.1093/genetics/iyac079>`_.
 
 .. toctree::
-	:maxdepth: 4
+   :caption: Get started
+   :hidden:
 
-	about/index
-	usage/index
-	tutorials/index
-	dev/developer_workflow
-	change_log/index
-	other_software/index
-	frequently_asked_questions/index
+   getting_started/index
+   tutorials/index
 
-^^^^
+.. toctree::
+   :caption: Use BioKIT
+   :hidden:
+
+   usage/index
+   frequently_asked_questions/index
+
+.. toctree::
+   :caption: Project
+   :hidden:
+
+   about/index
+   Release notes <change_log/index>
+   other_software/index

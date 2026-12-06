@@ -4,8 +4,6 @@
 Change log
 ==========
 
-^^^^^
-
 Major changes to BioKIT are summarized here.
 
 *0.1.0*: Functions that remove adapters from FASTQ files (trim_se_adapters_fastq
