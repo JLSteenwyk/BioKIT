@@ -383,9 +383,8 @@ H = C <br/></p>
 <p>Function names: alignment_summary; aln_summary <br/>
 Command line interface: bk_alignment_summary; bk_aln_summary</p>
 <p>Report alignment length, record count, site classifications, and character
-counts. In BioKIT 1.4.0, the variable-site total uses the same rule as the
-parsimony-informative total. See <a class="reference internal" href="../tutorials/alignment.html"><span class="doc">the alignment example</span></a>
-for the effect of singleton changes.</p>
+counts. Variable sites include both parsimony-informative columns and
+columns with singleton variation. See <a class="reference internal" href="../tutorials/alignment.html"><span class="doc">the alignment example</span></a> for a comparison with BioKIT 1.4.0.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>biokit alignment_summary &lt;fasta&gt; [--format &lt;tsv|json|yaml&gt;]
 </pre></div>
 </div>
@@ -410,9 +409,10 @@ Command line interface: bk_consensus_sequence; bk_con_seq</p>
 <h3>Constant sites<a class="headerlink" href="#constant-sites" title="Link to this heading"></a></h3>
 <p>Function names: constant_sites; con_sites <br/>
 Command line interface: bk_constant_sites; bk_con_sites</p>
-<p>After ignoring <code class="docutils literal notranslate"><span class="pre">-</span></code> and <code class="docutils literal notranslate"><span class="pre">?</span></code>, BioKIT 1.4.0 reports a column as constant
-when exactly one character occurs at least twice. The column may also
-contain characters that occur only once. See <a class="reference internal" href="../tutorials/alignment.html"><span class="doc">the worked example</span></a> for the distinction from a strictly invariant site.</p>
+<p>Count columns with exactly one distinct observed character after removing
+<code class="docutils literal notranslate"><span class="pre">-</span></code> and <code class="docutils literal notranslate"><span class="pre">?</span></code> and folding case. A single observation is sufficient.
+A column made entirely of missing calls contributes to neither total.
+Other symbols, including ambiguity codes, are compared literally.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>biokit constant_sites &lt;fasta&gt; [--verbose] [--format &lt;tsv|json|yaml&gt;]
 </pre></div>
 </div>
@@ -477,9 +477,9 @@ present.</p>
 <h3>Variable sites<a class="headerlink" href="#variable-sites" title="Link to this heading"></a></h3>
 <p>Function names: variable_sites; var_sites; vs <br/>
 Command line interface: bk_variable_sites; bk_var_sites; bk_vs</p>
-<p>In BioKIT 1.4.0, this command counts columns where at least two distinct
-characters each appear at least twice after ignoring <code class="docutils literal notranslate"><span class="pre">-</span></code> and <code class="docutils literal notranslate"><span class="pre">?</span></code>.
-Columns that vary only through singleton characters are excluded.
+<p>Count columns with at least two distinct observed characters, including
+singleton changes. BioKIT folds case and ignores <code class="docutils literal notranslate"><span class="pre">-</span></code> and <code class="docutils literal notranslate"><span class="pre">?</span></code>. Other
+symbols, including ambiguity codes, are compared literally.
 See <a class="reference internal" href="../tutorials/alignment.html"><span class="doc">the alignment tutorial</span></a>.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>biokit variable_sites &lt;fasta&gt; [--verbose] [--format &lt;tsv|json|yaml&gt;]
 </pre></div>
@@ -770,9 +770,11 @@ to it.</p>
 </section>
 <section id="fastq-file-functions">
 <h2>FASTQ file functions<a class="headerlink" href="#fastq-file-functions" title="Link to this heading"></a></h2>
-<p>Use uncompressed files ending in <code class="docutils literal notranslate"><span class="pre">.fastq</span></code> or <code class="docutils literal notranslate"><span class="pre">.fq</span></code> for subsetting
-and trimming. BioKIT replaces that suffix to generate output paths.
-With a different suffix, a generated path can coincide with an input file.
+<p>Supply uncompressed FASTQ for subsetting and trimming. BioKIT replaces
+a final <code class="docutils literal notranslate"><span class="pre">.fastq</span></code> or <code class="docutils literal notranslate"><span class="pre">.fq</span></code> (case-insensitive) with the output suffix.
+For other names it appends the suffix, so trimming <code class="docutils literal notranslate"><span class="pre">reads.txt</span></code> creates
+<code class="docutils literal notranslate"><span class="pre">reads.txt_trimmed.fq</span></code>. Output paths must differ from all inputs and
+from one another, including paths that refer to the same file through links.
 For a step-by-step example with explicit output names, see
 <a class="reference internal" href="../tutorials/fastq.html"><span class="doc">the single-end trimming tutorial</span></a>.</p>
 <section id="fastq-read-lengths">

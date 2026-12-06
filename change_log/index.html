@@ -127,6 +127,16 @@
   <section id="change-log">
 <span id="id1"></span><h1>Change log<a class="headerlink" href="#change-log" title="Link to this heading"></a></h1>
 <p>Major changes to BioKIT are summarized here.</p>
+<p><em>1.4.1</em> corrects the classification of alignment sites. After excluding
+<code class="docutils literal notranslate"><span class="pre">-</span></code> and <code class="docutils literal notranslate"><span class="pre">?</span></code>, columns with two or more distinct characters are variable,
+including singleton changes. Columns with one distinct character are
+constant. Parsimony-informative sites still require two distinct characters
+observed at least twice each. On the <a class="reference internal" href="../tutorials/alignment.html"><span class="doc">tutorial alignment</span></a>, variable sites change from 517 to 555 and constant
+sites from 107 to 69. The parsimony-informative count stays at 517.</p>
+<p>FASTQ trimming and subsetting append the output suffix for input filenames
+without a FASTQ extension. FASTQ file writers check for overlapping input
+and output paths before writing, including paired reads and linked files.
+The documentation build now tests tutorial outputs on pull requests.</p>
 <p><em>1.4.0</em>: Added <a class="reference internal" href="../usage/index.html#nucleotide-skew-command"><span class="std std-ref">nucleotide skew</span></a> (alias
 <code class="docutils literal notranslate"><span class="pre">nt_skew</span></code>) to report AT and GC skew per DNA FASTA record, with optional
 base counts and TSV, JSON, or YAML output. Removed the unused <code class="docutils literal notranslate"><span class="pre">cython</span></code>

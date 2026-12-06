@@ -40,7 +40,7 @@ BioKIT copies the first read intact. For the second read, the first base
 below Q20 is at position seven, so its six-base prefix passes the length
 threshold. The third read has only two bases before the first low-quality
 base and is discarded. The ``-l`` threshold applies to trimmed prefixes.
-In 1.4.0 a read whose bases all pass the quality threshold is kept intact.
+A read whose bases all pass the quality threshold is kept intact.
 
 Verify the retained reads by name
 ---------------------------------

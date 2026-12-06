@@ -156,13 +156,13 @@ biokit<span class="w"> </span>alignment_summary<span class="w"> </span><span cla
 </pre></div>
 </div>
 <p>The first part of the report gives the alignment dimensions and site counts.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>General Characteristics
+<div class="output-excerpt highlight-text notranslate"><div class="highlight"><pre><span></span>General Characteristics
 =======================
 90   Number of taxa
 624  Alignment length
 517  Parsimony informative sites
-517  Variable sites
-107  Constant sites
+555  Variable sites
+69   Constant sites
 </pre></div>
 </div>
 <p>The 517 parsimony-informative columns each have at least two distinct
@@ -171,22 +171,21 @@ characters that each occur in two or more sequences. BioKIT ignores
 </section>
 <section id="interpret-singleton-changes">
 <h2>Interpret singleton changes<a class="headerlink" href="#interpret-singleton-changes" title="Link to this heading"></a></h2>
-<p>In <strong>BioKIT 1.4.0</strong>, the variable-site counter uses the same repeated-character
-rule as the parsimony-informative counter. A column such as <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">A</span> <span class="pre">A</span> <span class="pre">G</span></code> is
-biologically variable, but BioKIT labels it constant because A is the only
-character observed at least twice. If no character occurs twice, BioKIT
-leaves the column out of both totals. The single-metric command uses the
-same rule.</p>
+<p>In BioKIT 1.4.1, a column such as <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">A</span> <span class="pre">A</span> <span class="pre">G</span></code> counts as variable. It has
+two observed bases, even though G appears only once. A column with a
+single distinct observed character counts as constant. Columns containing
+only <code class="docutils literal notranslate"><span class="pre">-</span></code> and <code class="docutils literal notranslate"><span class="pre">?</span></code> contribute to neither count. The single-metric
+commands follow these same rules.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>constant_sites<span class="w"> </span><span class="s2">"</span><span class="nv">$aln</span><span class="s2">"</span>
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>107
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>69
 </pre></div>
 </div>
-<p>Of those 107 columns, 69 are invariant and 38 contain singleton variation.
-Counting every column with two or more distinct observed bases gives 555
-variable columns in this alignment. Use these distinctions when comparing
-site counts across programs.</p>
+<p>Of the 555 variable columns, 517 are parsimony-informative and 38 vary
+only through singleton changes. <strong>BioKIT 1.4.0</strong> classified those 38 as
+constant and reported 517 variable and 107 constant sites. Record the
+BioKIT version when comparing analyses.</p>
 </section>
 <section id="inspect-individual-classifications">
 <h2>Inspect individual classifications<a class="headerlink" href="#inspect-individual-classifications" title="Link to this heading"></a></h2>
@@ -196,15 +195,15 @@ The first column is a zero-based site index.</p>
 head<span class="w"> </span>-n<span class="w"> </span><span class="m">3</span><span class="w"> </span>site-classes.tsv
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0  constant_site
-1  constant_site
-2  constant_site
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0  variable_site
+1  variable_site
+2  variable_site
 </pre></div>
 </div>
 </section>
 <section id="count-all-variable-columns-independently">
 <h2>Count all variable columns independently<a class="headerlink" href="#count-all-variable-columns-independently" title="Link to this heading"></a></h2>
-<p>To include singleton changes, count distinct bases in each column.
+<p>To reproduce the totals, count distinct bases in each column.
 This alignment contains A, C, G, T and gaps. The following Biopython
 example ignores gaps and missing calls. A column with no observed base
 contributes to neither count.</p>
