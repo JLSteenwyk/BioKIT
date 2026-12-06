@@ -114,6 +114,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#sequence-summary-and-processing-functions">Sequence summary and processing functions</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#character-frequency">Character frequency</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#dinucleotide-odds">Dinucleotide odds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nucleotide-skew">Nucleotide skew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#get-fasta-entry-faidx">Get FASTA entry (faidx)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#file-format-converter">File format converter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#genbank-to-fasta">GenBank to FASTA</a></li>
@@ -1170,6 +1171,44 @@ sequence, one column per dinucleotide).</p>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file <br/>
 <em>-v/--verbose</em>: report per-sequence O/E instead of aggregated <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
+</section>
+<section id="nucleotide-skew">
+<span id="nucleotide-skew-command"></span><h3>Nucleotide skew<a class="headerlink" href="#nucleotide-skew" title="Link to this heading"></a></h3>
+<p>Run <code class="docutils literal notranslate"><span class="pre">biokit</span> <span class="pre">nucleotide_skew</span></code> or <code class="docutils literal notranslate"><span class="pre">biokit</span> <span class="pre">nt_skew</span></code> to measure strand
+asymmetry for each DNA FASTA record. The standalone commands are
+<code class="docutils literal notranslate"><span class="pre">bk_nucleotide_skew</span></code> and <code class="docutils literal notranslate"><span class="pre">bk_nt_skew</span></code>. Use <code class="docutils literal notranslate"><span class="pre">-</span></code> to read FASTA from
+standard input.</p>
+<p>AT skew is (A − T) / (A + T). GC skew is (G − C) / (G + C). Both range
+from −1 to +1. Positive values indicate excess A or G on the input strand.
+Reverse-complementing a sequence reverses the sign of each defined skew.
+A whole-record value summarizes composition across the record. Local
+changes in skew can cancel across a chromosome.
+See <a class="reference external" href="https://pubmed.ncbi.nlm.nih.gov/7563121/">Perna and Kocher (1995)</a>.</p>
+<p>For example, save these two records as <code class="docutils literal notranslate"><span class="pre">example.fa</span></code>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&gt;fragment
+AAATGCCC
+&gt;balanced_AT
+ATN-
+</pre></div>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>nt_skew<span class="w"> </span>example.fa<span class="w"> </span>--verbose
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>seq_id       AT_skew  GC_skew  A  C  G  T
+fragment     0.5      -0.5     3  3  1  1
+balanced_AT  0.0      NA       1  0  0  1
+</pre></div>
+</div>
+<p>BioKIT counts A, C, G, and T regardless of case. Gaps, ambiguity codes, and
+all other symbols (including U) are excluded. A skew of zero means equal
+counts for a pair of observed bases. If both counts are zero, the skew is
+undefined and appears as <code class="docutils literal notranslate"><span class="pre">NA</span></code> in TSV and <code class="docutils literal notranslate"><span class="pre">null</span></code> in JSON and YAML.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">-t</span></code>, <code class="docutils literal notranslate"><span class="pre">--type</span></code> selects <code class="docutils literal notranslate"><span class="pre">at</span></code>, <code class="docutils literal notranslate"><span class="pre">gc</span></code>, or <code class="docutils literal notranslate"><span class="pre">both</span></code> (default).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-v</span></code>, <code class="docutils literal notranslate"><span class="pre">--verbose</span></code> appends all four base counts for each record.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-f</span></code>, <code class="docutils literal notranslate"><span class="pre">--format</span></code> selects <code class="docutils literal notranslate"><span class="pre">tsv</span></code> (default), <code class="docutils literal notranslate"><span class="pre">json</span></code>, or <code class="docutils literal notranslate"><span class="pre">yaml</span></code>.
+TSV includes a header. All formats retain input order and repeated FASTA IDs.</p></li>
+</ul>
 </section>
 <section id="get-fasta-entry-faidx">
 <h3>Get FASTA entry (faidx)<a class="headerlink" href="#get-fasta-entry-faidx" title="Link to this heading"></a></h3>

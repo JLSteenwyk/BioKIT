@@ -1146,6 +1146,52 @@ Options: |br|
 *-v/\-\-verbose*: report per-sequence O/E instead of aggregated |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
+.. _nucleotide-skew-command:
+
+Nucleotide skew
+###############
+
+Run ``biokit nucleotide_skew`` or ``biokit nt_skew`` to measure strand
+asymmetry for each DNA FASTA record. The standalone commands are
+``bk_nucleotide_skew`` and ``bk_nt_skew``. Use ``-`` to read FASTA from
+standard input.
+
+AT skew is (A − T) / (A + T). GC skew is (G − C) / (G + C). Both range
+from −1 to +1. Positive values indicate excess A or G on the input strand.
+Reverse-complementing a sequence reverses the sign of each defined skew.
+A whole-record value summarizes composition across the record. Local
+changes in skew can cancel across a chromosome.
+See `Perna and Kocher (1995) <https://pubmed.ncbi.nlm.nih.gov/7563121/>`_.
+
+For example, save these two records as ``example.fa``.
+
+.. code-block:: text
+
+   >fragment
+   AAATGCCC
+   >balanced_AT
+   ATN-
+
+.. code-block:: shell
+
+   biokit nt_skew example.fa --verbose
+
+.. code-block:: text
+
+   seq_id       AT_skew  GC_skew  A  C  G  T
+   fragment     0.5      -0.5     3  3  1  1
+   balanced_AT  0.0      NA       1  0  0  1
+
+BioKIT counts A, C, G, and T regardless of case. Gaps, ambiguity codes, and
+all other symbols (including U) are excluded. A skew of zero means equal
+counts for a pair of observed bases. If both counts are zero, the skew is
+undefined and appears as ``NA`` in TSV and ``null`` in JSON and YAML.
+
+- ``-t``, ``--type`` selects ``at``, ``gc``, or ``both`` (default).
+- ``-v``, ``--verbose`` appends all four base counts for each record.
+- ``-f``, ``--format`` selects ``tsv`` (default), ``json``, or ``yaml``.
+  TSV includes a header. All formats retain input order and repeated FASTA IDs.
+
 Get FASTA entry (faidx)
 #######################
 Function names: faidx; get_entry; ge |br|

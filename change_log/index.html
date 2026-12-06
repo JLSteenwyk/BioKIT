@@ -145,8 +145,11 @@ expanded integration coverage with output format consistency and CLI output
 contract tests.</p>
 <p><em>1.1.5</em>: Updated dependency pinning to fix installation failures and moved supported
 Python versions to 3.11, 3.12, and 3.13 only.</p>
-<p><em>Unreleased</em>: Removed <code class="docutils literal notranslate"><span class="pre">cython</span></code> from the runtime requirements; BioKIT never
-imported it.</p>
+<p><em>1.4.0</em>: Added <a class="reference internal" href="../usage/index.html#nucleotide-skew-command"><span class="std std-ref">nucleotide skew</span></a> (alias
+<code class="docutils literal notranslate"><span class="pre">nt_skew</span></code>) to report AT and GC skew per DNA FASTA record, with optional
+base counts and TSV, JSON, or YAML output. Removed the unused <code class="docutils literal notranslate"><span class="pre">cython</span></code>
+runtime dependency. Fixed <code class="docutils literal notranslate"><span class="pre">biokit</span> <span class="pre">version</span></code> to display the same version
+information as <code class="docutils literal notranslate"><span class="pre">biokit</span> <span class="pre">v</span></code>.</p>
 <p><em>1.3.1</em>: <code class="docutils literal notranslate"><span class="pre">effective_number_of_codons</span></code> now follows Wright (1990) and
 matches codonW. Amino acids seen once no longer count as fully biased, a
 missing three-fold class (Ile) is filled with the mean of the two- and
