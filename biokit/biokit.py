@@ -272,6 +272,9 @@ class Biokit(object):
                 dinucleotide_odds (alias: dno)
                     - observed/expected ratios for all 16 dinucleotides
 
+                nucleotide_skew (alias: nt_skew)
+                    - measure AT and GC skew per DNA sequence
+
                 faidx (alias: get_entry; ge)
                     - extract query fasta entry from multi-fasta file
 
@@ -413,6 +416,7 @@ class Biokit(object):
             "num_of_cont": self.number_of_scaffolds,
             "sum_of_contig_lengths": self.sum_of_scaffold_lengths,
             "char_freq": self.character_frequency,
+            "nt_skew": self.nucleotide_skew,
             "dno": self.dinucleotide_odds,
             "get_entry": self.faidx,
             "ge": self.faidx,
@@ -2764,6 +2768,24 @@ class Biokit(object):
         _run_service("text.dinucleotide_odds", "DinucleotideOdds", args)
 
     @staticmethod
+    def nucleotide_skew(argv):
+        parser = ArgumentParser(
+            prog="biokit nucleotide_skew",
+            description="Calculate (A-T)/(A+T) and (G-C)/(G+C) per DNA FASTA record. "
+                        "Only A, C, G and T are counted, ignoring case. A zero denominator "
+                        "gives NA in TSV and null in JSON or YAML.",
+            epilog="Also available as biokit nt_skew, bk_nucleotide_skew and bk_nt_skew.",
+        )
+        parser.add_argument("fasta", help="input FASTA file, or - for standard input")
+        parser.add_argument("-t", "--type", choices=("at", "gc", "both"), default="both",
+                            help="skew to report (default: both)")
+        parser.add_argument("-v", "--verbose", action="store_true",
+                            help="append the A, C, G and T counts for each record")
+        parser.add_argument("-f", "--format", choices=("tsv", "json", "yaml"), default="tsv",
+                            help="output format (default: tsv)")
+        _run_service("text.nucleotide_skew", "NucleotideSkew", parser.parse_args(argv))
+
+    @staticmethod
     def faidx(argv):
         parser = ArgumentParser(
             **PARSER_KWARGS,
@@ -3972,6 +3994,10 @@ def character_frequency(argv=None):
 
 def dinucleotide_odds(argv=None):
     Biokit.dinucleotide_odds(sys.argv[1:])
+
+
+def nucleotide_skew(argv=None):
+    Biokit.nucleotide_skew(sys.argv[1:] if argv is None else argv)
 
 
 def faidx(argv=None):

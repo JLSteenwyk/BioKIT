@@ -1,4 +1,5 @@
 import json
+import re
 from typing import Any
 
 
@@ -66,6 +67,8 @@ class BaseService(object):
                     lines.append(f"{prefix}{key}: {cls._yaml_scalar(val)}")
             return "\n".join(lines)
         if isinstance(value, list):
+            if not value:
+                return f"{prefix}[]"
             lines = []
             for item in value:
                 if isinstance(item, dict):
@@ -102,9 +105,14 @@ class BaseService(object):
         if value is None:
             return "null"
         if isinstance(value, str):
-            if value == "":
-                return '""'
-            if any(char in value for char in [":", "#", "-", "{", "}", "[", "]", "\t", "\n"]):
-                return json.dumps(value)
-            return value
+            # Leave ordinary identifiers readable. Quote strings YAML might
+            # interpret as numbers, dates, booleans, nulls, or syntax.
+            if (re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]*", value)
+                    and value.lower() not in {"y", "n", "yes", "no", "true", "false", "on", "off", "null"}):
+                return value
+            return json.dumps(value, ensure_ascii=False)
+        if isinstance(value, float):
+            mantissa, exponent, power = str(value).partition("e")
+            if exponent and "." not in mantissa:
+                return f"{mantissa}.0e{power}"
         return str(value)

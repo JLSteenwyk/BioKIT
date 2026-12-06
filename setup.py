@@ -131,6 +131,8 @@ setup(
             "bk_char_freq = biokit.biokit:character_frequency",
             "bk_dinucleotide_odds = biokit.biokit:dinucleotide_odds",
             "bk_dno = biokit.biokit:dinucleotide_odds",
+            "bk_nucleotide_skew = biokit.biokit:nucleotide_skew",
+            "bk_nt_skew = biokit.biokit:nucleotide_skew",
             "bk_faidx = biokit.biokit:faidx",
             "bk_get_entry = biokit.biokit:faidx",
             "bk_ge = biokit.biokit:faidx",
