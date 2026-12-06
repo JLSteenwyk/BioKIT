@@ -6,10 +6,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Usage &mdash; biokit  documentation</title>
+  <title>Command reference &mdash; BioKIT  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=b745eb55" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fe18a077" />
 
   
     <link rel="shortcut icon" href="../_static/flavicon.png"/>
@@ -21,8 +21,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Tutorials" href="../tutorials/index.html" />
-    <link rel="prev" title="About" href="../about/index.html" /> 
+    <link rel="next" title="Frequently asked questions" href="../frequently_asked_questions/index.html" />
+    <link rel="prev" title="Tutorials" href="../tutorials/index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -45,9 +45,14 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Usage</a><ul>
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Use BioKIT</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Command reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#general-usage">General usage</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#calling-functions">Calling functions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#function-aliases">Function aliases</a></li>
@@ -134,11 +139,13 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../dev/developer_workflow.html">Developer Workflow</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../frequently_asked_questions/index.html">Frequently asked questions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Other software</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../frequently_asked_questions/index.html">FAQ</a></li>
 </ul>
 
         </div>
@@ -146,8 +153,47 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">biokit</a>
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="../index.html">BioKIT</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
       </nav>
 
       <div class="wy-nav-content">
@@ -155,7 +201,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Usage</li>
+      <li class="breadcrumb-item active">Command reference</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -164,67 +210,57 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="usage">
-<span id="id1"></span><h1>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h1>
-<p>BioKIT helps process and analyze data for bioinformatics research.</p>
-<p>Generally, all functions are designed to help understand the contents of
-various files including those representing alignments, coding sequences, fastq
-files, and genomes.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
+  <section id="command-reference">
+<span id="usage"></span><h1>Command reference<a class="headerlink" href="#command-reference" title="Link to this heading"></a></h1>
+<p>Choose a category to find commands for your input. Each entry lists the
+command names, standalone executables, arguments, and options.</p>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="#general-usage" id="id1">General usage</a></p></li>
+<li><p><a class="reference internal" href="#alignment-based-functions" id="id2">Alignment-based functions</a></p></li>
+<li><p><a class="reference internal" href="#coding-sequence-based-functions" id="id3">Coding sequence-based functions</a></p></li>
+<li><p><a class="reference internal" href="#fastq-file-functions" id="id4">FASTQ file functions</a></p></li>
+<li><p><a class="reference internal" href="#genome-functions" id="id5">Genome functions</a></p></li>
+<li><p><a class="reference internal" href="#sequence-summary-and-processing-functions" id="id6">Sequence summary and processing functions</a></p></li>
+</ul>
+</nav>
 <section id="general-usage">
 <h2>General usage<a class="headerlink" href="#general-usage" title="Link to this heading"></a></h2>
-<hr class="docutils" />
 <section id="calling-functions">
 <h3>Calling functions<a class="headerlink" href="#calling-functions" title="Link to this heading"></a></h3>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>&lt;command&gt;<span class="w"> </span><span class="o">[</span>optional<span class="w"> </span><span class="nb">command</span><span class="w"> </span>arguments<span class="o">]</span>
 </pre></div>
 </div>
-<p>Command specific help messages can be viewed by adding a
--h/--help argument after the command. For example, to see the
-help message for the command ‘alignment_summary’, execute:</p>
+<p>Add <code class="docutils literal notranslate"><span class="pre">-h</span></code> or <code class="docutils literal notranslate"><span class="pre">--help</span></code> after a command to see its arguments and options.
+For example, either form displays help for <code class="docutils literal notranslate"><span class="pre">alignment_summary</span></code>.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>alignment_summary<span class="w"> </span>-h
 <span class="c1"># or</span>
 biokit<span class="w"> </span>alignment_summary<span class="w"> </span>--help
 </pre></div>
 </div>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="function-aliases">
 <h3>Function aliases<a class="headerlink" href="#function-aliases" title="Link to this heading"></a></h3>
-<p>Each function comes with aliases to save the user some
-key strokes. For example, to get the help message for the ‘alignment_summary’
-function, you can type:</p>
+<p>Many commands also have shorter names. For example, <code class="docutils literal notranslate"><span class="pre">aln_summary</span></code> is an
+alias for <code class="docutils literal notranslate"><span class="pre">alignment_summary</span></code>.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>aln_summary<span class="w"> </span>-h
 </pre></div>
-</div>
-<div class="line-block">
-<div class="line"><br /></div>
 </div>
 </section>
 <section id="command-line-interfaces">
 <h3>Command line interfaces<a class="headerlink" href="#command-line-interfaces" title="Link to this heading"></a></h3>
-<p>All functions (including aliases) can also be executed using
-a command-line interface that starts with <em>bk_</em>. For example, instead of typing
-the previous command to get the help message of the alignment_summary function,
-you can type:</p>
+<p>BioKIT also installs standalone commands with the <code class="docutils literal notranslate"><span class="pre">bk_</span></code> prefix. Both of
+these commands display the same alignment summary help.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bk_alignment_summary<span class="w"> </span>-h
 <span class="c1"># or</span>
 bk_aln_summary<span class="w"> </span>-h
 </pre></div>
 </div>
-<p>All possible function names are specified at the top of each function section.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
+<p>Each command entry lists its aliases and standalone commands.</p>
 </section>
 </section>
 <section id="alignment-based-functions">
 <h2>Alignment-based functions<a class="headerlink" href="#alignment-based-functions" title="Link to this heading"></a></h2>
-<hr class="docutils" />
 <section id="alignment-length">
 <h3>Alignment length<a class="headerlink" href="#alignment-length" title="Link to this heading"></a></h3>
 <p>Function names: alignment_length; aln_len <br/>
@@ -235,9 +271,6 @@ Command line interface: bk_alignment_length; bk_aln_len</p>
 </div>
 <p>Options: <br/>
 <em>&lt;alignment&gt;</em>: first argument after function name should be an alignment file</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="alignment-recoding">
 <h3>Alignment recoding<a class="headerlink" href="#alignment-recoding" title="Link to this heading"></a></h3>
@@ -340,9 +373,6 @@ H = C <br/></p>
 <p>Options: <br/>
 <em>&lt;alignment&gt;</em>: first argument after function name should be an alignment file <br/>
 <em>-c/--code</em>: argument to specify the recoding scheme to use</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="alignment-summary">
 <h3>Alignment summary<a class="headerlink" href="#alignment-summary" title="Link to this heading"></a></h3>
@@ -359,9 +389,6 @@ number of constant sites, frequency of each character
 <p>Options: <br/>
 <em>&lt;alignment&gt;</em>: first argument after function name should be an alignment file <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="consensus-sequence">
 <h3>Consensus sequence<a class="headerlink" href="#consensus-sequence" title="Link to this heading"></a></h3>
@@ -375,9 +402,6 @@ Command line interface: bk_consensus_sequence; bk_con_seq</p>
 <em>&lt;fasta&gt;</em>: first argument after function name should be an alignment fasta file
 <em>&lt;threshold&gt;</em>: threshold for how common a residue must be to be represented
 <em>&lt;ambiguous character&gt;</em>: the ambiguity character to use. Default is ‘N’</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="constant-sites">
 <h3>Constant sites<a class="headerlink" href="#constant-sites" title="Link to this heading"></a></h3>
@@ -394,9 +418,6 @@ acid sequence (excluding gaps) among all taxa.</p>
 <em>&lt;alignment&gt;</em>: first argument after function name should be an alignment file
 <em>-v/--verbose</em>: optional argument to print site-by-site categorization <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="parsimony-informative-sites">
 <h3>Parsimony informative sites<a class="headerlink" href="#parsimony-informative-sites" title="Link to this heading"></a></h3>
@@ -414,9 +435,6 @@ or amino acids that occur at least twice.</p>
 <em>&lt;alignment&gt;</em>: first argument after function name should be an alignment file <br/>
 <em>-v/--verbose</em>: optional argument to print site-by-site categorization <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="position-specific-score-matrix">
 <h3>Position specific score matrix<a class="headerlink" href="#position-specific-score-matrix" title="Link to this heading"></a></h3>
@@ -429,9 +447,6 @@ Command line interface: bk_position_specific_score_matrix; bk_pssm</p>
 <p>Options: <br/>
 <em>&lt;fasta&gt;</em>: first argument after function name should be an alignment fasta file
 <em>&lt;ambiguous character&gt;</em>: the ambiguity character to use. Default is ‘N’</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="transition-transversion-ratio-ti-tv">
 <h3>Transition/transversion ratio (Ti/Tv)<a class="headerlink" href="#transition-transversion-ratio-ti-tv" title="Link to this heading"></a></h3>
@@ -456,9 +471,6 @@ present.</p>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a nucleotide alignment fasta file <br/>
 <em>-v/--verbose</em>: emit per-site classification instead of summary counts <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="variable-sites">
 <h3>Variable sites<a class="headerlink" href="#variable-sites" title="Link to this heading"></a></h3>
@@ -476,14 +488,10 @@ acid characters among all taxa.</p>
 <em>&lt;alignment&gt;</em>: first argument after function name should be an alignment file <br/>
 <em>-v/--verbose</em>: optional argument to print site-by-site categorization <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 </section>
 <section id="coding-sequence-based-functions">
 <h2>Coding sequence-based functions<a class="headerlink" href="#coding-sequence-based-functions" title="Link to this heading"></a></h2>
-<hr class="docutils" />
 <section id="gc-content-first-codon-position">
 <h3>GC content first codon position<a class="headerlink" href="#gc-content-first-codon-position" title="Link to this heading"></a></h3>
 <p>Function names: gc_content_first_position; gc1 <br/>
@@ -498,9 +506,6 @@ divisible by three.</p>
 <p>Options: <br/>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file <br/>
 <em>-v/--verbose</em>: optional argument to print the GC content of each fasta entry</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="gc-content-second-codon-position">
 <h3>GC content second codon position<a class="headerlink" href="#gc-content-second-codon-position" title="Link to this heading"></a></h3>
@@ -516,9 +521,6 @@ divisible by three.</p>
 <p>Options: <br/>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file <br/>
 <em>-v/--verbose</em>: optional argument to print the GC content of each fasta entry</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="gc-content-third-codon-position">
 <h3>GC content third codon position<a class="headerlink" href="#gc-content-third-codon-position" title="Link to this heading"></a></h3>
@@ -534,9 +536,6 @@ divisible by three.</p>
 <p>Options: <br/>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file <br/>
 <em>-v/--verbose</em>: optional argument to print the GC content of each fasta entry</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="gc-content-four-fold-degenerate-sites">
 <h3>GC content four-fold degenerate sites<a class="headerlink" href="#gc-content-four-fold-degenerate-sites" title="Link to this heading"></a></h3>
@@ -555,9 +554,6 @@ divisible by three.</p>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file <br/>
 <em>-tt/--translation_table</em>: code for the translation table to be used. Default: 1 (standard code) <br/>
 <em>-v/--verbose</em>: optional argument to print the GC content of each fasta entry</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="codon-usage-table">
 <h3>Codon usage table<a class="headerlink" href="#codon-usage-table" title="Link to this heading"></a></h3>
@@ -581,9 +577,6 @@ written with U, matching <code class="docutils literal notranslate"><span class=
 <em>-g/--per-gene</em>: report a codon usage table for each sequence <br/>
 <em>-tt/--translation_table</em>: code for the translation table to be used. Default: 1 (standard code) <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="effective-number-of-codons-enc">
 <h3>Effective number of codons (ENC)<a class="headerlink" href="#effective-number-of-codons-enc" title="Link to this heading"></a></h3>
@@ -625,9 +618,6 @@ factors, such as selection, also shape codon usage.
 <em>-r/--ratio</em>: add GC3s, expected ENC, and ENC ratio columns <br/>
 <em>--ratio-plot</em>: save a histogram of the ENC ratio (default: enc_ratio_plot.png); implies <code class="docutils literal notranslate"><span class="pre">-r/--ratio</span></code> <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="codon-adaptation-index-cai">
 <h3>Codon adaptation index (CAI)<a class="headerlink" href="#codon-adaptation-index-cai" title="Link to this heading"></a></h3>
@@ -656,9 +646,6 @@ contain them.</p>
 <em>-tt/--translation_table</em>: code for the translation table to be used. Default: 1 (standard code) <br/>
 <em>-v/--verbose</em>: include the number of scored codons per gene <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="neutrality-plot">
 <h3>Neutrality plot<a class="headerlink" href="#neutrality-plot" title="Link to this heading"></a></h3>
@@ -684,9 +671,6 @@ plot with the regression line is saved as a PNG.</p>
 <em>-p/--plot</em>: generate a scatter plot with the regression line (saved as PNG) <br/>
 <em>-o/--output</em>: output file path for the plot (default: neutrality_plot.png) <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="parity-rule-2-pr2-plot">
 <h3>Parity rule 2 (PR2) plot<a class="headerlink" href="#parity-rule-2-pr2-plot" title="Link to this heading"></a></h3>
@@ -715,9 +699,6 @@ saved as a PNG.</p>
 <em>-p/--plot</em>: generate a scatter plot of AT-bias against GC-bias (saved as PNG) <br/>
 <em>-o/--output</em>: output file path for the plot (default: pr2_plot.png) <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="gene-wise-relative-synonymous-codon-usage-grscu">
 <h3>Gene-wise relative synonymous codon usage (gRSCU)<a class="headerlink" href="#gene-wise-relative-synonymous-codon-usage-grscu" title="Link to this heading"></a></h3>
@@ -749,9 +730,6 @@ resulting amino acid in the second column.</p>
 <em>-tt/--translation_table</em>: optional argument of the code for the translation
 table to be used. Default: 1, which is the standard code. <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="relative-synonymous-codon-usage">
 <h3>Relative synonymous codon usage<a class="headerlink" href="#relative-synonymous-codon-usage" title="Link to this heading"></a></h3>
@@ -774,9 +752,6 @@ resulting amino acid in the second column.</p>
 <em>-tt/--translation_table</em>: optional argument of the code for the translation
 table to be used. Default: 1, which is the standard code. <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="translate-sequence">
 <h3>Translate sequence<a class="headerlink" href="#translate-sequence" title="Link to this heading"></a></h3>
@@ -801,14 +776,10 @@ table to be used. Default: 1, which is the standard code.
 <em>-o/--output</em>: optional argument to write the translated fasta file to.
 Default output has the same name as the input file with the suffix “.translated.fa” added
 to it.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 </section>
 <section id="fastq-file-functions">
 <h2>FASTQ file functions<a class="headerlink" href="#fastq-file-functions" title="Link to this heading"></a></h2>
-<hr class="docutils" />
 <section id="fastq-read-lengths">
 <h3>FASTQ read lengths<a class="headerlink" href="#fastq-read-lengths" title="Link to this heading"></a></h3>
 <p>Function names: fastq_read_lengths; fastq_read_lens <br/>
@@ -826,9 +797,6 @@ verbose option.</p>
 <em>&lt;fastq&gt;</em>: first argument after function name should be a FASTQ file <br/>
 <em>-v/--verbose</em>: print length of each FASTQ read <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="fastq-to-fasta">
 <h3>FASTQ to FASTA<a class="headerlink" href="#fastq-to-fasta" title="Link to this heading"></a></h3>
@@ -844,9 +812,6 @@ instead.</p>
 <p>Options: <br/>
 <em>&lt;fastq&gt;</em>: first argument after function name should be a FASTQ file (or <code class="docutils literal notranslate"><span class="pre">-</span></code> for stdin) <br/>
 <em>-o/--output</em>: output file path (default: stdout)</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="subset-pe-fastq-reads">
 <h3>Subset PE FASTQ reads<a class="headerlink" href="#subset-pe-fastq-reads" title="Link to this heading"></a></h3>
@@ -872,9 +837,6 @@ information is maintained.</p>
 <em>&lt;fastq2&gt;</em>: first argument after function name should be the name of the other fastq file <br/>
 <em>-p/--percent</em>: percentage of reads to maintain in subsetted data <br/>
 <em>-s/--seed</em>: seed for random sampling</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="subset-se-fastq-reads">
 <h3>Subset SE FASTQ reads<a class="headerlink" href="#subset-se-fastq-reads" title="Link to this heading"></a></h3>
@@ -899,9 +861,6 @@ and time.</p>
 <em>-p/--percent</em>: percentage of reads to maintain in subsetted data <br/>
 <em>-s/--seed</em>: seed for random sampling <br/>
 <em>-o/--output_file</em>: specify the name of the output file</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="trim-pe-adapters-fastq-reads">
 <h3>Trim PE adapters FASTQ reads<a class="headerlink" href="#trim-pe-adapters-fastq-reads" title="Link to this heading"></a></h3>
@@ -930,9 +889,6 @@ TruSeq3-SE</p>
 <em>-a/--adapters</em>: adapter sequences to trim. Default: TruSeq2-PE <br/>
 <em>-l/--length</em>: minimum length of read to be kept. Default: 20 <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="trim-pe-fastq-reads">
 <h3>Trim PE FASTQ reads<a class="headerlink" href="#trim-pe-fastq-reads" title="Link to this heading"></a></h3>
@@ -958,9 +914,6 @@ saved to files with the suffix
 <em>-m/--minimum</em>: minimum quality of read to be kept. Default: 20 <br/>
 <em>-l/--length</em>: minimum length of read to be kept. Default: 20 <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="trim-se-adapters-fastq-reads">
 <h3>Trim SE adapters FASTQ reads<a class="headerlink" href="#trim-se-adapters-fastq-reads" title="Link to this heading"></a></h3>
@@ -982,9 +935,6 @@ output_file argument.</p>
 <em>-l/--length</em>: minimum length of read to be kept. Default: 20 <br/>
 <em>-o/--output_file</em>: name of the output file of trimmed reads <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="trim-se-fastq-reads">
 <h3>Trim SE FASTQ reads<a class="headerlink" href="#trim-se-fastq-reads" title="Link to this heading"></a></h3>
@@ -1007,14 +957,10 @@ with the output_file argument.</p>
 <em>-l/--length</em>: minimum length of read to be kept. Default: 20 <br/>
 <em>-o/--output_file</em>: name of the output file of trimmed reads <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 </section>
 <section id="genome-functions">
 <h2>Genome functions<a class="headerlink" href="#genome-functions" title="Link to this heading"></a></h2>
-<hr class="docutils" />
 <section id="assembly-curve">
 <h3>Assembly curve<a class="headerlink" href="#assembly-curve" title="Link to this heading"></a></h3>
 <p>Function names: assembly_curve; asm_curve <br/>
@@ -1030,9 +976,6 @@ Researchers plot this to visually compare assemblies.</p>
 <em>-p/--plot</em>: optional flag to generate a PNG plot of the assembly curve <br/>
 <em>-o/--output</em>: output file path for the plot (default: assembly_curve.png) <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="gc-content">
 <h3>GC content<a class="headerlink" href="#gc-content" title="Link to this heading"></a></h3>
@@ -1050,9 +993,6 @@ option.</p>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file <br/>
 <em>-v/--verbose</em>: optional argument to print the GC content of each fasta entry <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="genome-assembly-metrics">
 <h3>Genome assembly metrics<a class="headerlink" href="#genome-assembly-metrics" title="Link to this heading"></a></h3>
@@ -1082,9 +1022,6 @@ Frequency of G: The number of occurrences of G corrected by assembly size.</p>
 <em>-t/--threshold</em>: threshold for what is considered a large scaffold.
 Only scaffolds with a length greater than this value will be counted. Default: 500 <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="l50">
 <h3>L50<a class="headerlink" href="#l50" title="Link to this heading"></a></h3>
@@ -1098,9 +1035,6 @@ makes up half of the genome size.</p>
 </div>
 <p>Options: <br/>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="l90">
 <h3>L90<a class="headerlink" href="#l90" title="Link to this heading"></a></h3>
@@ -1114,9 +1048,6 @@ makes up 90% of the genome size.</p>
 </div>
 <p>Options: <br/>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="longest-scaffold">
 <h3>Longest scaffold<a class="headerlink" href="#longest-scaffold" title="Link to this heading"></a></h3>
@@ -1128,9 +1059,6 @@ Command line interface: bk_longest_scaffold; bk_longest_scaff; bk_longest_contig
 </div>
 <p>Options: <br/>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="n50">
 <h3>N50<a class="headerlink" href="#n50" title="Link to this heading"></a></h3>
@@ -1143,9 +1071,6 @@ Command line interface: bk_n50</p>
 </div>
 <p>Options: <br/>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="n90">
 <h3>N90<a class="headerlink" href="#n90" title="Link to this heading"></a></h3>
@@ -1158,9 +1083,6 @@ Command line interface: bk_n90</p>
 </div>
 <p>Options: <br/>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="number-of-large-scaffolds">
 <h3>Number of large scaffolds<a class="headerlink" href="#number-of-large-scaffolds" title="Link to this heading"></a></h3>
@@ -1177,9 +1099,6 @@ column 1 and column 2 in the output, respectively.</p>
 <em>-t/--threshold</em>: threshold for what is considered
 a large scaffold. Only scaffolds with a length greater than this
 value will be counted. Default: 500</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="number-of-scaffolds">
 <h3>Number of scaffolds<a class="headerlink" href="#number-of-scaffolds" title="Link to this heading"></a></h3>
@@ -1195,9 +1114,6 @@ function.</p>
 </div>
 <p>Options: <br/>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="sum-of-scaffold-lengths">
 <h3>Sum of scaffold lengths<a class="headerlink" href="#sum-of-scaffold-lengths" title="Link to this heading"></a></h3>
@@ -1213,14 +1129,10 @@ of all coding sequences.</p>
 </div>
 <p>Options: <br/>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 </section>
 <section id="sequence-summary-and-processing-functions">
 <h2>Sequence summary and processing functions<a class="headerlink" href="#sequence-summary-and-processing-functions" title="Link to this heading"></a></h2>
-<hr class="docutils" />
 <section id="character-frequency">
 <h3>Character frequency<a class="headerlink" href="#character-frequency" title="Link to this heading"></a></h3>
 <p>Function names: character_frequency; char_freq <br/>
@@ -1234,9 +1146,6 @@ in a genome or the frequency of amino acids in a proteome.</p>
 <p>Options: <br/>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="dinucleotide-odds">
 <h3>Dinucleotide odds<a class="headerlink" href="#dinucleotide-odds" title="Link to this heading"></a></h3>
@@ -1261,9 +1170,6 @@ sequence, one column per dinucleotide).</p>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file <br/>
 <em>-v/--verbose</em>: report per-sequence O/E instead of aggregated <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="get-fasta-entry-faidx">
 <h3>Get FASTA entry (faidx)<a class="headerlink" href="#get-fasta-entry-faidx" title="Link to this heading"></a></h3>
@@ -1279,9 +1185,6 @@ sequence file.</p>
 <p>Options: <br/>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file <br/>
 <em>-e/--entry</em>: entry name to be extracted from the input fasta file</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="file-format-converter">
 <h3>File format converter<a class="headerlink" href="#file-format-converter" title="Link to this heading"></a></h3>
@@ -1302,9 +1205,6 @@ and --output_file arguments.</p>
 <em>-iff/--input_file_format</em>: input file format
 <em>-o/--output_file</em>: output file name
 <em>-off/--output_file_format</em>: output file format</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="genbank-to-fasta">
 <h3>GenBank to FASTA<a class="headerlink" href="#genbank-to-fasta" title="Link to this heading"></a></h3>
@@ -1325,9 +1225,6 @@ the nucleotide sequence.</p>
 <em>-t/--feature_type</em>: optional feature type filter (e.g., CDS, rRNA, tRNA, gene); comma-separated for multiple <br/>
 <em>--translate</em>: for CDS features, output protein translation instead of nucleotide <br/>
 <em>-o/--output</em>: output file path (default: stdout)</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="k-mer-frequency">
 <h3>K-mer frequency<a class="headerlink" href="#k-mer-frequency" title="Link to this heading"></a></h3>
@@ -1350,9 +1247,6 @@ lexicographically smaller one.</p>
 <em>--canonical</em>: collapse each k-mer with its reverse complement <br/>
 <em>-v/--verbose</em>: report per-sequence k-mer counts <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="find-orfs">
 <h3>Find ORFs<a class="headerlink" href="#find-orfs" title="Link to this heading"></a></h3>
@@ -1379,9 +1273,6 @@ translations rather than nucleotide sequences.</p>
 <em>--extract</em>: output ORF sequences as FASTA instead of a report <br/>
 <em>--protein</em>: with <code class="docutils literal notranslate"><span class="pre">--extract</span></code>, output protein translations instead of nucleotide sequences <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="homopolymer-runs">
 <h3>Homopolymer runs<a class="headerlink" href="#homopolymer-runs" title="Link to this heading"></a></h3>
@@ -1400,9 +1291,6 @@ for each of A, C, G, T per sequence.</p>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file <br/>
 <em>--per-base</em>: report the longest run for each of A, C, G, T per sequence <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="multiple-line-to-single-line-fasta">
 <h3>Multiple line to single line FASTA<a class="headerlink" href="#multiple-line-to-single-line-fasta" title="Link to this heading"></a></h3>
@@ -1417,9 +1305,6 @@ represented on one line.</p>
 <p>Options: <br/>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file <br/>
 <em>-o/--output</em>: optional argument to name the output file</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="fasta-deduplication">
 <h3>FASTA deduplication<a class="headerlink" href="#fasta-deduplication" title="Link to this heading"></a></h3>
@@ -1438,9 +1323,6 @@ the user specifies a different output file name.</p>
 <em>-o/--output</em>: optional argument to write the deduplicated fasta file to.
 Default output has the same name as the input file with the suffix “.dedup.fa”
 added to it.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="protein-charge">
 <h3>Protein charge<a class="headerlink" href="#protein-charge" title="Link to this heading"></a></h3>
@@ -1457,9 +1339,6 @@ pH (default 7.0).</p>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a protein fasta file <br/>
 <em>-p/--pH</em>: pH value at which to calculate charge. Default: 7.0 <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="protein-properties">
 <h3>Protein properties<a class="headerlink" href="#protein-properties" title="Link to this heading"></a></h3>
@@ -1479,9 +1358,6 @@ for some properties.</p>
 <p>Options: <br/>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a protein fasta file <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="restriction-sites">
 <h3>Restriction sites<a class="headerlink" href="#restriction-sites" title="Link to this heading"></a></h3>
@@ -1499,9 +1375,6 @@ seq_id, enzyme, num_sites, positions, fragment_sizes.</p>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file <br/>
 <em>-e/--enzymes</em>: one or more restriction enzyme names, comma-separated
 or specified multiple times (e.g., <code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">EcoRI,BamHI</span></code> or <code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">EcoRI</span> <span class="pre">-e</span> <span class="pre">BamHI</span></code>)</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="melting-temperature">
 <h3>Melting temperature<a class="headerlink" href="#melting-temperature" title="Link to this heading"></a></h3>
@@ -1518,9 +1391,6 @@ sequences such as primers and oligos.</p>
 <em>--na</em>: monovalent cation (Na+) concentration in mM. Default: 50 <br/>
 <em>--oligo_conc</em>: oligo concentration in nM. Default: 250 <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="sample-sequences">
 <h3>Sample sequences<a class="headerlink" href="#sample-sequences" title="Link to this heading"></a></h3>
@@ -1541,9 +1411,6 @@ to stdout unless <code class="docutils literal notranslate"><span class="pre">-o
 <em>-p/--percent</em>: percentage of sequences to sample, 0-100 (default: 10) <br/>
 <em>-s/--seed</em>: optional random seed for reproducible sampling <br/>
 <em>-o/--output</em>: output file path (default: stdout)</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="shuffle-sequences">
 <h3>Shuffle sequences<a class="headerlink" href="#shuffle-sequences" title="Link to this heading"></a></h3>
@@ -1564,9 +1431,6 @@ the user specifies a different output file name.</p>
 Default output has the same name as the input file with the suffix “.shuffled.fa”
 added to it. <br/>
 <em>-s/--seed</em>: optional random seed for reproducible shuffling</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="remove-fasta-entry">
 <h3>Remove FASTA entry<a class="headerlink" href="#remove-fasta-entry" title="Link to this heading"></a></h3>
@@ -1584,9 +1448,6 @@ the user specifies a different output file name.</p>
 <em>-o/--output</em>: optional argument to write the renamed fasta file to.
 Default output has the same name as the input file with the suffix “pruned.fa”
 added to it.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="remove-short-sequences">
 <h3>Remove short sequences<a class="headerlink" href="#remove-short-sequences" title="Link to this heading"></a></h3>
@@ -1609,9 +1470,6 @@ than this value will be kept <br/>
 <em>-o/--output</em>: optional argument to write the renamed fasta file to.
 Default output has the same name as the input file with the suffix “long_seqs.fa”
 added to it.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="rename-fasta-entries">
 <h3>Rename FASTA entries<a class="headerlink" href="#rename-fasta-entries" title="Link to this heading"></a></h3>
@@ -1629,9 +1487,6 @@ output FASTA file.</p>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file <br/>
 <em>-i/--idmap</em>: identifier map of current FASTA names (col1) and desired FASTA names (col2) <br/>
 <em>-o/--output</em>: optional argument to name the output file</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="reorder-by-sequence-length">
 <h3>Reorder by sequence length<a class="headerlink" href="#reorder-by-sequence-length" title="Link to this heading"></a></h3>
@@ -1647,9 +1502,6 @@ to the shortest entry.</p>
 <em>-o/--output</em>: optional argument to write the reordered fasta file to.
 Default output has the same name as the input file with the suffix
 “.reordered.fa” added to it.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="sequence-complement">
 <h3>Sequence complement<a class="headerlink" href="#sequence-complement" title="Link to this heading"></a></h3>
@@ -1664,9 +1516,6 @@ complement, add the -r/–reverse argument.</p>
 <p>Options: <br/>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file <br/>
 <em>-r/--reverse</em>: if used, the reverse complement sequence will be generated</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="sequence-length">
 <h3>Sequence length<a class="headerlink" href="#sequence-length" title="Link to this heading"></a></h3>
@@ -1679,9 +1528,6 @@ Command line interface: bk_sequence_length; bk_seq_len</p>
 <p>Options: <br/>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file <br/>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 <section id="single-line-to-multiple-line-fasta">
 <h3>Single line to multiple line FASTA<a class="headerlink" href="#single-line-to-multiple-line-fasta" title="Link to this heading"></a></h3>
@@ -1693,9 +1539,6 @@ Command line interface: bk_single_line_to_multiple_line_fasta; bk_sl2ml</p>
 </div>
 <p>Options: <br/>
 <em>&lt;fasta&gt;</em>: first argument after function name should be a fasta file <br/></p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
 </section>
 </section>
 </section>
@@ -1704,8 +1547,8 @@ Command line interface: bk_single_line_to_multiple_line_fasta; bk_sl2ml</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../about/index.html" class="btn btn-neutral float-left" title="About" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../tutorials/index.html" class="btn btn-neutral float-right" title="Tutorials" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../tutorials/index.html" class="btn btn-neutral float-left" title="Tutorials" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../frequently_asked_questions/index.html" class="btn btn-neutral float-right" title="Frequently asked questions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

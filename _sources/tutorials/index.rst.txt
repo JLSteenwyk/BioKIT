@@ -3,18 +3,12 @@
 Tutorials
 =========
 
-^^^^^
+Each tutorial includes a dataset, commands to run, and example output.
 
-BioKIT can be used for a multitude of different types of analyses. Documentation here 
-provides a step-by-step outline for how to conduct some of these analyses.
-
-1. summarize genome assembly metrics,
-2. summarize multiple sequence alignment properties,
-3. calculate relative synonymous codon usage (RSCU),
-4. calculate a novel metric for estimating codon optimization, gene-wise RSCU (or gw-RSCU), and
-5. examine what shapes codon usage bias with a codon usage table, ENC, and PR2.
-
-|
+.. contents::
+   :local:
+   :depth: 1
+   :backlinks: none
 
 1. Summarize genome assembly metrics
 ####################################
@@ -57,8 +51,6 @@ calculate N50 of the genome assembly using the following command:
    biokit n50 GCA_000734955.1_ASM73495v1_genomic.fna 
    
    124187
-
-|
 
 2. Summarize multiple sequence alignment properties
 ###################################################
@@ -104,8 +96,6 @@ the number of constant sites can be calculated using the following command:
    biokit constant_sites Steenwyk_etal_mBio_2019_EOG091N44MS.aln.fa 
    
    69
-
-|
 
 3. Calculate relative synonymous codon usage bias
 #################################################
@@ -194,8 +184,6 @@ values less than 1 are reflective of codons that are under represented and value
 equal to one occur as expected under a neutral expectation. Here, AGA is the most
 over represented codon and CGG is the most under represented codon.
 
-|
-
 4. Estimating codon optimization
 ################################
 
@@ -230,8 +218,6 @@ gene identifier, the second, third, and fourth columns are the mean, median, and
 standard deviation of RSCU values observed in the gene. Our analyses demonstrate
 that the mean gw-RSCU performs best to examine codon optimization. These metrics
 can also be used to examine gene-wise codon usage biases.
-
-|
 
 5. Examine what shapes codon usage bias
 #######################################
@@ -328,8 +314,6 @@ use the following command:
 Both means fall below 0.5, so yeast genes favor T over A and C over G at
 four-fold degenerate sites. Use ``-v/--verbose`` to report AT-bias and GC-bias
 for each gene.
-
-|
 
 .. |br| raw:: html
 

@@ -1,24 +1,21 @@
 .. _faq:
 
+Frequently asked questions
+==========================
 
-FAQ
-===
+How do I troubleshoot installation?
+-----------------------------------
 
-^^^^^
+Check your Python version with ``python --version``. BioKIT requires Python
+3.12 or newer. Follow :doc:`the installation guide </getting_started/index>` to
+install BioKIT in a fresh environment, then run ``biokit -h`` with that
+environment active. If the problem persists, contact the lead developer by
+`email <https://jlsteenwyk.com/contact.html>`_ or
+`Twitter <https://twitter.com/jlsteenwyk>`_.
 
-**I would like to request a feature in BioKIT, how do I do so?**
+How do I request a feature?
+---------------------------
 
-Please contact the main software developer via `email <https://jlsteenwyk.com/contact.html>`_ or 
-`twitter <https://twitter.com/jlsteenwyk>`_.
-
-|
-
-**I am having trouble install BioKIT, what should I do?**
-
-Please try installing BioKIT using a virtual environment as directed in the installation instructions.
-If you are still running into issues after installing in a virtual environment, please contact
-the main software developer via `email <https://jlsteenwyk.com/contact.html>`_ or 
-`twitter <https://twitter.com/jlsteenwyk>`_.
-
-
-
+Open a `GitHub issue <https://github.com/JLSteenwyk/BioKIT/issues>`_ or
+contact the lead developer by `email <https://jlsteenwyk.com/contact.html>`_
+or `Twitter <https://twitter.com/jlsteenwyk>`_.

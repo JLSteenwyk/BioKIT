@@ -1,20 +1,18 @@
 .. _usage:
 
-Usage
-=====
+Command reference
+=================
 
-BioKIT helps process and analyze data for bioinformatics research.
+Choose a category to find commands for your input. Each entry lists the
+command names, standalone executables, arguments, and options.
 
-Generally, all functions are designed to help understand the contents of
-various files including those representing alignments, coding sequences, fastq
-files, and genomes.
-
-|
+.. contents::
+   :local:
+   :depth: 1
+   :backlinks: none
 
 General usage
 -------------
-
-^^^^^
 
 Calling functions
 #################
@@ -23,9 +21,8 @@ Calling functions
 
    biokit <command> [optional command arguments]
 
-Command specific help messages can be viewed by adding a
--h/\-\-help argument after the command. For example, to see the
-help message for the command 'alignment_summary', execute:
+Add ``-h`` or ``--help`` after a command to see its arguments and options.
+For example, either form displays help for ``alignment_summary``.
 
 .. code-block:: shell
 
@@ -33,28 +30,21 @@ help message for the command 'alignment_summary', execute:
    # or
    biokit alignment_summary --help
 
-|
-
 Function aliases
 ################
 
-Each function comes with aliases to save the user some
-key strokes. For example, to get the help message for the 'alignment_summary'
-function, you can type:
+Many commands also have shorter names. For example, ``aln_summary`` is an
+alias for ``alignment_summary``.
 
 .. code-block:: shell
 
    biokit aln_summary -h
 
-|
-
 Command line interfaces
 #######################
 
-All functions (including aliases) can also be executed using
-a command-line interface that starts with *bk_*. For example, instead of typing
-the previous command to get the help message of the alignment_summary function,
-you can type:
+BioKIT also installs standalone commands with the ``bk_`` prefix. Both of
+these commands display the same alignment summary help.
 
 .. code-block:: shell
 
@@ -62,15 +52,10 @@ you can type:
    # or
    bk_aln_summary -h
 
-
-All possible function names are specified at the top of each function section.
-
-|
+Each command entry lists its aliases and standalone commands.
 
 Alignment-based functions
 -------------------------
-
-^^^^^
 
 Alignment length
 ################
@@ -85,8 +70,6 @@ Calculate the length of an alignment.
 
 Options: |br|
 *<alignment>*: first argument after function name should be an alignment file
-
-|
 
 Alignment recoding
 ##################
@@ -202,8 +185,6 @@ Options: |br|
 *<alignment>*: first argument after function name should be an alignment file |br|
 *-c/\-\-code*: argument to specify the recoding scheme to use
 
-|
-
 Alignment summary
 #################
 Function names: alignment_summary; aln_summary |br|
@@ -223,8 +204,6 @@ Options: |br|
 *<alignment>*: first argument after function name should be an alignment file |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
-|
-
 Consensus sequence
 ##################
 Function names: consensus_sequence; con_seq |br|
@@ -240,8 +219,6 @@ Options: |br|
 *<fasta>*: first argument after function name should be an alignment fasta file
 *<threshold>*: threshold for how common a residue must be to be represented
 *<ambiguous character>*: the ambiguity character to use. Default is 'N'
-
-|
 
 Constant sites
 ##############
@@ -262,8 +239,6 @@ Options: |br|
 *<alignment>*: first argument after function name should be an alignment file
 *-v/\-\-verbose*: optional argument to print site-by-site categorization |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
-
-|
 
 Parsimony informative sites
 ###########################
@@ -286,8 +261,6 @@ Options: |br|
 *-v/\-\-verbose*: optional argument to print site-by-site categorization |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
-|
-
 Position specific score matrix
 ##############################
 Function names: position_specific_score_matrix; pssm |br|
@@ -302,8 +275,6 @@ Generates a position specific score matrix for an alignment.
 Options: |br|
 *<fasta>*: first argument after function name should be an alignment fasta file
 *<ambiguous character>*: the ambiguity character to use. Default is 'N'
-
-|
 
 Transition/transversion ratio (Ti/Tv)
 #####################################
@@ -334,8 +305,6 @@ Options: |br|
 *-v/\-\-verbose*: emit per-site classification instead of summary counts |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
-|
-
 Variable sites
 ##############
 Function names: variable_sites; var_sites; vs |br|
@@ -357,12 +326,8 @@ Options: |br|
 *-v/\-\-verbose*: optional argument to print site-by-site categorization |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
-|
-
 Coding sequence-based functions
 -------------------------------
-
-^^^^^
 
 GC content first codon position
 ###############################
@@ -382,10 +347,8 @@ Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
 *-v/\-\-verbose*: optional argument to print the GC content of each fasta entry
 
-|
-
 GC content second codon position
-###############################
+################################
 Function names: gc_content_second_position; gc2 |br|
 Command line interface: bk_gc_content_second_position; bk_gc2
 
@@ -401,8 +364,6 @@ divisible by three.
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
 *-v/\-\-verbose*: optional argument to print the GC content of each fasta entry
-
-|
 
 GC content third codon position
 ###############################
@@ -421,8 +382,6 @@ divisible by three.
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
 *-v/\-\-verbose*: optional argument to print the GC content of each fasta entry
-
-|
 
 GC content four-fold degenerate sites
 #####################################
@@ -444,8 +403,6 @@ Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
 *-tt/\-\-translation_table*: code for the translation table to be used. Default: 1 (standard code) |br|
 *-v/\-\-verbose*: optional argument to print the GC content of each fasta entry
-
-|
 
 Codon usage table
 #################
@@ -473,8 +430,6 @@ Options: |br|
 *-g/\-\-per-gene*: report a codon usage table for each sequence |br|
 *-tt/\-\-translation_table*: code for the translation table to be used. Default: 1 (standard code) |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
-
-|
 
 Effective number of codons (ENC)
 ################################
@@ -524,8 +479,6 @@ Options: |br|
 *\-\-ratio-plot*: save a histogram of the ENC ratio (default: enc_ratio_plot.png); implies ``-r/--ratio`` |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
-|
-
 Codon adaptation index (CAI)
 ############################
 Function names: codon_adaptation_index; cai |br|
@@ -558,8 +511,6 @@ Options: |br|
 *-v/\-\-verbose*: include the number of scored codons per gene |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
-|
-
 Neutrality plot
 ###############
 Function names: neutrality_plot |br|
@@ -589,8 +540,6 @@ Options: |br|
 *-p/\-\-plot*: generate a scatter plot with the regression line (saved as PNG) |br|
 *-o/\-\-output*: output file path for the plot (default: neutrality_plot.png) |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
-
-|
 
 Parity rule 2 (PR2) plot
 ########################
@@ -623,8 +572,6 @@ Options: |br|
 *-p/\-\-plot*: generate a scatter plot of AT-bias against GC-bias (saved as PNG) |br|
 *-o/\-\-output*: output file path for the plot (default: pr2_plot.png) |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
-
-|
 
 Gene-wise relative synonymous codon usage (gRSCU)
 #################################################
@@ -663,8 +610,6 @@ Options: |br|
 table to be used. Default: 1, which is the standard code. |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
-|
-
 Relative synonymous codon usage
 ###############################
 Function names: relative_synonymous_codon_usage; rscu |br|
@@ -691,8 +636,6 @@ Options: |br|
 *-tt/\-\-translation_table*: optional argument of the code for the translation
 table to be used. Default: 1, which is the standard code. |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
-
-|
 
 Translate sequence
 ##################
@@ -722,12 +665,8 @@ table to be used. Default: 1, which is the standard code.
 Default output has the same name as the input file with the suffix ".translated.fa" added
 to it.
 
-|
-
 FASTQ file functions
 --------------------
-
-^^^^^
 
 FASTQ read lengths
 ##################
@@ -751,8 +690,6 @@ Options: |br|
 *-v/\-\-verbose*: print length of each FASTQ read |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
-|
-
 FASTQ to FASTA
 ##############
 Function names: fastq_to_fasta; fq2fa |br|
@@ -771,8 +708,6 @@ instead.
 Options: |br|
 *<fastq>*: first argument after function name should be a FASTQ file (or ``-`` for stdin) |br|
 *-o/\-\-output*: output file path (default: stdout)
-
-|
 
 Subset PE FASTQ reads
 #####################
@@ -804,8 +739,6 @@ Options: |br|
 *-p/\-\-percent*: percentage of reads to maintain in subsetted data |br|
 *-s/\-\-seed*: seed for random sampling
 
-|
-
 Subset SE FASTQ reads
 #####################
 Function names: subset_se_fastq_reads; subset_se_fastq |br|
@@ -834,8 +767,6 @@ Options: |br|
 *-p/\-\-percent*: percentage of reads to maintain in subsetted data |br|
 *-s/\-\-seed*: seed for random sampling |br|
 *-o/\-\-output_file*: specify the name of the output file
-
-|
 
 Trim PE adapters FASTQ reads
 ############################
@@ -872,8 +803,6 @@ Options: |br|
 *-l/\-\-length*: minimum length of read to be kept. Default: 20 |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
-|
-
 Trim PE FASTQ reads
 ###################
 Function names: trim_pe_fastq_reads; trim_pe_fastq |br|
@@ -903,8 +832,6 @@ Options: |br|
 *-l/\-\-length*: minimum length of read to be kept. Default: 20 |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
-|
-
 Trim SE adapters FASTQ reads
 ############################
 Function names: trim_se_adapters_fastq_reads; trim_se_adapters_fastq |br|
@@ -930,8 +857,6 @@ Options: |br|
 *-l/\-\-length*: minimum length of read to be kept. Default: 20 |br|
 *-o/\-\-output_file*: name of the output file of trimmed reads |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
-
-|
 
 Trim SE FASTQ reads
 ###################
@@ -959,12 +884,8 @@ Options: |br|
 *-o/\-\-output_file*: name of the output file of trimmed reads |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
-|
-
 Genome functions
 ----------------
-
-^^^^^
 
 Assembly curve
 ##############
@@ -984,8 +905,6 @@ Options: |br|
 *-p/\-\-plot*: optional flag to generate a PNG plot of the assembly curve |br|
 *-o/\-\-output*: output file path for the plot (default: assembly_curve.png) |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
-
-|
 
 GC content
 ##########
@@ -1007,8 +926,6 @@ Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
 *-v/\-\-verbose*: optional argument to print the GC content of each fasta entry |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
-
-|
 
 Genome assembly metrics
 #######################
@@ -1043,8 +960,6 @@ Options: |br|
 Only scaffolds with a length greater than this value will be counted. Default: 500 |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
-|
-
 L50
 ###
 Function names: l50 |br|
@@ -1061,8 +976,6 @@ makes up half of the genome size.
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file
-
-|
 
 L90
 ###
@@ -1081,8 +994,6 @@ makes up 90% of the genome size.
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file
 
-|
-
 Longest scaffold
 ################
 Function names: longest_scaffold; longest_scaff; longest_contig; longest_cont |br|
@@ -1096,8 +1007,6 @@ Determine the length of the longest scaffold in a genome assembly.
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file
-
-|
 
 N50
 ###
@@ -1115,8 +1024,6 @@ N50 is the sequence length of the shortest contig at 50% of the genome size.
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file
 
-|
-
 N90
 ###
 Function names: n90 |br|
@@ -1132,8 +1039,6 @@ N90 is the sequence length of the shortest contig at 90% of the genome size.
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file
-
-|
 
 Number of large scaffolds
 #########################
@@ -1154,8 +1059,6 @@ Options: |br|
 a large scaffold. Only scaffolds with a length greater than this
 value will be counted. Default: 500
 
-|
-
 Number of scaffolds
 ###################
 Function names: number_of_scaffolds; num_of_scaffolds; number_of_contigs; num_of_cont |br|
@@ -1173,8 +1076,6 @@ function.
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file
-
-|
 
 Sum of scaffold lengths
 #######################
@@ -1195,12 +1096,8 @@ of all coding sequences.
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file
 
-|
-
 Sequence summary and processing functions
 -----------------------------------------
-
-^^^^^
 
 Character frequency
 ###################
@@ -1219,8 +1116,6 @@ in a genome or the frequency of amino acids in a proteome.
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
-
-|
 
 Dinucleotide odds
 #################
@@ -1251,8 +1146,6 @@ Options: |br|
 *-v/\-\-verbose*: report per-sequence O/E instead of aggregated |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
-|
-
 Get FASTA entry (faidx)
 #######################
 Function names: faidx; get_entry; ge |br|
@@ -1271,8 +1164,6 @@ sequence file.
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
 *-e/\-\-entry*: entry name to be extracted from the input fasta file
-
-|
 
 File format converter
 #####################
@@ -1298,8 +1189,6 @@ Options: |br|
 *-o/\-\-output_file*: output file name
 *-off/\-\-output_file_format*: output file format
 
-|
-
 GenBank to FASTA
 ################
 Function names: genbank_to_fasta; gb2fa |br|
@@ -1323,8 +1212,6 @@ Options: |br|
 *-t/\-\-feature_type*: optional feature type filter (e.g., CDS, rRNA, tRNA, gene); comma-separated for multiple |br|
 *\-\-translate*: for CDS features, output protein translation instead of nucleotide |br|
 *-o/\-\-output*: output file path (default: stdout)
-
-|
 
 K-mer frequency
 ###############
@@ -1351,8 +1238,6 @@ Options: |br|
 *\-\-canonical*: collapse each k-mer with its reverse complement |br|
 *-v/\-\-verbose*: report per-sequence k-mer counts |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
-
-|
 
 Find ORFs
 #########
@@ -1385,8 +1270,6 @@ Options: |br|
 *\-\-protein*: with ``--extract``, output protein translations instead of nucleotide sequences |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
-|
-
 Homopolymer runs
 ################
 Function names: homopolymer_runs; homopolymer |br|
@@ -1409,8 +1292,6 @@ Options: |br|
 *\-\-per-base*: report the longest run for each of A, C, G, T per sequence |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
-|
-
 Multiple line to single line FASTA
 ##################################
 Function names: multiple_line_to_single_line_fasta; ml2sl |br|
@@ -1427,8 +1308,6 @@ represented on one line.
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
 *-o/\-\-output*: optional argument to name the output file
-
-|
 
 FASTA deduplication
 ###################
@@ -1453,8 +1332,6 @@ Options: |br|
 Default output has the same name as the input file with the suffix ".dedup.fa"
 added to it.
 
-|
-
 Protein charge
 ##############
 Function names: protein_charge; prot_charge |br|
@@ -1474,8 +1351,6 @@ Options: |br|
 *<fasta>*: first argument after function name should be a protein fasta file |br|
 *-p/\-\-pH*: pH value at which to calculate charge. Default: 7.0 |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
-
-|
 
 Protein properties
 ##################
@@ -1500,8 +1375,6 @@ Options: |br|
 *<fasta>*: first argument after function name should be a protein fasta file |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
-|
-
 Restriction sites
 #################
 Function names: restriction_sites; re_sites |br|
@@ -1523,8 +1396,6 @@ Options: |br|
 *-e/\-\-enzymes*: one or more restriction enzyme names, comma-separated
 or specified multiple times (e.g., ``-e EcoRI,BamHI`` or ``-e EcoRI -e BamHI``)
 
-|
-
 Melting temperature
 ###################
 Function names: melting_temperature; tm |br|
@@ -1543,8 +1414,6 @@ Options: |br|
 *\-\-na*: monovalent cation (Na+) concentration in mM. Default: 50 |br|
 *\-\-oligo_conc*: oligo concentration in nM. Default: 250 |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
-
-|
 
 Sample sequences
 ################
@@ -1570,8 +1439,6 @@ Options: |br|
 *-s/\-\-seed*: optional random seed for reproducible sampling |br|
 *-o/\-\-output*: output file path (default: stdout)
 
-|
-
 Shuffle sequences
 #################
 Function names: shuffle_sequences; shuffle_seqs |br|
@@ -1596,8 +1463,6 @@ Default output has the same name as the input file with the suffix ".shuffled.fa
 added to it. |br|
 *-s/\-\-seed*: optional random seed for reproducible shuffling
 
-|
-
 Remove FASTA entry
 ##################
 Function names: remove_fasta_entry |br|
@@ -1618,8 +1483,6 @@ Options: |br|
 *-o/\-\-output*: optional argument to write the renamed fasta file to.
 Default output has the same name as the input file with the suffix "pruned.fa"
 added to it.
-
-|
 
 Remove short sequences
 ######################
@@ -1648,8 +1511,6 @@ than this value will be kept |br|
 Default output has the same name as the input file with the suffix "long_seqs.fa"
 added to it.
 
-|
-
 Rename FASTA entries
 ####################
 Function names: rename_fasta_entries; rename_fasta |br|
@@ -1671,8 +1532,6 @@ Options: |br|
 *-i/\-\-idmap*: identifier map of current FASTA names (col1) and desired FASTA names (col2) |br|
 *-o/\-\-output*: optional argument to name the output file
 
-|
-
 Reorder by sequence length
 ##########################
 Function names: reorder_by_sequence_length; reorder_by_seq_len |br|
@@ -1691,8 +1550,6 @@ Options: |br|
 Default output has the same name as the input file with the suffix
 ".reordered.fa" added to it.
 
-|
-
 Sequence complement
 ###################
 Function names: sequence_complement; seq_comp |br|
@@ -1710,8 +1567,6 @@ Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
 *-r/\-\-reverse*: if used, the reverse complement sequence will be generated
 
-|
-
 Sequence length
 ###############
 Function names: sequence_length; seq_len |br|
@@ -1727,8 +1582,6 @@ Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
 
-|
-
 Single line to multiple line FASTA
 ##################################
 Function names: single_line_to_multiple_line_fasta; sl2ml |br|
@@ -1742,8 +1595,6 @@ Convert a single-line FASTA file to 60-character wrapped sequence lines.
 
 Options: |br|
 *<fasta>*: first argument after function name should be a fasta file |br|
-
-|
 
 .. |br| raw:: html
 

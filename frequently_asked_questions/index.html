@@ -6,10 +6,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FAQ &mdash; biokit  documentation</title>
+  <title>Frequently asked questions &mdash; BioKIT  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=b745eb55" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fe18a077" />
 
   
     <link rel="shortcut icon" href="../_static/flavicon.png"/>
@@ -21,7 +21,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="prev" title="Other software" href="../other_software/index.html" /> 
+    <link rel="next" title="About" href="../about/index.html" />
+    <link rel="prev" title="Command reference" href="../usage/index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -44,14 +45,25 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Usage</a></li>
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/index.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../dev/developer_workflow.html">Developer Workflow</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Change log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Use BioKIT</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Command reference</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Frequently asked questions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#how-do-i-troubleshoot-installation">How do I troubleshoot installation?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-do-i-request-a-feature">How do I request a feature?</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Other software</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">FAQ</a></li>
 </ul>
 
         </div>
@@ -59,8 +71,47 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">biokit</a>
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="../index.html">BioKIT</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
       </nav>
 
       <div class="wy-nav-content">
@@ -68,7 +119,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">FAQ</li>
+      <li class="breadcrumb-item active">Frequently asked questions</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -77,27 +128,31 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="faq">
-<span id="id1"></span><h1>FAQ<a class="headerlink" href="#faq" title="Link to this heading"></a></h1>
-<hr class="docutils" />
-<p><strong>I would like to request a feature in BioKIT, how do I do so?</strong></p>
-<p>Please contact the main software developer via <a class="reference external" href="https://jlsteenwyk.com/contact.html">email</a> or
-<a class="reference external" href="https://twitter.com/jlsteenwyk">twitter</a>.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>I am having trouble install BioKIT, what should I do?</strong></p>
-<p>Please try installing BioKIT using a virtual environment as directed in the installation instructions.
-If you are still running into issues after installing in a virtual environment, please contact
-the main software developer via <a class="reference external" href="https://jlsteenwyk.com/contact.html">email</a> or
-<a class="reference external" href="https://twitter.com/jlsteenwyk">twitter</a>.</p>
+  <section id="frequently-asked-questions">
+<span id="faq"></span><h1>Frequently asked questions<a class="headerlink" href="#frequently-asked-questions" title="Link to this heading"></a></h1>
+<section id="how-do-i-troubleshoot-installation">
+<h2>How do I troubleshoot installation?<a class="headerlink" href="#how-do-i-troubleshoot-installation" title="Link to this heading"></a></h2>
+<p>Check your Python version with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">--version</span></code>. BioKIT requires Python
+3.12 or newer. Follow <a class="reference internal" href="../getting_started/index.html"><span class="doc">the installation guide</span></a> to
+install BioKIT in a fresh environment, then run <code class="docutils literal notranslate"><span class="pre">biokit</span> <span class="pre">-h</span></code> with that
+environment active. If the problem persists, contact the lead developer by
+<a class="reference external" href="https://jlsteenwyk.com/contact.html">email</a> or
+<a class="reference external" href="https://twitter.com/jlsteenwyk">Twitter</a>.</p>
+</section>
+<section id="how-do-i-request-a-feature">
+<h2>How do I request a feature?<a class="headerlink" href="#how-do-i-request-a-feature" title="Link to this heading"></a></h2>
+<p>Open a <a class="reference external" href="https://github.com/JLSteenwyk/BioKIT/issues">GitHub issue</a> or
+contact the lead developer by <a class="reference external" href="https://jlsteenwyk.com/contact.html">email</a>
+or <a class="reference external" href="https://twitter.com/jlsteenwyk">Twitter</a>.</p>
+</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../other_software/index.html" class="btn btn-neutral float-left" title="Other software" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../usage/index.html" class="btn btn-neutral float-left" title="Command reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../about/index.html" class="btn btn-neutral float-right" title="About" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

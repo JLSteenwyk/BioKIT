@@ -6,10 +6,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quick Start &mdash; biokit  documentation</title>
+  <title>Analyze sequences and genome assemblies &mdash; BioKIT  documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=b745eb55" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=fe18a077" />
 
   
     <link rel="shortcut icon" href="_static/flavicon.png"/>
@@ -21,7 +21,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="About" href="about/index.html" /> 
+    <link rel="next" title="Installation" href="getting_started/index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -44,14 +44,21 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul>
-<li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage/index.html">Usage</a></li>
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started/index.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
-<li class="toctree-l1"><a class="reference internal" href="dev/developer_workflow.html">Developer Workflow</a></li>
-<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Use BioKIT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="usage/index.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">Frequently asked questions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Other software</a></li>
-<li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">FAQ</a></li>
 </ul>
 
         </div>
@@ -59,8 +66,47 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="#">biokit</a>
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="#">BioKIT</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
       </nav>
 
       <div class="wy-nav-content">
@@ -68,7 +114,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Quick Start</li>
+      <li class="breadcrumb-item active">Analyze sequences and genome assemblies</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -77,211 +123,62 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <a class="reference external image-reference" href="https://jlsteenwyk.com/BioKIT"><img alt="_images/logo.png" class="align-center" src="_images/logo.png" style="width: 55%;" />
-</a>
-<hr class="docutils" />
-<p>BioKIT, a versatile toolkit for processing or conducting analyses
-on alignments, coding sequences, fastq files, and genome files.</p>
-<p>If you found BioKIT useful, please cite <em>BioKIT: a versatile toolkit
-for processing and analyzing diverse types of sequence data</em>. Genetics. doi: <a class="reference external" href="https://academic.oup.com/genetics/advance-article/doi/10.1093/genetics/iyac079/6583183">10.1093/genetics/iyac079</a>.</p>
+  <section class="docs-home" id="analyze-sequences-and-genome-assemblies">
+<span id="biokit"></span><h1>Analyze sequences and genome assemblies<a class="headerlink" href="#analyze-sequences-and-genome-assemblies" title="Link to this heading"></a></h1>
+<div class="docs-intro docutils container">
+<p>Use BioKIT to summarize alignments, measure codon usage, trim FASTQ reads,
+and assess genome assemblies from the command line.</p>
+<div class="docs-home-actions docutils container">
+<p><a class="reference internal" href="usage/index.html"><span class="doc">Browse commands</span></a></p>
+</div>
+</div>
 <section id="quick-start">
-<h1>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h1>
-<p><strong>1) Installation</strong></p>
-<p>To install using <em>pip</em>, we strongly recommend building a virtual environment to avoid
-software dependency issues. To do so, execute the following commands:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># create virtual environment</span>
-python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-<span class="c1"># activate virtual environment</span>
-<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
-<span class="c1"># install biokit</span>
-pip<span class="w"> </span>install<span class="w"> </span>jlsteenwyk-biokit
+<span id="biokit-quick-start"></span><h2>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
+<p>Download the <a class="reference download internal" download="" href="_downloads/a6809f690372503e9a440c4f5351157a/GCA_000734955.1_ASM73495v1_genomic.fna"><code class="xref download docutils literal notranslate"><span class="pre">example</span> <span class="pre">genome</span> <span class="pre">assembly</span></code></a>.
+From the directory containing the file, install BioKIT with Python 3.12 or
+newer and calculate the assembly’s N50.</p>
+<div class="docs-first-command docutils container">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>jlsteenwyk-biokit
+biokit<span class="w"> </span>n50<span class="w"> </span>GCA_000734955.1_ASM73495v1_genomic.fna
 </pre></div>
 </div>
-<p><strong>Note, the virtual environment must be activated to use biokit.</strong></p>
-<p>After using BioKIT, you may wish to deactivate your virtual environment and can do so using the following command:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># deactivate virtual environment</span>
-deactivate
-</pre></div>
 </div>
-<div class="line-block">
-<div class="line"><br /></div>
+<p>BioKIT prints <code class="docutils literal notranslate"><span class="pre">124187</span></code>. At least half of the assembly is in sequences
+124,187 bases or longer. See <a class="reference internal" href="getting_started/index.html"><span class="doc">the installation guide</span></a>
+for virtual environments, conda, and source installs.</p>
+</section>
+<section id="explore-the-docs">
+<h2>Explore the docs<a class="headerlink" href="#explore-the-docs" title="Link to this heading"></a></h2>
+<div class="docs-paths docutils container">
+<dl class="simple">
+<dt><a class="reference internal" href="usage/index.html"><span class="doc">Find a command</span></a></dt><dd><p>Look up inputs, options, and aliases for each BioKIT command.</p>
+</dd>
+<dt><a class="reference internal" href="tutorials/index.html"><span class="doc">Follow a tutorial</span></a></dt><dd><p>Work through genome assembly statistics, alignment summaries, or codon usage with example data.</p>
+</dd>
+<dt><a class="reference internal" href="frequently_asked_questions/index.html"><span class="doc">Get help</span></a></dt><dd><p>Troubleshoot installation or request a feature.</p>
+</dd>
+</dl>
 </div>
-<p>Similarly, to install from source, we strongly recommend using a virtual environment. To do so, use the
-following commands:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># download</span>
-git<span class="w"> </span>clone<span class="w"> </span>https://github.com/JLSteenwyk/BioKIT.git
-<span class="nb">cd</span><span class="w"> </span>BioKIT/
-<span class="c1"># create virtual environment</span>
-python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-<span class="c1"># activate virtual environment</span>
-<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
-<span class="c1"># install</span>
-make<span class="w"> </span>install
-</pre></div>
-</div>
-<p>To deactivate your virtual environment, use the following command:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># deactivate virtual environment</span>
-deactivate
-</pre></div>
-</div>
-<p><strong>Note, the virtual environment must be activated to use biokit.</strong></p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p>To use BioKIT in a conda environment, create one with Python 3.12 or newer
-and install BioKIT with pip:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>biokit<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12
-conda<span class="w"> </span>activate<span class="w"> </span>biokit
-pip<span class="w"> </span>install<span class="w"> </span>jlsteenwyk-biokit
-</pre></div>
-</div>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>2) Usage</strong></p>
-<p>Get the help message from BioKIT:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>-h
-</pre></div>
-</div>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p>After successful installation, BioKIT can be used in diverse applications.
-In this figure, we showcase three examples, which cover a small number of
-total possibilities, where BioKIT can be used. For each example, steps
-that can be executed by BioKIT are shown in bold.</p>
-<p><a class="reference internal" href="_images/workflows.png"><img alt="workflows" src="_images/workflows.png" style="width: 100%;" /></a></p>
-<hr class="docutils" />
+</section>
+<section id="citation">
+<h2>Citation<a class="headerlink" href="#citation" title="Link to this heading"></a></h2>
+<p>If you use BioKIT, cite Steenwyk et al. (2022), <em>BioKIT: a versatile toolkit
+for processing and analyzing diverse types of sequence data</em>, Genetics,
+<a class="reference external" href="https://doi.org/10.1093/genetics/iyac079">doi:10.1093/genetics/iyac079</a>.</p>
 <div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="about/index.html#the-developers">The Developers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="about/index.html#more-team-members">More Team Members</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="usage/index.html">Usage</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#general-usage">General usage</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#calling-functions">Calling functions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#function-aliases">Function aliases</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#command-line-interfaces">Command line interfaces</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#alignment-based-functions">Alignment-based functions</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#alignment-length">Alignment length</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#alignment-recoding">Alignment recoding</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#alignment-summary">Alignment summary</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#consensus-sequence">Consensus sequence</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#constant-sites">Constant sites</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#parsimony-informative-sites">Parsimony informative sites</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#position-specific-score-matrix">Position specific score matrix</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#transition-transversion-ratio-ti-tv">Transition/transversion ratio (Ti/Tv)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#variable-sites">Variable sites</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#coding-sequence-based-functions">Coding sequence-based functions</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#gc-content-first-codon-position">GC content first codon position</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#gc-content-second-codon-position">GC content second codon position</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#gc-content-third-codon-position">GC content third codon position</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#gc-content-four-fold-degenerate-sites">GC content four-fold degenerate sites</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#codon-usage-table">Codon usage table</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#effective-number-of-codons-enc">Effective number of codons (ENC)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#codon-adaptation-index-cai">Codon adaptation index (CAI)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#neutrality-plot">Neutrality plot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#parity-rule-2-pr2-plot">Parity rule 2 (PR2) plot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#gene-wise-relative-synonymous-codon-usage-grscu">Gene-wise relative synonymous codon usage (gRSCU)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#relative-synonymous-codon-usage">Relative synonymous codon usage</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#translate-sequence">Translate sequence</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#fastq-file-functions">FASTQ file functions</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#fastq-read-lengths">FASTQ read lengths</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#fastq-to-fasta">FASTQ to FASTA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#subset-pe-fastq-reads">Subset PE FASTQ reads</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#subset-se-fastq-reads">Subset SE FASTQ reads</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#trim-pe-adapters-fastq-reads">Trim PE adapters FASTQ reads</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#trim-pe-fastq-reads">Trim PE FASTQ reads</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#trim-se-adapters-fastq-reads">Trim SE adapters FASTQ reads</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#trim-se-fastq-reads">Trim SE FASTQ reads</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#genome-functions">Genome functions</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#assembly-curve">Assembly curve</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#gc-content">GC content</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#genome-assembly-metrics">Genome assembly metrics</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#l50">L50</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#l90">L90</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#longest-scaffold">Longest scaffold</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#n50">N50</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#n90">N90</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#number-of-large-scaffolds">Number of large scaffolds</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#number-of-scaffolds">Number of scaffolds</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#sum-of-scaffold-lengths">Sum of scaffold lengths</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="usage/index.html#sequence-summary-and-processing-functions">Sequence summary and processing functions</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#character-frequency">Character frequency</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#dinucleotide-odds">Dinucleotide odds</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#get-fasta-entry-faidx">Get FASTA entry (faidx)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#file-format-converter">File format converter</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#genbank-to-fasta">GenBank to FASTA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#k-mer-frequency">K-mer frequency</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#find-orfs">Find ORFs</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#homopolymer-runs">Homopolymer runs</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#multiple-line-to-single-line-fasta">Multiple line to single line FASTA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#fasta-deduplication">FASTA deduplication</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#protein-charge">Protein charge</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#protein-properties">Protein properties</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#restriction-sites">Restriction sites</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#melting-temperature">Melting temperature</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#sample-sequences">Sample sequences</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#shuffle-sequences">Shuffle sequences</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#remove-fasta-entry">Remove FASTA entry</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#remove-short-sequences">Remove short sequences</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#rename-fasta-entries">Rename FASTA entries</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#reorder-by-sequence-length">Reorder by sequence length</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#sequence-complement">Sequence complement</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#sequence-length">Sequence length</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usage/index.html#single-line-to-multiple-line-fasta">Single line to multiple line FASTA</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/index.html#summarize-genome-assembly-metrics">1. Summarize genome assembly metrics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/index.html#summarize-multiple-sequence-alignment-properties">2. Summarize multiple sequence alignment properties</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/index.html#calculate-relative-synonymous-codon-usage-bias">3. Calculate relative synonymous codon usage bias</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/index.html#estimating-codon-optimization">4. Estimating codon optimization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorials/index.html#examine-what-shapes-codon-usage-bias">5. Examine what shapes codon usage bias</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="dev/developer_workflow.html">Developer Workflow</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="dev/developer_workflow.html#environment">Environment</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dev/developer_workflow.html#core-quality-checks">Core Quality Checks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dev/developer_workflow.html#integration-suite">Integration Suite</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dev/developer_workflow.html#benchmarking-hotspots">Benchmarking Hotspots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dev/developer_workflow.html#notes">Notes</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
-<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Other software</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="other_software/index.html#clipkit">ClipKIT</a></li>
-<li class="toctree-l2"><a class="reference internal" href="other_software/index.html#phykit">PhyKIT</a></li>
-<li class="toctree-l2"><a class="reference internal" href="other_software/index.html#orthofisher">orthofisher</a></li>
-<li class="toctree-l2"><a class="reference internal" href="other_software/index.html#treehouse">treehouse</a></li>
-<li class="toctree-l2"><a class="reference internal" href="other_software/index.html#ggpubfigs">ggpubfigs</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">FAQ</a></li>
-</ul>
 </div>
-<hr class="docutils" />
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
+</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="about/index.html" class="btn btn-neutral float-right" title="About" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="getting_started/index.html" class="btn btn-neutral float-right" title="Installation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

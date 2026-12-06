@@ -6,17 +6,20 @@ About
 **Bio**\informatics tool\ **KIT** (**BioKIT**) was developed as
 part of `Jacob L. Steenwyk <https://jlsteenwyk.com/>`_'s graduate thesis work. 
 
-|
+Example workflows
+-----------------
+
+.. figure:: ../_static/img/workflows.png
+   :alt: Genome assembly, genomic analysis, and phylogenomic workflows with the steps supported by BioKIT in bold.
+
+   BioKIT commands appear in bold. For worked examples with downloadable
+   data, see the :doc:`tutorials </tutorials/index>`.
 
 The Developers
 --------------
 
-^^^^^
-
 BioKIT is developed and maintained by `Jacob L. Steenwyk <https://jlsteenwyk.github.io/>`_
 and `Thomas J. Buida III <https://tjbiii.com/>`_.
-
-|
 
 |JLSteenwyk|
 
@@ -45,8 +48,6 @@ through diverse avenues of community engagement. Find out more information at hi
    :target: https://github.com/JLSteenwyk
    :width: 4.5%
 
-|
-
 |TJBuida|
 
 |GitHubBuida| |TwitterBuida|
@@ -73,12 +74,8 @@ color extracted from a flexible source to the Hue light color. Find out more inf
    :target: https://github.com/TJBIII
    :width: 4.5% 
 
-|
-
 More Team Members
 -----------------
-
-^^^^^
 
 |ARokas|
 
@@ -104,8 +101,6 @@ tree of life, and the evolution of human pregnancy. Find out more information at
    :target: https://twitter.com/RokasLab
    :width: 4.5%
 
-|
-
 |CGGonçalves|
 
 |GoogleScholarCGGonçalves| |TwitterCGGonçalves| 
@@ -128,8 +123,6 @@ to sugar-rich environments in floral yeasts. Find out more information via
    :target: https://twitter.com/ciggoncalves
    :width: 4.5%
 
-|
-
 |DCGoltz|
 
 Dayna is a Vanderbilt University graduate and studied Health Policy. Her interests and
@@ -139,8 +132,6 @@ shape the field of medicine and reduce health disparities using an interdiscipli
 
 .. |DCGoltz| image:: ../_static/img/DCGoltz.jpg
    :width: 35%
-
-|
 
 |MEMead|
 
@@ -167,8 +158,6 @@ You can contact Matt or find more information about him via
    :target: https://twitter.com/fungalmatt
    :width: 4.5%
 
-|
-
 |ALLabella|
 
 |GoogleScholarLabella| |GitHubLabella| |TwitterLabella| 
@@ -194,8 +183,4 @@ limpets, clams, and lizards! For more information visit her `personal website <h
    :target: https://github.com/alabella19
    :width: 4.5%
 
-|
-
 Information about other team members coming soon!
-
-|
