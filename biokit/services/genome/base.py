@@ -1,5 +1,17 @@
+from collections import Counter
+
 from ..base import BaseService
 from ...helpers.files import iter_fasta_sequences
+
+
+def called_base_counts(sequence: str) -> dict[str, int]:
+    sequence = sequence.upper()
+    return {base: sequence.count(base) for base in "ACGTU"}
+
+
+def gc_fraction(counts: dict[str, int]) -> float | None:
+    called = sum(counts.values())
+    return round((counts.get("G", 0) + counts.get("C", 0)) / called, 4) if called else None
 
 
 class Genome(BaseService):
@@ -21,14 +33,10 @@ class Genome(BaseService):
     def _ensure_cached_genome_stats(self):
         if self._contig_lengths is None or self._base_counts is None:
             contig_lengths = []
-            base_counts = {"A": 0, "T": 0, "G": 0, "C": 0}
+            base_counts = Counter()
             for seq in iter_fasta_sequences(self.fasta):
-                seq = seq.upper()
                 contig_lengths.append(len(seq))
-                base_counts["A"] += seq.count("A")
-                base_counts["T"] += seq.count("T")
-                base_counts["G"] += seq.count("G")
-                base_counts["C"] += seq.count("C")
+                base_counts.update(called_base_counts(seq))
             self._contig_lengths = contig_lengths
             self._base_counts = base_counts
 

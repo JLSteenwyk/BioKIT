@@ -10,7 +10,7 @@ def test_gc_content_handles_gap_only_sequences_non_verbose(tmp_path, capsys):
     args = Namespace(fasta=str(fasta), verbose=False)
 
     GCContent(args).run()
-    assert capsys.readouterr().out.strip() == "0"
+    assert capsys.readouterr().out.strip() == "NA"
 
 
 def test_gc_content_handles_gap_only_sequences_verbose(tmp_path, capsys):
@@ -19,7 +19,7 @@ def test_gc_content_handles_gap_only_sequences_verbose(tmp_path, capsys):
     args = Namespace(fasta=str(fasta), verbose=True)
 
     GCContent(args).run()
-    assert capsys.readouterr().out.strip() == "a\t0"
+    assert capsys.readouterr().out.strip() == "a\tNA"
 
 
 def test_genome_assembly_metrics_handles_empty_fasta(tmp_path, capsys):
@@ -30,4 +30,4 @@ def test_genome_assembly_metrics_handles_empty_fasta(tmp_path, capsys):
     GenomeAssemblyMetrics(args).run()
     out = capsys.readouterr().out
     assert "0\tAssembly size" in out
-    assert "0.0\tGC content" in out
+    assert "NA\tGC content" in out

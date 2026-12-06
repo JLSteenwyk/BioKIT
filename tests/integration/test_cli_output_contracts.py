@@ -195,25 +195,36 @@ class TestCliOutputContracts(object):
         assert list(json_output.keys()) == expected_keys
         assert list(yaml_output.keys()) == expected_keys
 
-    def test_gc_content_verbose_contract(self):
-        target = sample_files / "simple.fa"
+    def test_gc_content_verbose_contract(self, tmp_path):
+        target = tmp_path / "repeated.fa"
+        target.write_text(">z first\ngcN\n>a unknown\nN?x-R*\n>z second\natU\n")
+        assert _run_and_parse("gc", target, "tsv", ["-v"]).splitlines() == ["z\t1.0", "a\tNA", "z\t0.0"]
+        expected = [
+            {"entry": "z", "gc_content": 1.0},
+            {"entry": "a", "gc_content": None},
+            {"entry": "z", "gc_content": 0.0},
+        ]
+        for fmt in ("json", "yaml"):
+            rows = _run_and_parse("gc_content", target, fmt, ["-v"])
+            assert rows == expected
+            assert list(rows[0]) == ["entry", "gc_content"]
 
-        tsv_output = _run_and_parse("gc_content", target, "tsv", ["-v"])
-        json_output = _run_and_parse("gc_content", target, "json", ["-v"])
-        yaml_output = _run_and_parse("gc_content", target, "yaml", ["-v"])
+    def test_pooled_gc_counts_called_bases_across_all_records(self, tmp_path):
+        target = tmp_path / "pooled.fa"
+        records = [">z\nGCA\n", ">z\ngca\n", ">a\nGCN\n", ">z\nGCn\n"]
+        for order in (records, records[::-1]):
+            target.write_text("".join(order))
+            assert _run_and_parse("gc", target, "tsv") == "0.8"
+            summary = _run_and_parse("assembly_metrics", target, "json")
+            assert summary["gc_content"] == 0.8
+            assert summary["assembly_size"] == 12
+            assert summary["number_of_scaffolds"] == 4
+            assert summary["frequency_of_g"] == 0.3333
 
-        tsv_map = {}
-        for row in tsv_output.splitlines():
-            entry, gc_content = row.split("\t")
-            tsv_map[entry] = float(gc_content)
-
-        json_map = {str(row["entry"]): row["gc_content"] for row in json_output}
-        yaml_map = {str(row["entry"]): row["gc_content"] for row in yaml_output}
-
-        assert tsv_map == json_map
-        assert tsv_map == yaml_map
-        assert list(json_output[0].keys()) == ["entry", "gc_content"]
-        assert list(yaml_output[0].keys()) == ["entry", "gc_content"]
+        target.write_text(">x\nN-?RY\n")
+        for fmt in ("json", "yaml"):
+            assert _run_and_parse("gc_content", target, fmt) == {"gc_content": None}
+            assert _run_and_parse("assembly_metrics", target, fmt)["gc_content"] is None
 
     def test_fastq_read_lengths_verbose_contract(self):
         target = sample_files / "DRR284700_1_subset.fastq"

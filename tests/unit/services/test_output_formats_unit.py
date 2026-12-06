@@ -113,8 +113,8 @@ def test_gc_content_verbose_json_output(tmp_path, capsys):
     GCContent(args).run()
     data = json.loads(capsys.readouterr().out.strip())
     assert data == [
-        {"entry": "a", "gc_content": 0.0},
         {"entry": "z", "gc_content": 1.0},
+        {"entry": "a", "gc_content": 0.0},
     ]
 
 

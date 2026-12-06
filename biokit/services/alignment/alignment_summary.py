@@ -4,7 +4,7 @@ from typing import Any
 
 from .base import Alignment
 from ...helpers.files import read_alignment_alignio
-from ...helpers.calculate_character_frequencies import calculate_character_frequencies
+from ...helpers.calculate_character_frequencies import count_sequence_characters
 
 
 class AlignmentSummary(Alignment):
@@ -18,7 +18,7 @@ class AlignmentSummary(Alignment):
         alignment = read_alignment_alignio(self.fasta)
 
         # character frequency counting
-        char_freq = calculate_character_frequencies(self.fasta)
+        char_freq = count_sequence_characters(str(record.seq) for record in alignment)
         char_freq = self.combine_gaps(char_freq)
         char_freq = collections.OrderedDict(sorted(char_freq.items(), reverse=True))
 
@@ -98,4 +98,8 @@ class AlignmentSummary(Alignment):
         print(out_str)
 
     def process_args(self, args: Any) -> dict[str, str | None]:
-        return dict(fasta=args.fasta, output_format=getattr(args, "format", None))
+        return dict(
+            fasta=args.fasta,
+            sequence_type=getattr(args, "sequence_type", "auto"),
+            output_format=getattr(args, "format", None),
+        )

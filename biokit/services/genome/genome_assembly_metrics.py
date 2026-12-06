@@ -1,6 +1,6 @@
 import textwrap
 
-from .base import Genome
+from .base import Genome, gc_fraction
 
 
 class GenomeAssemblyMetrics(Genome):
@@ -17,14 +17,13 @@ class GenomeAssemblyMetrics(Genome):
         char_freq = self._get_base_counts()
         assembly_size = self.sum_of_scaffold_lengths()
 
+        gc_content = gc_fraction(char_freq)
         if assembly_size == 0:
-            gc_content = 0.0
             a_freq = 0.0
             t_freq = 0.0
             g_freq = 0.0
             c_freq = 0.0
         else:
-            gc_content = (char_freq.get("G", 0) + char_freq.get("C", 0)) / assembly_size
             a_freq = char_freq.get("A", 0) / assembly_size
             t_freq = char_freq.get("T", 0) / assembly_size
             g_freq = char_freq.get("G", 0) / assembly_size
@@ -45,7 +44,7 @@ class GenomeAssemblyMetrics(Genome):
             "L90": l90,
             "N50": n50,
             "N90": n90,
-            "GC content": round(gc_content, 4),
+            "GC content": gc_content,
             "Number of scaffolds": num_of_scaffolds,
             "Number of large scaffolds": num_of_large_scaffolds,
             "Sum length of large scaffolds": len_of_large_scaffolds,
@@ -65,7 +64,7 @@ class GenomeAssemblyMetrics(Genome):
                 {summary['L90']}\tL90\n\
                 {summary['N50']}\tN50\n\
                 {summary['N90']}\tN90\n\
-                {summary['GC content']}\tGC content\n\
+                {'NA' if gc_content is None else gc_content}\tGC content\n\
                 {summary['Number of scaffolds']}\tNumber of scaffolds\n\
                 {summary['Number of large scaffolds']}\tNumber of large scaffolds\n\
                 {summary['Sum length of large scaffolds']}\tSum length of large scaffolds\n\

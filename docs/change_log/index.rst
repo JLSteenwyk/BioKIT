@@ -6,6 +6,14 @@ Change log
 
 Major changes to BioKIT are summarized here.
 
+*1.4.2* Alignment site counts now ignore missing nucleotide N
+and retain protein N as asparagine. Use ``--sequence-type protein`` when
+a protein alignment contains only DNA-compatible letters. Gaps, question
+marks, stop symbols and X are excluded from site classifications.
+GC content uses called bases and pools every FASTA record. Verbose GC
+output preserves repeated IDs and input order. With no called bases,
+standalone and assembly GC return ``NA`` in text or ``null`` in JSON and YAML.
+
 *1.4.1* corrects the classification of alignment sites. After excluding
 ``-`` and ``?``, columns with two or more distinct characters are variable,
 including singleton changes. Columns with one distinct character are

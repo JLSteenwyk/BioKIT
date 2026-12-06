@@ -34,5 +34,6 @@ class ParsimonyInformativeSites(Alignment):
         return dict(
             fasta=args.fasta,
             verbose=args.verbose,
+            sequence_type=getattr(args, "sequence_type", "auto"),
             output_format=getattr(args, "format", None),
         )

@@ -634,11 +634,12 @@ class Biokit(object):
                 f"""\
                 {help_header}
 
-                Summary statistics for an alignment. Reported
-                statistics include alignment length, number of taxa,
-                number of parsimony sites, number of variable sites,
-                number of constant sites, frequency of each character
-                (including gaps, which are considered to be '-' or '?').
+                Report alignment length, number of taxa, and counts of
+                parsimony-informative, variable, and constant sites.
+                Character frequencies include missing symbols and gaps.
+
+                Site counts ignore "-", "?", "*", and "X". They also ignore
+                nucleotide N and retain protein N as asparagine.
 
                 Aliases:
                   alignment_summary, aln_summary
@@ -647,9 +648,14 @@ class Biokit(object):
 
                 Usage:
                 biokit alignment_summary <fasta> [-f/--format <tsv|json|yaml>]
+                [--sequence-type <auto|dna|protein>]
 
                 Options
                 =====================================================
+                --sequence-type             auto detects the alignment alphabet (default).
+                                            Set protein to retain N in short protein
+                                            alignments with DNA-compatible letters.
+
                 <fasta>                     first argument after
                                             function name should be
                                             a fasta file
@@ -666,6 +672,7 @@ class Biokit(object):
             "-f", "--format", type=str, required=False,
             choices=["tsv", "json", "yaml"], help=SUPPRESS
         )
+        parser.add_argument("--sequence-type", choices=("auto", "dna", "protein"), default="auto", help=SUPPRESS)
         args = parser.parse_args(argv)
         _run_service("alignment.alignment_summary", "AlignmentSummary", args)
 
@@ -723,7 +730,10 @@ class Biokit(object):
                 alignment.
 
                 A constant site has exactly one distinct observed character.
-                Case is ignored and "-" and "?" are excluded.
+                Classifications ignore case.
+
+                Ignore "-", "?", "*", and "X". Also ignore N in nucleotide
+                alignments. N represents asparagine in protein alignments.
 
                 Aliases:
                   constant_sites, con_sites
@@ -733,9 +743,14 @@ class Biokit(object):
                 Usage:
                 biokit constant_sites <fasta> [-v/--verbose]
                 [-f/--format <tsv|json|yaml>]
+                [--sequence-type <auto|dna|protein>]
 
                 Options
                 =====================================================
+                --sequence-type             auto detects the alignment alphabet (default).
+                                            Set protein to retain N in short protein
+                                            alignments with DNA-compatible letters.
+
                 <fasta>                     first argument after
                                             function name should be
                                             a fasta file
@@ -756,6 +771,7 @@ class Biokit(object):
             "-f", "--format", type=str, required=False,
             choices=["tsv", "json", "yaml"], help=SUPPRESS
         )
+        parser.add_argument("--sequence-type", choices=("auto", "dna", "protein"), default="auto", help=SUPPRESS)
         args = parser.parse_args(argv)
         _run_service("alignment.constant_sites", "ConstantSites", args)
 
@@ -777,6 +793,9 @@ class Biokit(object):
                 To obtain site-by-site summary of an alignment,
                 use the -v/--verbose option.
 
+                Ignore "-", "?", "*", and "X". Also ignore N in nucleotide
+                alignments. N represents asparagine in protein alignments.
+
                 Aliases:
                   parsimony_informative_sites, pi_sites, pis
                 Command line interfaces:
@@ -785,9 +804,14 @@ class Biokit(object):
                 Usage:
                 biokit parsimony_informative_sites <fasta> [-v/--verbose]
                 [-f/--format <tsv|json|yaml>]
+                [--sequence-type <auto|dna|protein>]
 
                 Options
                 =====================================================
+                --sequence-type             auto detects the alignment alphabet (default).
+                                            Set protein to retain N in short protein
+                                            alignments with DNA-compatible letters.
+
                 <fasta>                     first argument after
                                             function name should be
                                             a fasta file
@@ -808,6 +832,7 @@ class Biokit(object):
             "-f", "--format", type=str, required=False,
             choices=["tsv", "json", "yaml"], help=SUPPRESS
         )
+        parser.add_argument("--sequence-type", choices=("auto", "dna", "protein"), default="auto", help=SUPPRESS)
         args = parser.parse_args(argv)
         _run_service("alignment.parsimony_informative_sites", "ParsimonyInformativeSites", args)
 
@@ -927,8 +952,10 @@ class Biokit(object):
                 alignment.
 
                 A variable site has at least two distinct observed characters,
-                including singleton changes. Case is ignored and "-" and
-                "?" are excluded.
+                including singleton changes. Classifications ignore case.
+
+                Ignore "-", "?", "*", and "X". Also ignore N in nucleotide
+                alignments. N represents asparagine in protein alignments.
 
                 Aliases:
                   variable_sites, var_sites, vs
@@ -938,9 +965,14 @@ class Biokit(object):
                 Usage:
                 biokit variable_sites <fasta> [-v/--verbose]
                 [-f/--format <tsv|json|yaml>]
+                [--sequence-type <auto|dna|protein>]
 
                 Options
                 =====================================================
+                --sequence-type             auto detects the alignment alphabet (default).
+                                            Set protein to retain N in short protein
+                                            alignments with DNA-compatible letters.
+
                 <fasta>                     first argument after
                                             function name should be
                                             a fasta file
@@ -961,6 +993,7 @@ class Biokit(object):
             "-f", "--format", type=str, required=False,
             choices=["tsv", "json", "yaml"], help=SUPPRESS
         )
+        parser.add_argument("--sequence-type", choices=("auto", "dna", "protein"), default="auto", help=SUPPRESS)
         args = parser.parse_args(argv)
         _run_service("alignment.variable_sites", "VariableSites", args)
 
@@ -2279,8 +2312,10 @@ class Biokit(object):
 
                 Calculate GC content of a fasta file.
 
-                GC content is the fraction of bases that are
-                either guanines or cytosines.
+                Divide G+C by the number of called bases (A, C, G, T, U).
+                Pool every FASTA record, including repeated identifiers. With
+                --verbose, report each record in input order. No called bases
+                gives NA in text output and null in JSON or YAML.
 
                 Aliases:
                   gc_content, gc
@@ -2334,7 +2369,7 @@ class Biokit(object):
                 L90: The smallest number of contigs whose length sum makes up 90% of the genome size.
                 N50: The sequence length of the shortest contig at half of the genome size.
                 N90: The sequence length of the shortest contig at 90% of the genome size.
-                GC content: The fraction of bases that are either guanines or cytosines.
+                GC content: G+C divided by the number of called bases (A, C, G, T, U).
                 Assembly size: The sum length of all contigs in an assembly.
                 Number of scaffolds: The total number of scaffolds in an assembly.
                 Number of large scaffolds: The total number of scaffolds that are greater than the threshold for small scaffolds.

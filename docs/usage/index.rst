@@ -194,13 +194,28 @@ Function names: alignment_summary; aln_summary |br|
 Command line interface: bk_alignment_summary; bk_aln_summary
 
 Report alignment length, record count, site classifications, and character
-counts. Variable sites include both parsimony-informative columns and
-columns with singleton variation. See :doc:`the alignment example
-</tutorials/alignment>` for a comparison with BioKIT 1.4.0.
+counts. Raw character counts include missing symbols. Variable sites include
+both parsimony-informative columns and columns with singleton variation.
+See :doc:`the alignment example </tutorials/alignment>`.
+
+.. _alignment-sequence-type:
+
+The four site-count commands ignore ``-``, ``?``, ``*`` and ``X`` in each
+column, case-insensitively. They also ignore nucleotide ``N`` and retain
+protein ``N`` as asparagine. Other symbols, including partial ambiguity
+codes such as ``R``, are compared literally. A column with no observations
+still contributes to alignment length.
+
+By default, BioKIT treats an alignment as nucleotide if every record uses
+only IUPAC nucleotide letters (including U) and the ignored symbols above.
+Any other letter implies protein. If you know the molecule type, set
+``--sequence-type dna`` (also for RNA) or ``--sequence-type protein``.
+This matters for short protein alignments composed entirely of letters
+that also occur in nucleotide sequences.
 
 .. code-block:: text
 
-	biokit alignment_summary <fasta> [--format <tsv|json|yaml>]
+	biokit alignment_summary <fasta> [--sequence-type <auto|dna|protein>] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<alignment>*: first argument after function name should be an alignment file |br|
@@ -227,14 +242,14 @@ Constant sites
 Function names: constant_sites; con_sites |br|
 Command line interface: bk_constant_sites; bk_con_sites
 
-Count columns with exactly one distinct observed character after removing
-``-`` and ``?`` and folding case. A single observation is sufficient.
-A column made entirely of missing calls contributes to neither total.
-Other symbols, including ambiguity codes, are compared literally.
+Count columns with exactly one distinct observed character. A single
+observation is sufficient. A column made entirely of missing calls
+contributes to neither the constant nor the variable total.
+See :ref:`how missing characters are handled <alignment-sequence-type>`.
 
 .. code-block:: text
 
-	biokit constant_sites <fasta> [--verbose] [--format <tsv|json|yaml>]
+	biokit constant_sites <fasta> [--sequence-type <auto|dna|protein>] [--verbose] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<alignment>*: first argument after function name should be an alignment file |br|
@@ -248,12 +263,12 @@ Command line interface: bk_parsimony_informative_sites; bk_pi_sites; bk_pis
 
 Calculate the number of parsimony informative
 sites in an alignment. A column is parsimony-informative if it contains
-at least two different characters that each occur twice or more after
-excluding gaps (``-``) and missing values (``?``).
+at least two different observed characters that each occur twice or more.
+See :ref:`how missing characters are handled <alignment-sequence-type>`.
 
 .. code-block:: text
 
-	biokit parsimony_informative_sites <fasta> [--verbose] [--format <tsv|json|yaml>]
+	biokit parsimony_informative_sites <fasta> [--sequence-type <auto|dna|protein>] [--verbose] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<alignment>*: first argument after function name should be an alignment file |br|
@@ -310,13 +325,12 @@ Function names: variable_sites; var_sites; vs |br|
 Command line interface: bk_variable_sites; bk_var_sites; bk_vs
 
 Count columns with at least two distinct observed characters, including
-singleton changes. BioKIT folds case and ignores ``-`` and ``?``. Other
-symbols, including ambiguity codes, are compared literally.
+singleton changes. See :ref:`how missing characters are handled <alignment-sequence-type>`.
 See :doc:`the alignment tutorial </tutorials/alignment>`.
 
 .. code-block:: text
 
-	biokit variable_sites <fasta> [--verbose] [--format <tsv|json|yaml>]
+	biokit variable_sites <fasta> [--sequence-type <auto|dna|protein>] [--verbose] [--format <tsv|json|yaml>]
 
 Options: |br|
 *<alignment>*: first argument after function name should be an alignment file |br|
@@ -899,12 +913,13 @@ GC content
 Function names: gc_content; gc |br|
 Command line interface: bk_gc_content; bk_gc
 
-Calculate GC content of a fasta file.
-
-GC content is the fraction of bases that are
-either guanines or cytosines. To obtain
-GC content per FASTA entry, use the verbose
-option.
+Calculate the fraction of called bases that are G or C in nucleotide FASTA.
+The denominator counts A, C, G, T and U, ignoring case. Gaps and
+ambiguity codes such as N are excluded. The default pools base counts
+from every record, including repeated FASTA identifiers.
+``--verbose`` emits one result per record in input order for every output
+format. With no called bases, the GC fraction is undefined and appears as
+``NA`` in TSV and ``null`` in JSON and YAML. An A/T-only record has GC 0.
 
 .. code-block:: text
 
@@ -933,7 +948,8 @@ For a worked example with both text and JSON output, follow
 - **Large scaffolds** are records longer than the selected threshold.
   BioKIT reports their count and combined length.
 - **Base composition** includes overall GC content and the fraction of the
-  assembly occupied by each of A, T, C, and G.
+  assembly occupied by each of A, T, C, and G. GC uses called bases as
+  its denominator. The individual base frequencies use total assembly length.
 
 .. code-block:: text
 
