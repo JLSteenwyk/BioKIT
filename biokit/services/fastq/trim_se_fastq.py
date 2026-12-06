@@ -1,5 +1,4 @@
 from os import path
-import re
 
 from Bio.SeqIO.QualityIO import FastqGeneralIterator
 
@@ -89,7 +88,7 @@ class TrimSEFastQ(FastQ):
             length = int(args.length)
 
         if args.output_file is None:
-            output_file = re.sub(".fastq$|.fq$", "_trimmed.fq", args.fastq)
+            output_file = self.output_name(args.fastq, "_trimmed.fq")
         else:
             output_file = args.output_file
 

@@ -1,5 +1,4 @@
 from os import path
-import re
 
 from Bio.SeqIO.QualityIO import FastqGeneralIterator
 
@@ -13,6 +12,9 @@ class TrimPEFastQ(FastQ):
         super().__init__(**self.process_args(args))
 
     def run(self):
+        paired1, paired2, unpaired1, unpaired2 = self.paired_output_paths(
+            "_paired_trimmed.fq", "_unpaired_trimmed.fq"
+        )
         output_format = self.normalize_output_format(self.output_format)
         # read in quality table
         quality_table = dict()
@@ -144,34 +146,15 @@ class TrimPEFastQ(FastQ):
                 )
             )
 
-        # write output files
-        # write paired output files
-        if len(good_reads_paired1) != 0:
-            output_file_paired_1 = re.sub(
-                ".fastq$|.fq$", "_paired_trimmed.fq", self.fastq1
-            )
-            with open(output_file_paired_1, "w") as output_fastq_file_name_1:
-                output_fastq_file_name_1.write("\n".join(good_reads_paired1))
-        if len(good_reads_paired2) != 0:
-            output_file_paired_2 = re.sub(
-                ".fastq$|.fq$", "_paired_trimmed.fq", self.fastq2
-            )
-            with open(output_file_paired_2, "w") as output_fastq_file_name_2:
-                output_fastq_file_name_2.write("\n".join(good_reads_paired2))
-
-        # write unpaired output files
-        if len(good_reads_unpaired1) != 0:
-            output_file_unpaired_1 = re.sub(
-                ".fastq$|.fq$", "_unpaired_trimmed.fq", self.fastq1
-            )
-            with open(output_file_unpaired_1, "w") as output_fastq_file_name_1:
-                output_fastq_file_name_1.write("\n".join(good_reads_unpaired1))
-        if len(good_reads_unpaired2) != 0:
-            output_file_unpaired_2 = re.sub(
-                ".fastq$|.fq$", "_unpaired_trimmed.fq", self.fastq2
-            )
-            with open(output_file_unpaired_2, "w") as output_fastq_file_name_2:
-                output_fastq_file_name_2.write("\n".join(good_reads_unpaired2))
+        for filename, reads in (
+            (paired1, good_reads_paired1),
+            (paired2, good_reads_paired2),
+            (unpaired1, good_reads_unpaired1),
+            (unpaired2, good_reads_unpaired2),
+        ):
+            if reads:
+                with open(filename, "w") as handle:
+                    handle.write("\n".join(reads))
 
     def process_args(self, args):
         if args.minimum is None:

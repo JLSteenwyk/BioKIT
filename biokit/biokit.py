@@ -722,9 +722,8 @@ class Biokit(object):
                 Calculate the number of constant sites in an
                 alignment.
 
-                Constant sites are defined as a site in an
-                alignment with the same nucleotide or amino
-                acid sequence (excluding gaps) among all taxa.
+                A constant site has exactly one distinct observed character.
+                Case is ignored and "-" and "?" are excluded.
 
                 Aliases:
                   constant_sites, con_sites
@@ -927,9 +926,9 @@ class Biokit(object):
                 Calculate the number of variable sites in an
                 alignment.
 
-                Variable sites are defined as a site in an
-                alignment with at least two nucleotide or amino
-                acid characters among all taxa.
+                A variable site has at least two distinct observed characters,
+                including singleton changes. Case is ignored and "-" and
+                "?" are excluded.
 
                 Aliases:
                   variable_sites, var_sites, vs
@@ -1970,9 +1969,8 @@ class Biokit(object):
                 FASTQ data will be trimmed according to
                 exact match to known adapter sequences.
 
-                Output file has the suffix "_adapter_removed.fq"
-                or can be named by the user with the
-                output_file argument.
+                Output suffixes are "_paired_adapter_trimmed.fq" and
+                "_unpaired_adapter_trimmed.fq".
 
                 Aliases:
                   trim_pe_adapters_fastq_reads, trim_pe_adapters_fastq
@@ -2100,9 +2098,8 @@ class Biokit(object):
                 FASTQ data will be trimmed according to
                 exact match to known adapter sequences.
 
-                Output file has the suffix "_adapter_removed.fq"
-                or can be named by the user with the
-                output_file argument.
+                The default output suffix is "_adapter_trimmed.fq".
+                Use --output_file to choose a different path.
 
                 Aliases:
                   trim_se_adapters_fastq_reads, trim_se_adapters_fastq

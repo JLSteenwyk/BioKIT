@@ -194,9 +194,9 @@ Function names: alignment_summary; aln_summary |br|
 Command line interface: bk_alignment_summary; bk_aln_summary
 
 Report alignment length, record count, site classifications, and character
-counts. In BioKIT 1.4.0, the variable-site total uses the same rule as the
-parsimony-informative total. See :doc:`the alignment example </tutorials/alignment>`
-for the effect of singleton changes.
+counts. Variable sites include both parsimony-informative columns and
+columns with singleton variation. See :doc:`the alignment example
+</tutorials/alignment>` for a comparison with BioKIT 1.4.0.
 
 .. code-block:: text
 
@@ -227,10 +227,10 @@ Constant sites
 Function names: constant_sites; con_sites |br|
 Command line interface: bk_constant_sites; bk_con_sites
 
-After ignoring ``-`` and ``?``, BioKIT 1.4.0 reports a column as constant
-when exactly one character occurs at least twice. The column may also
-contain characters that occur only once. See :doc:`the worked example
-</tutorials/alignment>` for the distinction from a strictly invariant site.
+Count columns with exactly one distinct observed character after removing
+``-`` and ``?`` and folding case. A single observation is sufficient.
+A column made entirely of missing calls contributes to neither total.
+Other symbols, including ambiguity codes, are compared literally.
 
 .. code-block:: text
 
@@ -309,9 +309,9 @@ Variable sites
 Function names: variable_sites; var_sites; vs |br|
 Command line interface: bk_variable_sites; bk_var_sites; bk_vs
 
-In BioKIT 1.4.0, this command counts columns where at least two distinct
-characters each appear at least twice after ignoring ``-`` and ``?``.
-Columns that vary only through singleton characters are excluded.
+Count columns with at least two distinct observed characters, including
+singleton changes. BioKIT folds case and ignores ``-`` and ``?``. Other
+symbols, including ambiguity codes, are compared literally.
 See :doc:`the alignment tutorial </tutorials/alignment>`.
 
 .. code-block:: text
@@ -652,9 +652,11 @@ to it.
 FASTQ file functions
 --------------------
 
-Use uncompressed files ending in ``.fastq`` or ``.fq`` for subsetting
-and trimming. BioKIT replaces that suffix to generate output paths.
-With a different suffix, a generated path can coincide with an input file.
+Supply uncompressed FASTQ for subsetting and trimming. BioKIT replaces
+a final ``.fastq`` or ``.fq`` (case-insensitive) with the output suffix.
+For other names it appends the suffix, so trimming ``reads.txt`` creates
+``reads.txt_trimmed.fq``. Output paths must differ from all inputs and
+from one another, including paths that refer to the same file through links.
 For a step-by-step example with explicit output names, see
 :doc:`the single-end trimming tutorial </tutorials/fastq>`.
 

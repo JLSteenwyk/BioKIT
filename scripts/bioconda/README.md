@@ -37,6 +37,11 @@ gh workflow run bioconda-release.yml --repo JLSteenwyk/BioKIT \
 If a release is created with the built-in `GITHUB_TOKEN`, its release event
 does not start other workflows; dispatch this workflow by hand instead.
 
+Until Bioconda merges the initial recipe, the workflow links to the existing
+recipe PR in its run summary. Update that PR from the published artifacts
+using the local sync command below. After the initial merge, normal updates
+are built and submitted automatically.
+
 ## What Gets Synchronized
 
 - The release's wheel and source archive are downloaded from PyPI and checked

@@ -44,7 +44,26 @@ jobs:
           path: bioconda
           sparse-checkout: recipes/jlsteenwyk-biokit
           persist-credentials: false
-      - uses: conda-incubator/setup-miniconda@be893c923ea9cf1cf7cd510fbdde27c7e18cbdcb # v4.1.0
+      - name: Check whether the initial recipe has been merged
+        id: upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BIOCONDA_FORK: ${{ vars.BIOCONDA_FORK || 'JLSteenwyk/bioconda-recipes' }}
+        run: |
+          if [[ -f bioconda/recipes/jlsteenwyk-biokit/meta.yaml ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            open_pr=$(gh api --method GET repos/bioconda/bioconda-recipes/pulls \
+              -f state=open -f "head=${BIOCONDA_FORK%%/*}:jlsteenwyk-biokit" --jq '.[0].html_url // empty')
+            if [[ -z "$open_pr" ]]; then
+              echo "::error::Upstream BioKIT recipe is missing and no initial recipe PR was found."
+              exit 1
+            fi
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Update the existing initial recipe PR until Bioconda merges it: $open_pr" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: steps.upstream.outputs.ready == 'true'
+        uses: conda-incubator/setup-miniconda@be893c923ea9cf1cf7cd510fbdde27c7e18cbdcb # v4.1.0
         with:
           miniforge-version: latest
           python-version: '3.12'
@@ -52,12 +71,14 @@ jobs:
           channel-priority: strict
           activate-environment: recipe-sync
       - name: Install recipe tooling
+        if: steps.upstream.outputs.ready == 'true'
         run: |
           conda install --yes --override-channels -c conda-forge conda-build
           python -m pip install -r scripts/bioconda/requirements.txt pytest
           python -m pytest tests/unit/test_bioconda_release.py -q -p no:cacheprovider
       - name: Generate recipe from the published artifacts
         id: generate
+        if: steps.upstream.outputs.ready == 'true'
         env:
           RELEASE_VERSION: ${{ inputs.version || github.event.release.tag_name }}
         run: |

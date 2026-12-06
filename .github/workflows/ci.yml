@@ -1,5 +1,5 @@
 name: CI
-on: push
+on: [push, pull_request]
 jobs:
   quality:
     runs-on: macos-latest
@@ -98,10 +98,10 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Build docs
+      - name: Build docs and verify tutorial examples
         run: |
-          python -m pip install -r docs/requirements.txt
-          make -C docs html
+          python -m pip install . -r docs/requirements.txt
+          make -C docs html SPHINXOPTS="-E -a -t check_tutorials"
           touch docs/_build/html/.nojekyll
       - name: Deploy
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

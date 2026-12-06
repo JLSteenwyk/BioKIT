@@ -17,6 +17,7 @@ Read the assembly summary
 The first ten rows describe the size, contiguity, and composition of the assembly.
 
 .. code-block:: text
+   :class: output-excerpt
 
    4980585  Assembly size
    14       L50

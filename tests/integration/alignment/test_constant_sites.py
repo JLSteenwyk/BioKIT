@@ -21,7 +21,7 @@ class TestConstantSites(object):
 
     @patch("builtins.print")
     def test_constant_sites_simple(self, mocked_print):
-        expected_result = 1
+        expected_result = 2
 
         testargs = [
             "biokit",
@@ -34,7 +34,7 @@ class TestConstantSites(object):
 
     @patch("builtins.print")
     def test_con_sites_alias(self, mocked_print):
-        expected_result = 1
+        expected_result = 2
 
         testargs = [
             "biokit",

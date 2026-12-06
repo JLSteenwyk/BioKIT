@@ -5,7 +5,7 @@ Tutorials
 
 Choose a workflow by the file you have or the question you want to answer.
 Each page includes the input data, commands, and expected results for
-BioKIT 1.4.0. Run each tutorial from top to bottom in a Bash-compatible
+BioKIT 1.4.1. Run each tutorial from top to bottom in a Bash-compatible
 shell, starting in the directory containing its downloaded file.
 If this is your first session, start with
 :doc:`installation </getting_started/index>`.

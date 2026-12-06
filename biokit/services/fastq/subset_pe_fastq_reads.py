@@ -2,7 +2,6 @@ from datetime import datetime
 from itertools import islice
 import math
 import random
-import re
 
 from .base import FastQ
 
@@ -12,6 +11,7 @@ class SubsetPEFastQReads(FastQ):
         super().__init__(**self.process_args(args))
 
     def run(self):
+        output_file_1, output_file_2 = self.paired_output_paths("_subset.fq")
         reads1 = []
         reads2 = []
         with open(self.fastq1) as in_handle1, open(self.fastq2) as in_handle2:
@@ -56,10 +56,8 @@ class SubsetPEFastQReads(FastQ):
                 subsetted_reads2.append(ele)
 
         # write output file
-        output_file_1 = re.sub(".fastq$|.fq$", "_subset.fq", self.fastq1)
         with open(output_file_1, "w") as output_fastq_file_name:
             output_fastq_file_name.write("\n".join(subsetted_reads1))
-        output_file_2 = re.sub(".fastq$|.fq$", "_subset.fq", self.fastq2)
         with open(output_file_2, "w") as output_fastq_file_name:
             output_fastq_file_name.write("\n".join(subsetted_reads2))
 

@@ -15,7 +15,7 @@ in the same terminal.
    python -m pip show jlsteenwyk-biokit
    biokit version
 
-BioKIT 1.4.0 requires Python 3.12 or newer. If pip cannot find the package
+BioKIT 1.4.1 requires Python 3.12 or newer. If pip cannot find the package
 or the shell cannot find the command, follow :doc:`the installation guide
 </getting_started/index>` to install it in an active environment.
 

@@ -6,6 +6,19 @@ Change log
 
 Major changes to BioKIT are summarized here.
 
+*1.4.1* corrects the classification of alignment sites. After excluding
+``-`` and ``?``, columns with two or more distinct characters are variable,
+including singleton changes. Columns with one distinct character are
+constant. Parsimony-informative sites still require two distinct characters
+observed at least twice each. On the :doc:`tutorial alignment
+</tutorials/alignment>`, variable sites change from 517 to 555 and constant
+sites from 107 to 69. The parsimony-informative count stays at 517.
+
+FASTQ trimming and subsetting append the output suffix for input filenames
+without a FASTQ extension. FASTQ file writers check for overlapping input
+and output paths before writing, including paired reads and linked files.
+The documentation build now tests tutorial outputs on pull requests.
+
 *1.4.0*: Added :ref:`nucleotide skew <nucleotide-skew-command>` (alias
 ``nt_skew``) to report AT and GC skew per DNA FASTA record, with optional
 base counts and TSV, JSON, or YAML output. Removed the unused ``cython``

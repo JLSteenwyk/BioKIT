@@ -2,7 +2,6 @@ from datetime import datetime
 from itertools import islice
 import math
 import random
-import re
 
 from .base import FastQ
 
@@ -53,7 +52,7 @@ class SubsetSEFastQReads(FastQ):
 
     def process_args(self, args):
         if args.output_file is None:
-            output_file = re.sub(".fastq$|.fq$", "_subset.fq", args.fastq)
+            output_file = self.output_name(args.fastq, "_subset.fq")
         else:
             output_file = args.output_file
 

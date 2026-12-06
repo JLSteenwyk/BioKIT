@@ -32,5 +32,6 @@ class FastQToFasta(FastQ):
     def process_args(self, args: Any) -> dict[str, Any]:
         return dict(
             fastq=args.fastq,
+            reads_stdin=args.fastq == "-",
             output_file=getattr(args, "output", None),
         )

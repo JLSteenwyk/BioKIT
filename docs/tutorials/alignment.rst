@@ -17,14 +17,15 @@ Count taxa and sites
 The first part of the report gives the alignment dimensions and site counts.
 
 .. code-block:: text
+   :class: output-excerpt
 
    General Characteristics
    =======================
    90   Number of taxa
    624  Alignment length
    517  Parsimony informative sites
-   517  Variable sites
-   107  Constant sites
+   555  Variable sites
+   69   Constant sites
 
 The 517 parsimony-informative columns each have at least two distinct
 characters that each occur in two or more sequences. BioKIT ignores
@@ -33,12 +34,11 @@ characters that each occur in two or more sequences. BioKIT ignores
 Interpret singleton changes
 ---------------------------
 
-In **BioKIT 1.4.0**, the variable-site counter uses the same repeated-character
-rule as the parsimony-informative counter. A column such as ``A A A G`` is
-biologically variable, but BioKIT labels it constant because A is the only
-character observed at least twice. If no character occurs twice, BioKIT
-leaves the column out of both totals. The single-metric command uses the
-same rule.
+In BioKIT 1.4.1, a column such as ``A A A G`` counts as variable. It has
+two observed bases, even though G appears only once. A column with a
+single distinct observed character counts as constant. Columns containing
+only ``-`` and ``?`` contribute to neither count. The single-metric
+commands follow these same rules.
 
 .. code-block:: shell
 
@@ -46,12 +46,12 @@ same rule.
 
 .. code-block:: text
 
-   107
+   69
 
-Of those 107 columns, 69 are invariant and 38 contain singleton variation.
-Counting every column with two or more distinct observed bases gives 555
-variable columns in this alignment. Use these distinctions when comparing
-site counts across programs.
+Of the 555 variable columns, 517 are parsimony-informative and 38 vary
+only through singleton changes. **BioKIT 1.4.0** classified those 38 as
+constant and reported 517 variable and 107 constant sites. Record the
+BioKIT version when comparing analyses.
 
 Inspect individual classifications
 ----------------------------------
@@ -66,14 +66,14 @@ The first column is a zero-based site index.
 
 .. code-block:: text
 
-   0  constant_site
-   1  constant_site
-   2  constant_site
+   0  variable_site
+   1  variable_site
+   2  variable_site
 
 Count all variable columns independently
 ----------------------------------------
 
-To include singleton changes, count distinct bases in each column.
+To reproduce the totals, count distinct bases in each column.
 This alignment contains A, C, G, T and gaps. The following Biopython
 example ignores gaps and missing calls. A column with no observed base
 contributes to neither count.
