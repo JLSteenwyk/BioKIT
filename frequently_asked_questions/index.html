@@ -55,7 +55,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Command reference</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Frequently asked questions</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#how-do-i-troubleshoot-installation">How do I troubleshoot installation?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#how-do-i-request-a-feature">How do I request a feature?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#which-file-do-i-need-for-a-tutorial">Which file do I need for a tutorial?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-do-i-save-results-for-another-program">How do I save results for another program?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-do-i-report-a-problem-or-request-a-feature">How do I report a problem or request a feature?</a></li>
 </ul>
 </li>
 </ul>
@@ -132,18 +134,41 @@
 <span id="faq"></span><h1>Frequently asked questions<a class="headerlink" href="#frequently-asked-questions" title="Link to this heading"></a></h1>
 <section id="how-do-i-troubleshoot-installation">
 <h2>How do I troubleshoot installation?<a class="headerlink" href="#how-do-i-troubleshoot-installation" title="Link to this heading"></a></h2>
-<p>Check your Python version with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">--version</span></code>. BioKIT requires Python
-3.12 or newer. Follow <a class="reference internal" href="../getting_started/index.html"><span class="doc">the installation guide</span></a> to
-install BioKIT in a fresh environment, then run <code class="docutils literal notranslate"><span class="pre">biokit</span> <span class="pre">-h</span></code> with that
-environment active. If the problem persists, contact the lead developer by
-<a class="reference external" href="https://jlsteenwyk.com/contact.html">email</a> or
-<a class="reference external" href="https://twitter.com/jlsteenwyk">Twitter</a>.</p>
+<p>Activate the environment where you installed BioKIT, then run these commands
+in the same terminal.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>--version
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>show<span class="w"> </span>jlsteenwyk-biokit
+biokit<span class="w"> </span>version
+</pre></div>
+</div>
+<p>BioKIT 1.4.0 requires Python 3.12 or newer. If pip cannot find the package
+or the shell cannot find the command, follow <a class="reference internal" href="../getting_started/index.html"><span class="doc">the installation guide</span></a> to install it in an active environment.</p>
 </section>
-<section id="how-do-i-request-a-feature">
-<h2>How do I request a feature?<a class="headerlink" href="#how-do-i-request-a-feature" title="Link to this heading"></a></h2>
-<p>Open a <a class="reference external" href="https://github.com/JLSteenwyk/BioKIT/issues">GitHub issue</a> or
-contact the lead developer by <a class="reference external" href="https://jlsteenwyk.com/contact.html">email</a>
-or <a class="reference external" href="https://twitter.com/jlsteenwyk">Twitter</a>.</p>
+<section id="which-file-do-i-need-for-a-tutorial">
+<h2>Which file do I need for a tutorial?<a class="headerlink" href="#which-file-do-i-need-for-a-tutorial" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Use <a class="reference internal" href="../tutorials/fastq.html"><span class="doc">FASTQ</span></a> for read trimming. It includes a quality score for each base.</p></li>
+<li><p>Use a <a class="reference internal" href="../tutorials/assembly.html"><span class="doc">genome assembly in FASTA</span></a> for N50 and L50. Each record represents one contig or scaffold.</p></li>
+<li><p>Use an <a class="reference internal" href="../tutorials/alignment.html"><span class="doc">aligned FASTA</span></a> for site counts. All records must span the same alignment columns.</p></li>
+<li><p>Use <a class="reference internal" href="../tutorials/codon-usage.html"><span class="doc">coding sequences in FASTA</span></a> for codon usage. Each record must start in the correct reading frame.</p></li>
+<li><p>Use <a class="reference internal" href="../tutorials/skew.html"><span class="doc">DNA sequences in FASTA</span></a> for nucleotide skew. Each record gets its own result.</p></li>
+</ul>
+</section>
+<section id="how-do-i-save-results-for-another-program">
+<h2>How do I save results for another program?<a class="headerlink" href="#how-do-i-save-results-for-another-program" title="Link to this heading"></a></h2>
+<p>Commands that list <code class="docutils literal notranslate"><span class="pre">--format</span></code> in their help can write structured output.
+For example, the <a class="reference internal" href="../tutorials/assembly.html"><span class="doc">assembly tutorial</span></a> saves JSON
+with shell redirection and reads a metric by name. File-producing commands
+have their own output options. Run <code class="docutils literal notranslate"><span class="pre">biokit</span> <span class="pre">&lt;command&gt;</span> <span class="pre">--help</span></code> to check how a
+specific command writes its results.</p>
+</section>
+<section id="how-do-i-report-a-problem-or-request-a-feature">
+<span id="how-do-i-request-a-feature"></span><h2>How do I report a problem or request a feature?<a class="headerlink" href="#how-do-i-report-a-problem-or-request-a-feature" title="Link to this heading"></a></h2>
+<p>For a problem, include the BioKIT version, the command you ran, a small
+input that reproduces it, and the expected and observed results. For a
+feature request, describe the input you have and output you need.
+Open a <a class="reference external" href="https://github.com/JLSteenwyk/BioKIT/issues">GitHub issue</a> or
+contact the lead developer by <a class="reference external" href="https://jlsteenwyk.com/contact.html">email</a>.</p>
 </section>
 </section>
 

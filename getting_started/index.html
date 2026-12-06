@@ -132,8 +132,9 @@
              
   <section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
-<p>BioKIT requires Python 3.12 or newer. Choose one of the following methods,
-then run <code class="docutils literal notranslate"><span class="pre">biokit</span> <span class="pre">-h</span></code> to see the available commands.</p>
+<p>BioKIT requires Python 3.12 or newer. The PyPI package is
+<code class="docutils literal notranslate"><span class="pre">jlsteenwyk-biokit</span></code> and the installed command is <code class="docutils literal notranslate"><span class="pre">biokit</span></code>.
+Choose one of the following installation methods.</p>
 <section id="install-from-pypi">
 <h2>Install from PyPI<a class="headerlink" href="#install-from-pypi" title="Link to this heading"></a></h2>
 <p>Create a virtual environment and install BioKIT into it.</p>
@@ -142,8 +143,9 @@ then run <code class="docutils literal notranslate"><span class="pre">biokit</sp
 python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>jlsteenwyk-biokit
 </pre></div>
 </div>
-<p>Keep the environment active while using BioKIT. Run <code class="docutils literal notranslate"><span class="pre">deactivate</span></code> when you
-finish and <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">.venv/bin/activate</span></code> to use it again.</p>
+<p>The activation command shown is for macOS and Linux. In Windows PowerShell
+use <code class="docutils literal notranslate"><span class="pre">.\.venv\Scripts\Activate.ps1</span></code>. Keep the environment active while using
+BioKIT. Run <code class="docutils literal notranslate"><span class="pre">deactivate</span></code> when you finish.</p>
 </section>
 <section id="install-in-a-conda-environment">
 <h2>Install in a conda environment<a class="headerlink" href="#install-in-a-conda-environment" title="Link to this heading"></a></h2>
@@ -159,17 +161,22 @@ python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </sp
 <span class="nb">cd</span><span class="w"> </span>BioKIT
 python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
 <span class="nb">source</span><span class="w"> </span>.venv/bin/activate
-make<span class="w"> </span>install
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
 </pre></div>
 </div>
 </section>
 <section id="run-your-first-analysis">
 <h2>Run your first analysis<a class="headerlink" href="#run-your-first-analysis" title="Link to this heading"></a></h2>
-<p>Try the <a class="reference internal" href="../index.html#biokit-quick-start"><span class="std std-ref">Quick Start</span></a> to calculate N50 from an example
-assembly. For help with a particular command, pass <code class="docutils literal notranslate"><span class="pre">--help</span></code> after its name.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>n50<span class="w"> </span>--help
+<p>Check the installed version, list the available commands, and inspect the
+arguments for a single command.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>version
+biokit<span class="w"> </span>--help
+biokit<span class="w"> </span>n50<span class="w"> </span>--help
 </pre></div>
 </div>
+<p>Try the <a class="reference internal" href="../index.html#biokit-quick-start"><span class="std std-ref">Quick Start</span></a> to calculate N50 from
+a downloadable assembly, or <a class="reference internal" href="../tutorials/index.html"><span class="doc">choose a tutorial</span></a>
+for your data type.</p>
 </section>
 </section>
 

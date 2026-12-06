@@ -1,0 +1,269 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore codon bias with ENC and PR2 &mdash; BioKIT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fe18a077" />
+
+  
+    <link rel="shortcut icon" href="../_static/flavicon.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Command reference" href="../usage/index.html" />
+    <link rel="prev" title="Measure synonymous codon usage" href="codon-usage.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/index.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#reads-assemblies-and-alignments">Reads, assemblies, and alignments</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#coding-sequences">Coding sequences</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="fastq.html">Check and trim single-end FASTQ reads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly.html">Assess a genome assembly</a></li>
+<li class="toctree-l3"><a class="reference internal" href="alignment.html">Summarize an alignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skew.html">Compare nucleotide skew between strands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="codon-usage.html">Measure synonymous codon usage</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Explore codon bias with ENC and PR2</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#read-the-codon-counts">Read the codon counts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#compare-each-gene-with-the-expected-enc-curve">Compare each gene with the expected ENC curve</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#compare-a-with-t-and-g-with-c">Compare A with T and G with C</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Use BioKIT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../frequently_asked_questions/index.html">Frequently asked questions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Other software</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="../index.html">BioKIT</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">Explore codon bias with ENC and PR2</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="explore-codon-bias-with-enc-and-pr2">
+<h1>Explore codon bias with ENC and PR2<a class="headerlink" href="#explore-codon-bias-with-enc-and-pr2" title="Link to this heading"></a></h1>
+<p>Use the <a class="reference download internal" download="" href="../_downloads/64dd148fa98c5be91afed219d664da9a/GCA_000146045.2_R64_cds_from_genomic.fna"><code class="xref download docutils literal notranslate"><span class="pre">S.</span> <span class="pre">cerevisiae</span> <span class="pre">R64</span> <span class="pre">coding</span> <span class="pre">sequences</span></code></a>
+to examine how often a codon occurs, how
+evenly a gene uses synonymous codons, and which bases occur at four-fold
+degenerate third positions. All three commands below use the standard
+genetic code.</p>
+<section id="read-the-codon-counts">
+<h2>Read the codon counts<a class="headerlink" href="#read-the-codon-counts" title="Link to this heading"></a></h2>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">cds</span><span class="o">=</span>GCA_000146045.2_R64_cds_from_genomic.fna
+biokit<span class="w"> </span>codon_usage<span class="w"> </span><span class="s2">"</span><span class="nv">$cds</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>codons.tsv
+awk<span class="w"> </span><span class="s1">'NR == 1 || $1 == "AGA" || $1 == "CGG"'</span><span class="w"> </span>codons.tsv
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>codon  amino_acid  count  per_thousand  fraction  rscu
+AGA    R           61651  21.0185       0.4738    2.8425
+CGG    R           5403   1.842         0.0415    0.2491
+</pre></div>
+</div>
+<p>AGA accounts for 21.0185 per thousand codons in the collection and
+47.38% of the arginine codons. These columns use different denominators.
+Use <code class="docutils literal notranslate"><span class="pre">--per-gene</span></code> for a separate codon table for each gene.</p>
+</section>
+<section id="compare-each-gene-with-the-expected-enc-curve">
+<h2>Compare each gene with the expected ENC curve<a class="headerlink" href="#compare-each-gene-with-the-expected-enc-curve" title="Link to this heading"></a></h2>
+<p>The effective number of codons (ENC) measures how evenly a gene uses
+synonymous codons. Under the standard code its range is 20 to 61. Lower
+values indicate stronger bias. The <code class="docutils literal notranslate"><span class="pre">-r</span></code> option compares the observed
+ENC with Wright’s expectation based on synonymous third-position GC
+content (GC3s). The <code class="docutils literal notranslate"><span class="pre">-p</span></code> option plots the genes against the expected curve
+from <a class="reference external" href="https://pubmed.ncbi.nlm.nih.gov/2110097/">Wright (1990)</a>.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>enc<span class="w"> </span><span class="s2">"</span><span class="nv">$cds</span><span class="s2">"</span><span class="w"> </span>-r<span class="w"> </span>-p<span class="w"> </span>-o<span class="w"> </span>enc_plot.png<span class="w"> </span>&gt;<span class="w"> </span>enc.tsv
+head<span class="w"> </span>-n<span class="w"> </span><span class="m">2</span><span class="w"> </span>enc.tsv
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>lcl|BK006935.2_cds_DAA06918.1_1  27.8242  0.5043  60.5     0.5401
+lcl|BK006935.2_cds_DAA06919.1_2  59.5904  0.4324  59.3923  -0.0033
+</pre></div>
+</div>
+<p>The columns are gene ID, observed ENC, GC3s, expected ENC, and
+(expected − observed) / expected. The first gene’s observed ENC is
+about 54% below its expectation. The second lies close to the curve.
+A departure identifies a gene to investigate. Several processes can
+contribute to codon bias.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../_images/tutorial_enc_plot.png"><img alt="Gene-level ENC against GC3s in yeast, with Wright's expected curve." src="../_images/tutorial_enc_plot.png" style="width: 70%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Most genes fall near or below the curve. BioKIT reports <code class="docutils literal notranslate"><span class="pre">None</span></code> when
+the sequence lacks the observations needed to estimate ENC. In this
+dataset 5,972 of 6,003 genes yield an estimate.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="compare-a-with-t-and-g-with-c">
+<h2>Compare A with T and G with C<a class="headerlink" href="#compare-a-with-t-and-g-with-c" title="Link to this heading"></a></h2>
+<p>At a four-fold degenerate site any of the four third bases encodes the
+same amino acid. A parity rule 2 (PR2) plot compares A/(A+T) and
+G/(G+C) at those positions. Equal use within either pair gives 0.5.
+The interpretation of these ratios follows
+<a class="reference external" href="https://pubmed.ncbi.nlm.nih.gov/7723058/">Sueoka (1995)</a>.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>pr2<span class="w"> </span><span class="s2">"</span><span class="nv">$cds</span><span class="s2">"</span><span class="w"> </span>-p<span class="w"> </span>-o<span class="w"> </span>pr2_plot.png
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0.4435  mean_AT_bias
+0.4262  mean_GC_bias
+6003    n
+</pre></div>
+</div>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="../_images/tutorial_pr2_plot.png"><img alt="Per-gene third-position A and G fractions in yeast, with reference lines at 0.5." src="../_images/tutorial_pr2_plot.png" style="width: 70%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Both mean fractions fall below 0.5. Across the 6,003 genes with both
+ratios defined, the average gene favors T over A and C over G at these
+positions. Run with <code class="docutils literal notranslate"><span class="pre">--verbose</span></code> to see each gene’s ratios and site count.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>For a signed measure of asymmetry over a whole DNA sequence, see <a class="reference internal" href="skew.html"><span class="doc">Compare nucleotide skew between strands</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="codon-usage.html" class="btn btn-neutral float-left" title="Measure synonymous codon usage" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../usage/index.html" class="btn btn-neutral float-right" title="Command reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022 Jacob L. Steenwyk.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+    <!-- Theme Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-104875636-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-104875636-1', {
+          'anonymize_ip': false,
+      });
+    </script> 
+
+</body>
+</html>

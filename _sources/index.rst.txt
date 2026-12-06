@@ -31,8 +31,9 @@ newer and calculate the assembly's N50.
       biokit n50 GCA_000734955.1_ASM73495v1_genomic.fna
 
 BioKIT prints ``124187``. At least half of the assembly is in sequences
-124,187 bases or longer. See :doc:`the installation guide <getting_started/index>`
-for virtual environments, conda, and source installs.
+124,187 bases or longer. Continue with :doc:`the assembly tutorial <tutorials/assembly>`
+to find how many contigs make up that half and save the results as JSON.
+See :doc:`the installation guide <getting_started/index>` for other ways to install BioKIT.
 
 Explore the docs
 ----------------
@@ -43,10 +44,10 @@ Explore the docs
       Look up inputs, options, and aliases for each BioKIT command.
 
    :doc:`Follow a tutorial <tutorials/index>`
-      Work through genome assembly statistics, alignment summaries, or codon usage with example data.
+      Trim reads, assess an assembly or alignment, compare strand skew, or measure codon usage with downloadable examples.
 
    :doc:`Get help <frequently_asked_questions/index>`
-      Troubleshoot installation or request a feature.
+      Check an installation, choose an input format, or report a problem.
 
 Citation
 --------

@@ -1,0 +1,8 @@
+>forward
+AAATGCCC
+>reverse_complement
+GGGCATTT
+>balanced
+ACGT
+>at_only
+ATN-

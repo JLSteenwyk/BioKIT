@@ -1,0 +1,246 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compare nucleotide skew between strands &mdash; BioKIT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fe18a077" />
+
+  
+    <link rel="shortcut icon" href="../_static/flavicon.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Measure synonymous codon usage" href="codon-usage.html" />
+    <link rel="prev" title="Summarize an alignment" href="alignment.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/index.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#reads-assemblies-and-alignments">Reads, assemblies, and alignments</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#coding-sequences">Coding sequences</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="fastq.html">Check and trim single-end FASTQ reads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly.html">Assess a genome assembly</a></li>
+<li class="toctree-l3"><a class="reference internal" href="alignment.html">Summarize an alignment</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Compare nucleotide skew between strands</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#compare-composition-with-skew">Compare composition with skew</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#keep-zero-and-missing-values-distinct">Keep zero and missing values distinct</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="codon-usage.html">Measure synonymous codon usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="codon-bias.html">Explore codon bias with ENC and PR2</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Use BioKIT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../frequently_asked_questions/index.html">Frequently asked questions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Other software</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="../index.html">BioKIT</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">Compare nucleotide skew between strands</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="compare-nucleotide-skew-between-strands">
+<h1>Compare nucleotide skew between strands<a class="headerlink" href="#compare-nucleotide-skew-between-strands" title="Link to this heading"></a></h1>
+<p>Two sequences with the same GC content can have opposite GC skews.
+Download the <a class="reference download internal" download="" href="../_downloads/6634d6b4a0bebedeb51596df752f1c07/strand-example.fa"><code class="xref download docutils literal notranslate"><span class="pre">strand</span> <span class="pre">example</span> <span class="pre">FASTA</span></code></a>.
+Its first two records are reverse complements. The next two illustrate
+balanced counts and an undefined ratio. This tutorial uses BioKIT 1.4.0
+or newer.</p>
+<section id="compare-composition-with-skew">
+<h2>Compare composition with skew<a class="headerlink" href="#compare-composition-with-skew" title="Link to this heading"></a></h2>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>gc_content<span class="w"> </span>strand-example.fa<span class="w"> </span>-v
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>forward             0.5
+reverse_complement  0.5
+balanced            0.5
+at_only             0.0
+</pre></div>
+</div>
+<p>GC content combines G and C. To see the difference between them, request
+both skew metrics and the counts behind each ratio.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>nt_skew<span class="w"> </span>strand-example.fa<span class="w"> </span>-v
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>seq_id              AT_skew  GC_skew  A  C  G  T
+forward             0.5      -0.5     3  3  1  1
+reverse_complement  -0.5     0.5      1  1  3  3
+balanced            0.0      0.0      1  1  1  1
+at_only             0.0      NA       1  0  0  1
+</pre></div>
+</div>
+<p>For the forward strand, (G − C) / (G + C) is (1 − 3) / 4, or −0.5.
+Reverse-complementing swaps G with C and A with T. Each defined skew
+changes sign, while GC content stays the same. Keep strand orientations
+consistent when comparing records.</p>
+</section>
+<section id="keep-zero-and-missing-values-distinct">
+<h2>Keep zero and missing values distinct<a class="headerlink" href="#keep-zero-and-missing-values-distinct" title="Link to this heading"></a></h2>
+<p>For <code class="docutils literal notranslate"><span class="pre">balanced</span></code>, equal G and C counts give a defined skew of zero.
+For <code class="docutils literal notranslate"><span class="pre">at_only</span></code>, neither base occurs, so the denominator is zero.
+Save only GC skew as JSON and keep records with a defined value.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>nt_skew<span class="w"> </span>strand-example.fa<span class="w"> </span>-t<span class="w"> </span>gc<span class="w"> </span>-f<span class="w"> </span>json<span class="w"> </span>&gt;<span class="w"> </span>gc-skew.json
+python<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<span class="s">import json</span>
+<span class="s">with open("gc-skew.json") as report:</span>
+<span class="s">    for record in json.load(report):</span>
+<span class="s">        if record["GC_skew"] is not None:</span>
+<span class="s">            print(record["seq_id"])</span>
+<span class="s">PY</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>forward
+reverse_complement
+balanced
+</pre></div>
+</div>
+<p>The JSON value <code class="docutils literal notranslate"><span class="pre">null</span></code> becomes <code class="docutils literal notranslate"><span class="pre">None</span></code> in Python. Testing explicitly
+for a missing value retains the balanced record.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="alignment.html" class="btn btn-neutral float-left" title="Summarize an alignment" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="codon-usage.html" class="btn btn-neutral float-right" title="Measure synonymous codon usage" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022 Jacob L. Steenwyk.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+    <!-- Theme Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-104875636-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-104875636-1', {
+          'anonymize_ip': false,
+      });
+    </script> 
+
+</body>
+</html>

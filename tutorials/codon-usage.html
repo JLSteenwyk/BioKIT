@@ -1,0 +1,241 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Measure synonymous codon usage &mdash; BioKIT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fe18a077" />
+
+  
+    <link rel="shortcut icon" href="../_static/flavicon.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Explore codon bias with ENC and PR2" href="codon-bias.html" />
+    <link rel="prev" title="Compare nucleotide skew between strands" href="skew.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/index.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#reads-assemblies-and-alignments">Reads, assemblies, and alignments</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#coding-sequences">Coding sequences</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="fastq.html">Check and trim single-end FASTQ reads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly.html">Assess a genome assembly</a></li>
+<li class="toctree-l3"><a class="reference internal" href="alignment.html">Summarize an alignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skew.html">Compare nucleotide skew between strands</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Measure synonymous codon usage</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#compare-codons-for-the-same-amino-acid">Compare codons for the same amino acid</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#summarize-usage-per-gene">Summarize usage per gene</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="codon-bias.html">Explore codon bias with ENC and PR2</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Use BioKIT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../frequently_asked_questions/index.html">Frequently asked questions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Other software</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="../index.html">BioKIT</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">Measure synonymous codon usage</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="measure-synonymous-codon-usage">
+<h1>Measure synonymous codon usage<a class="headerlink" href="#measure-synonymous-codon-usage" title="Link to this heading"></a></h1>
+<p>Do the six codons for arginine occur equally often in budding yeast?
+Download the <a class="reference download internal" download="" href="../_downloads/64dd148fa98c5be91afed219d664da9a/GCA_000146045.2_R64_cds_from_genomic.fna"><code class="xref download docutils literal notranslate"><span class="pre">S.</span> <span class="pre">cerevisiae</span> <span class="pre">R64</span> <span class="pre">coding</span> <span class="pre">sequences</span></code></a>.
+These coding sequences come from the yeast reference assembly
+<a class="reference external" href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000146045.2/">GCA_000146045.2</a>.
+The file contains 6,003 coding sequences from the 16 nuclear
+chromosomes. Use BioKIT’s default standard genetic code for these
+records. When analyzing another collection, check its translation
+table and supply records in their reading frame.</p>
+<section id="compare-codons-for-the-same-amino-acid">
+<h2>Compare codons for the same amino acid<a class="headerlink" href="#compare-codons-for-the-same-amino-acid" title="Link to this heading"></a></h2>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">cds</span><span class="o">=</span>GCA_000146045.2_R64_cds_from_genomic.fna
+biokit<span class="w"> </span>rscu<span class="w"> </span><span class="s2">"</span><span class="nv">$cds</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>rscu.tsv
+head<span class="w"> </span>-n<span class="w"> </span><span class="m">3</span><span class="w"> </span>rscu.tsv
+tail<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span><span class="w"> </span>rscu.tsv
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>AGA  2.8425
+GGU  1.8179
+UUG  1.6747
+CGG  0.2491
+</pre></div>
+</div>
+<p>Relative synonymous codon usage (RSCU) divides a codon’s observed count
+by its expected count if all synonymous codons for that amino acid were
+used equally. The baseline is 1. AGA appears about 2.84 times as often
+as expected for an arginine codon, while CGG appears about one-quarter
+as often. BioKIT prints codons using the RNA alphabet.</p>
+</section>
+<section id="summarize-usage-per-gene">
+<span id="tutorial-gene-wise-rscu"></span><h2>Summarize usage per gene<a class="headerlink" href="#summarize-usage-per-gene" title="Link to this heading"></a></h2>
+<p>The pooled table supplies one value per codon. To ask whether an
+individual gene tends to use codons that are common in this collection,
+run gene-wise RSCU on the same input.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>gw_rscu<span class="w"> </span><span class="s2">"</span><span class="nv">$cds</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>gene-rscu.tsv
+head<span class="w"> </span>-n<span class="w"> </span><span class="m">2</span><span class="w"> </span>gene-rscu.tsv
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>lcl|BK006935.2_cds_DAA06918.1_1  1.1972  1.0     0.4678
+lcl|BK006935.2_cds_DAA06919.1_2  1.0037  0.9515  0.3458
+</pre></div>
+</div>
+<p>After the FASTA ID come the mean, median, and sample standard deviation.
+BioKIT looks up each codon occurrence in the pooled RSCU table and
+summarizes those values within the gene. The first gene (PAU8) has a
+higher mean than the second (YAL067W-A), so its codons have higher
+pooled RSCU on average. Changing
+the input collection can change both genes’ scores. Expression levels
+require independent measurements.</p>
+<p>Continue with <a class="reference internal" href="codon-bias.html"><span class="doc">Explore codon bias with ENC and PR2</span></a> to compare gene-level codon diversity and
+third-position base composition.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="skew.html" class="btn btn-neutral float-left" title="Compare nucleotide skew between strands" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="codon-bias.html" class="btn btn-neutral float-right" title="Explore codon bias with ENC and PR2" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022 Jacob L. Steenwyk.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+    <!-- Theme Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-104875636-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-104875636-1', {
+          'anonymize_ip': false,
+      });
+    </script> 
+
+</body>
+</html>
