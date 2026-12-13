@@ -79,6 +79,25 @@ html_baseurl = "https://jlsteenwyk.com/BioKIT/"
 html_title = project + " documentation"
 html_context = {
     "page_summaries": {
+        "tutorials/alignment": (
+            "BioKIT alignment summaries describe the size and composition of a multiple sequence alignment."
+        ),
+        "tutorials/assembly": (
+            "The BioKIT assembly tutorial explains what N50 and L50 measure and how they describe assembly contiguity."
+        ),
+        "tutorials/codon-bias": (
+            "The BioKIT codon bias tutorial covers the effective number of codons (ENC) and parity rule 2 (PR2)."
+        ),
+        "tutorials/codon-usage": (
+            "The BioKIT tutorial on synonymous codon usage explains relative synonymous codon usage (RSCU) and codon frequencies."
+        ),
+        "tutorials/fastq": (
+            "BioKIT documentation on quality summaries and trimming for single-end FASTQ reads."
+        ),
+        "tutorials/skew": (
+            "The BioKIT nucleotide skew tutorial compares strand composition and explains the meaning of skew values."
+        ),
+        "other_software/index": "Distinguish the jlsteenwyk-biokit package from similarly named software and compare BioKIT with PhyKIT and ClipKIT.",
         "usage/index": "BioKIT command reference with command names, aliases, input formats, and options.",
         "tutorials/index": "Browse BioKIT tutorials on sequence analysis, alignments, and genome assembly statistics.",
         "getting_started/index": "Find the jlsteenwyk-biokit package, supported Python versions, and BioKIT installation options.",
@@ -96,6 +115,7 @@ html_extra_path = ["llms.txt"]
 html_context["software"] = {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
+    "@id": html_baseurl + "#software",
     "name": project,
     "version": release,
     "description": html_context["summary"],
@@ -215,6 +235,9 @@ epub_exclude_files = ["search.html"]
 def write_discovery_files(app, exception):
     if exception or app.builder.name != "html":
         return
+    # Publish the same citation record used by GitHub.
+    citation = Path(app.srcdir).parent / "CITATION.cff"
+    (Path(app.outdir) / "CITATION.cff").write_bytes(citation.read_bytes())
     (Path(app.outdir) / "software.jsonld").write_text(
         json.dumps(html_context["software"], indent=2) + "\n", encoding="utf-8"
     )
