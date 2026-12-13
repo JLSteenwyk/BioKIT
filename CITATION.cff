@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use BioKIT, please cite the paper below."
+title: BioKIT
+type: software
+authors:
+  - family-names: Steenwyk
+    given-names: Jacob L.
+  - family-names: Buida
+    given-names: Thomas J.
+    name-suffix: III
+repository-code: "https://github.com/JLSteenwyk/BioKIT"
+url: "https://jlsteenwyk.com/BioKIT/"
+license: MIT
+abstract: "BioKIT is a bioinformatics toolkit for analyzing molecular sequences, multiple sequence alignments, sequencing reads, and genome assemblies."
+keywords:
+  - bioinformatics
+  - sequence analysis
+  - genomics
+  - genome assembly
+preferred-citation:
+  type: article
+  title: "BioKIT: a versatile toolkit for processing and analyzing diverse types of sequence data"
+  authors:
+    - family-names: Steenwyk
+      given-names: Jacob L.
+    - family-names: Buida
+      given-names: Thomas J.
+      name-suffix: III
+    - family-names: Gonçalves
+      given-names: Carla
+    - family-names: Goltz
+      given-names: Dayna C.
+    - family-names: Morales
+      given-names: Grace
+    - family-names: Mead
+      given-names: Matthew E.
+    - family-names: LaBella
+      given-names: Abigail L.
+    - family-names: Chavez
+      given-names: Christina M.
+    - family-names: Schmitz
+      given-names: Jonathan E.
+    - family-names: Hadjifrangiskou
+      given-names: Maria
+    - family-names: Li
+      given-names: Yuanning
+    - family-names: Rokas
+      given-names: Antonis
+  journal: Genetics
+  year: 2022
+  doi: "10.1093/genetics/iyac079"

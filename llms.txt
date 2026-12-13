@@ -9,6 +9,8 @@
 - [Versioned software metadata](https://jlsteenwyk.com/BioKIT/software.jsonld)
 - [Agent guide](https://github.com/JLSteenwyk/BioKIT/blob/main/AGENTS.md)
 - [Steenwyk et al. (2022), Genetics](https://doi.org/10.1093/genetics/iyac079)
+- [Citation metadata for BioKIT](https://jlsteenwyk.com/BioKIT/CITATION.cff)
+- [BioKIT and PhyKIT compared](https://jlsteenwyk.com/BioKIT/other_software/)
 
 ## Documentation
 

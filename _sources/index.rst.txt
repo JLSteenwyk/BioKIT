@@ -56,6 +56,10 @@ If you use BioKIT, cite Steenwyk et al. (2022), *BioKIT: a versatile toolkit
 for processing and analyzing diverse types of sequence data*, Genetics,
 `doi:10.1093/genetics/iyac079 <https://doi.org/10.1093/genetics/iyac079>`_.
 
+The documentation covers BioKIT |release|. Report the version you used.
+`Download citation metadata (CFF) <https://jlsteenwyk.com/BioKIT/CITATION.cff>`__
+or :doc:`compare related tools and their papers <other_software/index>`.
+
 .. toctree::
    :caption: Get started
    :hidden:
@@ -76,4 +80,4 @@ for processing and analyzing diverse types of sequence data*, Genetics,
 
    about/index
    Release notes <change_log/index>
-   other_software/index
+   Compare tools <other_software/index>
