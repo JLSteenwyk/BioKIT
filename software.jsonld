@@ -1,0 +1,17 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "BioKIT",
+  "version": "1.4.2",
+  "description": "BioKIT is a bioinformatics toolkit for analyzing molecular sequences, multiple sequence alignments, sequencing reads, and genome assemblies.",
+  "url": "https://jlsteenwyk.com/BioKIT/index.html",
+  "codeRepository": "https://github.com/JLSteenwyk/BioKIT",
+  "programmingLanguage": "Python",
+  "license": "https://opensource.org/licenses/MIT",
+  "citation": "https://doi.org/10.1093/genetics/iyac079",
+  "sameAs": "https://pypi.org/project/jlsteenwyk-biokit/",
+  "subjectOf": {
+    "@type": "DigitalDocument",
+    "url": "https://jlsteenwyk.com/BioKIT/llms.txt"
+  }
+}
