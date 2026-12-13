@@ -6,8 +6,12 @@
 # full list see the documentation:
 # http://www.sphinx-doc.org/en/master/config
 
+import json
 import os
 import sys
+from pathlib import Path
+from runpy import run_path
+from xml.etree import ElementTree
 
 # -- Path setup --------------------------------------------------------------
 
@@ -27,7 +31,7 @@ author = "Jacob L. Steenwyk <jlsteenwyk@gmail.com>"
 # The short X.Y version
 # version = "0.0.1"
 # The full version, including alpha/beta/rc tags
-# release = "0.0.1-alpha"
+release = run_path(str(Path(__file__).resolve().parents[1] / "biokit/version.py"))["__version__"]
 
 
 # -- General configuration ---------------------------------------------------
@@ -70,7 +74,40 @@ pygments_style = None
 
 
 # -- Options for HTML output -------------------------------------------------
-# Favicon
+# Search and sharing metadata
+html_baseurl = "https://jlsteenwyk.com/BioKIT/"
+html_title = project + " documentation"
+html_context = {
+    "page_summaries": {
+        "usage/index": "BioKIT command reference with command names, aliases, input formats, and options.",
+        "tutorials/index": "Browse BioKIT tutorials on sequence analysis, alignments, and genome assembly statistics.",
+        "getting_started/index": "Find the jlsteenwyk-biokit package, supported Python versions, and BioKIT installation options.",
+        "change_log/index": "BioKIT release history, version-specific changes, and bug fixes.",
+        "frequently_asked_questions/index": "Answers to common BioKIT questions about installation, input formats, and reporting problems.",
+        "about/index": "Learn about BioKIT, its developers, and the project\u2019s origins."
+    },
+    "site_url": html_baseurl,
+    "home_title": "BioKIT — Command-line tools for molecular sequence analysis",
+    "summary": "BioKIT is a bioinformatics toolkit for analyzing molecular sequences, multiple sequence alignments, sequencing reads, and genome assemblies.",
+    "repository": "https://github.com/JLSteenwyk/BioKIT",
+    "publication": "https://doi.org/10.1093/genetics/iyac079",
+}
+html_extra_path = ["llms.txt"]
+html_context["software"] = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": project,
+    "version": release,
+    "description": html_context["summary"],
+    "url": html_baseurl + "index.html",
+    "codeRepository": html_context["repository"],
+    "programmingLanguage": "Python",
+    "license": "https://opensource.org/licenses/MIT",
+    "citation": html_context["publication"],
+    "sameAs": "https://pypi.org/project/jlsteenwyk-biokit/",
+    "subjectOf": {"@type": "DigitalDocument", "url": html_baseurl + "llms.txt"},
+}
+
 html_favicon = "_static/img/flavicon.png"
 
 # The theme to use for HTML and HTML Help pages.  See the documentation for
@@ -175,5 +212,22 @@ epub_exclude_files = ["search.html"]
 
 
 # -- Setup -------------------------------------------------
+def write_discovery_files(app, exception):
+    if exception or app.builder.name != "html":
+        return
+    (Path(app.outdir) / "software.jsonld").write_text(
+        json.dumps(html_context["software"], indent=2) + "\n", encoding="utf-8"
+    )
+    urls = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for doc in sorted(app.env.found_docs):
+        uri = app.builder.get_target_uri(doc)
+        entry = ElementTree.SubElement(urls, "url")
+        ElementTree.SubElement(entry, "loc").text = app.config.html_baseurl + uri
+    ElementTree.ElementTree(urls).write(
+        Path(app.outdir) / "sitemap.xml", encoding="utf-8", xml_declaration=True
+    )
+
+
 def setup(app):
+    app.connect("build-finished", write_discovery_files)
     app.add_css_file("custom.css")
