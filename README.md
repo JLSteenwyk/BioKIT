@@ -55,6 +55,8 @@ BioKIT is a bioinformatics toolkit for analyzing molecular sequences, multiple s
 
 Steenwyk et al. (2022). [BioKIT: a versatile toolkit for processing and analyzing diverse types of sequence data](https://doi.org/10.1093/genetics/iyac079). *Genetics*.
 
+[Download citation](https://jlsteenwyk.com/BioKIT/CITATION.cff) · [Compare related tools and papers](https://jlsteenwyk.com/BioKIT/other_software/)
+
 ## Installation
 
 **If you are having trouble installing BioKIT, please contact the lead developer, Jacob L. Steenwyk, via [email](https://jlsteenwyk.com/contact.html) or [twitter](https://twitter.com/jlsteenwyk) to get help.**
