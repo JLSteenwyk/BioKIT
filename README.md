@@ -1,6 +1,10 @@
+# BioKIT — Command-line tools for molecular sequence analysis
+
+BioKIT is a bioinformatics toolkit for analyzing molecular sequences, multiple sequence alignments, sequencing reads, and genome assemblies. The PyPI distribution is [`jlsteenwyk-biokit`](https://pypi.org/project/jlsteenwyk-biokit/).
+
 <p align="center">
   <a href="https://github.com/jlsteenwyk/biokit">
-    <img src="https://github.com/JLSteenwyk/BioKIT/blob/main/docs/_static/img/biokit_logo.jpg" alt="Logo" width="400">
+    <img src="https://raw.githubusercontent.com/JLSteenwyk/BioKIT/main/docs/_static/img/biokit_logo.jpg" alt="BioKIT logo" width="400">
   </a>
   <p align="center">
     <a href="https://jlsteenwyk.com/BioKIT/">Docs</a>
@@ -41,17 +45,17 @@
     </p>
 </p>
 
-BioKIT is a UNIX shell toolkit for processing molecular sequence data.<br /><br />
-If you found BioKIT useful, please cite the following: *BioKIT: a versatile toolkit for processing and analyzing diverse types of sequence data*. Genetics. doi: [10.1093/genetics/iyac079](https://academic.oup.com/genetics/advance-article/doi/10.1093/genetics/iyac079/6583183).
-<br /><br />
+[Installation](https://jlsteenwyk.com/BioKIT/getting_started/) · [Command reference](https://jlsteenwyk.com/BioKIT/usage/) · [Tutorials](https://jlsteenwyk.com/BioKIT/tutorials/) · [FAQ](https://jlsteenwyk.com/BioKIT/frequently_asked_questions/)
 
----
+## Resources for agents
 
-This documentation covers downloading and installing BioKIT. Details about each function as well as tutorials for using BioKIT are available in the <a href="https://jlsteenwyk.com/BioKIT/">online documentation</a>.
+[Agent guide](https://github.com/JLSteenwyk/BioKIT/blob/main/AGENTS.md) · [Documentation index](https://github.com/JLSteenwyk/BioKIT/blob/main/docs/llms.txt) · [Software metadata](https://jlsteenwyk.com/BioKIT/software.jsonld)
 
-<br />
+## How to cite BioKIT
 
-**Installation** <br />
+Steenwyk et al. (2022). [BioKIT: a versatile toolkit for processing and analyzing diverse types of sequence data](https://doi.org/10.1093/genetics/iyac079). *Genetics*.
+
+## Installation
 
 **If you are having trouble installing BioKIT, please contact the lead developer, Jacob L. Steenwyk, via [email](https://jlsteenwyk.com/contact.html) or [twitter](https://twitter.com/jlsteenwyk) to get help.**
 

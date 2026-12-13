@@ -1,0 +1,20 @@
+# BioKIT
+
+> BioKIT is a bioinformatics toolkit for analyzing molecular sequences, multiple sequence alignments, sequencing reads, and genome assemblies.
+
+## Project identity
+
+- [Source code](https://github.com/JLSteenwyk/BioKIT)
+- [PyPI distribution jlsteenwyk-biokit](https://pypi.org/project/jlsteenwyk-biokit/)
+- [Versioned software metadata](https://jlsteenwyk.com/BioKIT/software.jsonld)
+- [Agent guide](https://github.com/JLSteenwyk/BioKIT/blob/main/AGENTS.md)
+- [Steenwyk et al. (2022), Genetics](https://doi.org/10.1093/genetics/iyac079)
+
+## Documentation
+
+- [Official documentation](https://jlsteenwyk.com/BioKIT/)
+- [Installation](https://jlsteenwyk.com/BioKIT/getting_started/)
+- [Command reference](https://jlsteenwyk.com/BioKIT/usage/)
+- [Tutorials](https://jlsteenwyk.com/BioKIT/tutorials/)
+- [FAQ](https://jlsteenwyk.com/BioKIT/frequently_asked_questions/)
+- [Release notes](https://jlsteenwyk.com/BioKIT/change_log/)

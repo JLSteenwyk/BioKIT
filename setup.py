@@ -28,7 +28,13 @@ REQUIRES = ["biopython>=1.82", "matplotlib>=3.6.0", "numpy>=1.24.0"]
 
 setup(
     name="jlsteenwyk-biokit",
-    description="",
+    description="BioKIT is a bioinformatics toolkit for analyzing molecular sequences, multiple sequence alignments, sequencing reads, and genome assemblies.",
+    keywords=["bioinformatics", "sequence analysis", "genomics", "genome assembly"],
+    project_urls={
+        "Documentation": "https://jlsteenwyk.com/BioKIT/",
+        "Issues": "https://github.com/JLSteenwyk/BioKIT/issues",
+        "Publication": "https://doi.org/10.1093/genetics/iyac079",
+    },
     long_description=long_description,
     long_description_content_type="text/markdown",
     author="Jacob L. Steenwyk",
