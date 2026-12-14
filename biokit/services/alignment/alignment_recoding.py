@@ -5,6 +5,7 @@ from .base import Alignment
 from ...helpers.files import read_alignment_alignio
 
 here = path.dirname(__file__)
+_PRESERVED = {"?": "?", "-": "-", "X": "X"}
 
 
 class AlignmentRecoding(Alignment):
@@ -18,25 +19,33 @@ class AlignmentRecoding(Alignment):
 
         recoding_table = self.read_recoding_table(self.code)
 
-        recoded_alignment = self.recode_alignment_as_dict(alignment, recoding_table)
+        recoded_alignment = self._recode_alignment_strings(alignment, recoding_table)
+        for name, sequence in recoded_alignment.items():
+            print(f">{name}\n{sequence}")
 
-        for k, v in recoded_alignment.items():
-            print(f">{k}\n{''.join(v)}")
+    @staticmethod
+    def _recode_alignment_strings(alignment: Any, recoding_table: dict[str, str]) -> dict[str, str]:
+        # Translate each row at once, as in PhyKIT. BioKIT requires a
+        # KeyError for unmapped symbols, which str.translate would preserve.
+        table = {**recoding_table, **_PRESERVED}
+        replacements = {ord(k): v for k, v in table.items() if len(k) == 1}
+        allowed = bytes(code for code in replacements if code < 128)
+        recoded = {}
+        for record in alignment:
+            row = bytes(record.seq).upper()
+            unknown = row.translate(None, allowed)
+            if unknown:
+                raise KeyError(chr(unknown[0]))
+            recoded[record.id] = row.decode("ascii").translate(replacements)
+        return recoded
 
     def recode_alignment_as_dict(self, alignment: Any, recoding_table: dict[str, str]) -> dict[str, list[str]]:
-        recoded_alignment: dict[str, list[str]] = {}
-        for i in range(0, len(alignment)):
-            recoded_sequence_i: list[str] = []
-            for j in range(alignment.get_alignment_length()):
-                sequence_ij = alignment[i, j].upper()
-                if sequence_ij in ["?", "-", "X"]:
-                    recoded_sequence_i.append(sequence_ij)
-                else:
-                    recoded_sequence_i.append(recoding_table[sequence_ij])
-
-            recoded_alignment[alignment[i].id] = recoded_sequence_i
-
-        return recoded_alignment
+        # Keep one element per input site, even for multi-character codes.
+        table = {**recoding_table, **_PRESERVED}
+        return {
+            record.id: [table[char] for char in str(record.seq).upper()]
+            for record in alignment
+        }
 
     def read_recoding_table(self, recoding: str | None) -> dict[str, str]:
         """

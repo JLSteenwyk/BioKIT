@@ -4,7 +4,6 @@ from typing import Any
 
 from .base import Alignment
 from ...helpers.files import read_alignment_alignio
-from ...helpers.calculate_character_frequencies import count_sequence_characters
 
 
 class AlignmentSummary(Alignment):
@@ -17,19 +16,12 @@ class AlignmentSummary(Alignment):
         output_format = self.normalize_output_format(self.output_format)
         alignment = read_alignment_alignio(self.fasta)
 
-        # character frequency counting
-        char_freq = count_sequence_characters(str(record.seq) for record in alignment)
-        char_freq = self.combine_gaps(char_freq)
-        char_freq = collections.OrderedDict(sorted(char_freq.items(), reverse=True))
-
-        # number of taxa
         number_of_taxa = len(alignment)
-
-        # alignment length
         alignment_length = alignment.get_alignment_length()
-
-        # number of parsimony informative, variable, and constant sites
-        pis, vs, cs, _ = self.determine_pis_vs_cs(alignment, alignment_length)
+        counts = self._count_sites(alignment, alignment_length)
+        pis, vs, cs = counts.informative, counts.variable, counts.constant
+        char_freq = self.combine_gaps(counts.frequencies)
+        char_freq = collections.OrderedDict(sorted(char_freq.items(), reverse=True))
 
         # print out results
         if output_format == "tsv":

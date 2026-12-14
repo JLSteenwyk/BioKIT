@@ -1,15 +1,10 @@
-from itertools import combinations
 from typing import Any
 
+import numpy as np
+
+from ._columns import column_counts
 from .base import Alignment
 from ...helpers.files import read_alignment_alignio
-
-
-VALID_BASES = frozenset("ACGT")
-TRANSITION_PAIRS = frozenset({
-    ("A", "G"), ("G", "A"),
-    ("C", "T"), ("T", "C"),
-})
 
 
 class TransitionTransversionRatio(Alignment):
@@ -24,7 +19,7 @@ class TransitionTransversionRatio(Alignment):
         aln_len = alignment.get_alignment_length()
 
         transitions, transversions, site_classifications = self._scan_alignment(
-            alignment, aln_len
+            alignment, aln_len, include_sites=bool(self.verbose)
         )
         ratio = self._compute_ratio(transitions, transversions)
 
@@ -34,47 +29,38 @@ class TransitionTransversionRatio(Alignment):
 
         self._emit_summary(transitions, transversions, ratio, output_format)
 
-    @classmethod
+    @staticmethod
     def _scan_alignment(
-        cls, alignment: Any, aln_len: int
+        alignment: Any, aln_len: int, *, include_sites: bool = True
     ) -> tuple[int, int, list[tuple[int, str]]]:
         transitions = 0
         transversions = 0
         site_classifications: list[tuple[int, str]] = []
 
-        for i in range(aln_len):
-            column = alignment[:, i].upper()
-            site_ti, site_tv, label = cls._classify_column(column)
-            transitions += site_ti
-            transversions += site_tv
-            site_classifications.append((i + 1, label))
+        rows = [bytes(record.seq) for record in alignment]
+        for start, symbols, counts in column_counts(rows, aln_len):
+            by_base = dict(zip(symbols, counts.astype(np.int64, copy=False).T))
+            zeros = np.zeros(len(counts), dtype=np.int64)
+            a, c, g, t, dash, question = (by_base.get(base, zeros) for base in b"ACGT-?")
+            gap = (dash + question) > 0
+
+            # Every occurrence of one base pairs with every occurrence of
+            # each different base. Skip the entire column if it has a gap.
+            ti = a * g + c * t
+            tv = (a + g) * (c + t)
+            ti[gap] = tv[gap] = 0
+            transitions += int(ti.sum())
+            transversions += int(tv.sum())
+
+            if include_sites:
+                labels = np.full(len(counts), "constant", dtype=object)
+                labels[gap] = "gap"
+                labels[ti > 0] = "transition"
+                # A mixed column has always been reported as a transversion.
+                labels[tv > 0] = "transversion"
+                site_classifications.extend(enumerate(labels, start + 1))
 
         return transitions, transversions, site_classifications
-
-    @classmethod
-    def _classify_column(cls, column: str) -> tuple[int, int, str]:
-        if any(base in ("-", "?") for base in column):
-            return 0, 0, "gap"
-
-        non_gap_bases = [base for base in column if base in VALID_BASES]
-        unique_bases = set(non_gap_bases)
-        if len(unique_bases) <= 1:
-            return 0, 0, "constant"
-
-        site_ti = 0
-        site_tv = 0
-        has_tv = False
-        for a, b in combinations(non_gap_bases, 2):
-            if a == b:
-                continue
-            if (a, b) in TRANSITION_PAIRS:
-                site_ti += 1
-            else:
-                site_tv += 1
-                has_tv = True
-
-        label = "transversion" if has_tv else "transition"
-        return site_ti, site_tv, label
 
     @staticmethod
     def _compute_ratio(transitions: int, transversions: int) -> float | None:
