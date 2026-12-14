@@ -20,7 +20,7 @@
     <link rel="canonical" href="https://jlsteenwyk.com/BioKIT/change_log/index.html" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=02f2166e"></script>
+      <script src="../_static/documentation_options.js?v=a68a9277"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -158,6 +158,14 @@
   <section id="change-log">
 <span id="id1"></span><h1>Change log<a class="headerlink" href="#change-log" title="Link to this heading"></a></h1>
 <p>Major changes to BioKIT are summarized here.</p>
+<p><em>1.4.3</em> speeds up eight alignment commands without changing their
+options or output formats. <code class="docutils literal notranslate"><span class="pre">alignment_summary</span></code>, <code class="docutils literal notranslate"><span class="pre">constant_sites</span></code>,
+<code class="docutils literal notranslate"><span class="pre">variable_sites</span></code>, <code class="docutils literal notranslate"><span class="pre">parsimony_informative_sites</span></code>, <code class="docutils literal notranslate"><span class="pre">consensus_sequence</span></code>
+and <code class="docutils literal notranslate"><span class="pre">position_specific_score_matrix</span></code> count characters in blocks.
+<code class="docutils literal notranslate"><span class="pre">transition_transversion_ratio</span></code> calculates pair counts from base
+frequencies, and <code class="docutils literal notranslate"><span class="pre">alignment_recoding</span></code> translates entire rows at once.
+The largest gains occur on large alignments. Small files may show
+little change because Python startup accounts for much of the runtime.</p>
 <p><em>1.4.2</em> Alignment site counts now ignore missing nucleotide N
 and retain protein N as asparagine. Use <code class="docutils literal notranslate"><span class="pre">--sequence-type</span> <span class="pre">protein</span></code> when
 a protein alignment contains only DNA-compatible letters. Gaps, question

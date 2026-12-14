@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "@id": "https://jlsteenwyk.com/BioKIT/#software",
   "name": "BioKIT",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "BioKIT is a bioinformatics toolkit for analyzing molecular sequences, multiple sequence alignments, sequencing reads, and genome assemblies.",
   "url": "https://jlsteenwyk.com/BioKIT/index.html",
   "codeRepository": "https://github.com/JLSteenwyk/BioKIT",
