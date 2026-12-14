@@ -1,8 +1,9 @@
-from collections import Counter
 from typing import Any
 from Bio.Seq import Seq
 
+from ._columns import column_counts
 from .base import Alignment
+from .consensus_sequence import _dumb_consensus
 from ...helpers.files import read_alignment_alignio
 
 
@@ -30,51 +31,10 @@ class PSSM:
         return out
 
 
-def _dumb_consensus(
-    alignment: Any,
-    threshold: float = 0.7,
-    ambiguous: str = "X",
-    require_multiple: bool = False,
-) -> Seq:
-    consensus = ""
-    con_len = alignment.get_alignment_length()
-
-    for n in range(con_len):
-        atom_dict: Counter[str] = Counter()
-        num_atoms = 0
-
-        for record in alignment:
-            try:
-                residue = record[n]
-            except IndexError:
-                continue
-            if residue != "-" and residue != ".":
-                atom_dict[residue] += 1
-                num_atoms += 1
-
-        max_atoms = []
-        max_size = 0
-        for atom in atom_dict:
-            if atom_dict[atom] > max_size:
-                max_atoms = [atom]
-                max_size = atom_dict[atom]
-            elif atom_dict[atom] == max_size:
-                max_atoms.append(atom)
-
-        if require_multiple and num_atoms == 1:
-            consensus += ambiguous
-        elif len(max_atoms) == 1 and max_size / num_atoms >= threshold:
-            consensus += max_atoms[0]
-        else:
-            consensus += ambiguous
-
-    return Seq(consensus)
-
-
 def _get_all_letters(alignment: Any) -> str:
-    set_letters = set()
+    set_letters: set[str] = set()
     for record in alignment:
-        set_letters.update(record.seq)
+        set_letters.update(str(record.seq))
     return "".join(sorted(set_letters))
 
 
@@ -110,6 +70,24 @@ def _pos_specific_score_matrix(
         left_seq = _dumb_consensus(alignment)
 
     pssm_info: list[tuple[str, dict[str, float]]] = []
+    # FASTA rows have unit weight. Count them in blocks while preserving
+    # the original dictionary order and integer zeros in the printed table.
+    if all(len(char) == 1 for char in chars_to_ignore) and all(
+        "weight" not in record.annotations and len(record.seq) == len(left_seq)
+        for record in alignment
+    ):
+        rows = [bytes(record.seq) for record in alignment]
+        for start, symbols, counts in column_counts(rows, len(left_seq), uppercase=False):
+            indices = {chr(code): i for i, code in enumerate(symbols)}
+            selected = [(letter, indices.get(letter)) for letter in all_letters]
+            for pos, values in enumerate(counts.tolist(), start):
+                scores = {
+                    letter: float(values[i]) if i is not None and values[i] else 0
+                    for letter, i in selected
+                }
+                pssm_info.append((left_seq[pos], scores))
+        return PSSM(pssm_info)
+
     for residue_num in range(len(left_seq)):
         score_dict: dict[str, float] = dict.fromkeys(all_letters, 0)
         for record in alignment:
@@ -141,7 +119,7 @@ class PositionSpecificScoreMatrix(Alignment):
             raise ValueError("fasta cannot be None")
         alignment = read_alignment_alignio(self.fasta)
         for seqrecord in alignment:
-            seqrecord.seq._data = seqrecord.seq._data.upper().replace(b"?", b"-")
+            seqrecord.seq = Seq(str(seqrecord.seq).upper().replace("?", "-"))
         consensus = _dumb_consensus(alignment)
         my_pssm = _pos_specific_score_matrix(
             alignment,

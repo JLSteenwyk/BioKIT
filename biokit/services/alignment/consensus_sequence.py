@@ -1,9 +1,10 @@
 import re
-from collections import Counter
 from typing import Any
 
+import numpy as np
 from Bio.Seq import Seq
 
+from ._columns import column_counts
 from .base import Alignment
 from ...helpers.files import read_alignment_alignio
 
@@ -14,39 +15,28 @@ def _dumb_consensus(
     ambiguous: str = "X",
     require_multiple: bool = False,
 ) -> Seq:
-    consensus = ""
-    con_len = alignment.get_alignment_length()
+    length = alignment.get_alignment_length()
+    # The original per-record scan ignored absent positions and both gap
+    # characters. Keep the case of every other character, including "?".
+    rows = [bytes(record.seq).ljust(length, b"-") for record in alignment]
+    if not rows:
+        return Seq(ambiguous * length)
 
-    for n in range(con_len):
-        atom_dict: Counter[str] = Counter()
-        num_atoms = 0
-
-        for record in alignment:
-            try:
-                residue = record[n]
-            except IndexError:
-                continue
-            if residue != "-" and residue != ".":
-                atom_dict[residue] += 1
-                num_atoms += 1
-
-        max_atoms = []
-        max_size = 0
-        for atom in atom_dict:
-            if atom_dict[atom] > max_size:
-                max_atoms = [atom]
-                max_size = atom_dict[atom]
-            elif atom_dict[atom] == max_size:
-                max_atoms.append(atom)
-
-        if require_multiple and num_atoms == 1:
-            consensus += ambiguous
-        elif len(max_atoms) == 1 and max_size / num_atoms >= threshold:
-            consensus += max_atoms[0]
-        else:
-            consensus += ambiguous
-
-    return Seq(consensus)
+    consensus: list[str] = []
+    for _, symbols, counts in column_counts(rows, length, uppercase=False):
+        counts[:, np.isin(symbols, [ord("-"), ord(".")])] = 0
+        totals = counts.sum(axis=1)
+        maxima = counts.max(axis=1)
+        unique = np.count_nonzero(counts == maxima[:, None], axis=1) == 1
+        # Avoid division by zero at all-gap sites.
+        supported = maxima / np.maximum(totals, 1) >= threshold
+        accepted = unique & supported & (totals >= (2 if require_multiple else 1))
+        winners = symbols[counts.argmax(axis=1)]
+        consensus.extend(
+            chr(code) if ok else ambiguous
+            for code, ok in zip(winners.tolist(), accepted.tolist())
+        )
+    return Seq("".join(consensus))
 
 
 class ConsensusSequence(Alignment):

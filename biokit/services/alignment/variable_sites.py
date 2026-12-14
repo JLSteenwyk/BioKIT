@@ -14,18 +14,18 @@ class VariableSites(Alignment):
         output_format = self.normalize_output_format(self.output_format)
         alignment = read_alignment_alignio(self.fasta)
 
-        # alignment length
-        aln_len = alignment.get_alignment_length()
-
-        _, vs, _, site_summary = self.determine_pis_vs_cs(alignment, aln_len)
+        counts = self._count_sites(
+            alignment, alignment.get_alignment_length(), include_sites=bool(self.verbose)
+        )
+        vs = counts.variable
 
         if output_format == "tsv" and self.verbose:
-            for i in site_summary:
+            for i in counts.sites:
                 print(f"{i[0]}\t{i[1]}")
         elif output_format == "tsv":
             print(vs)
         elif self.verbose:
-            rows = [{"site_index": i[0], "classification": i[1]} for i in site_summary]
+            rows = [{"site_index": i[0], "classification": i[1]} for i in counts.sites]
             print(self.format_rows(rows, output_format))
         else:
             print(self.format_object({"variable_sites": vs}, output_format))

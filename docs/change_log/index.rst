@@ -6,6 +6,15 @@ Change log
 
 Major changes to BioKIT are summarized here.
 
+*1.4.3* speeds up eight alignment commands without changing their
+options or output formats. ``alignment_summary``, ``constant_sites``,
+``variable_sites``, ``parsimony_informative_sites``, ``consensus_sequence``
+and ``position_specific_score_matrix`` count characters in blocks.
+``transition_transversion_ratio`` calculates pair counts from base
+frequencies, and ``alignment_recoding`` translates entire rows at once.
+The largest gains occur on large alignments. Small files may show
+little change because Python startup accounts for much of the runtime.
+
 *1.4.2* Alignment site counts now ignore missing nucleotide N
 and retain protein N as asparagine. Use ``--sequence-type protein`` when
 a protein alignment contains only DNA-compatible letters. Gaps, question
