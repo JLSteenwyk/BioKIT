@@ -101,9 +101,9 @@ html_context = {
         "usage/index": "BioKIT command reference with command names, aliases, input formats, and options.",
         "tutorials/index": "Browse BioKIT tutorials on sequence analysis, alignments, and genome assembly statistics.",
         "getting_started/index": "Find the jlsteenwyk-biokit package, supported Python versions, and BioKIT installation options.",
-        "change_log/index": "BioKIT release history, version-specific changes, and bug fixes.",
+        "change_log/index": "BioKIT release history, with version-specific changes, new functions, supported Python versions and bug fixes.",
         "frequently_asked_questions/index": "Answers to common BioKIT questions about installation, input formats, and reporting problems.",
-        "about/index": "Learn about BioKIT, its developers, and the project\u2019s origins."
+        "about/index": "Learn why BioKIT gathers common sequence, alignment and genome assembly analyses into one toolkit, and meet its developers."
     },
     "site_url": html_baseurl,
     "home_title": "BioKIT — Command-line tools for molecular sequence analysis",
@@ -119,7 +119,7 @@ html_context["software"] = {
     "name": project,
     "version": release,
     "description": html_context["summary"],
-    "url": html_baseurl + "index.html",
+    "url": html_baseurl,
     "codeRepository": html_context["repository"],
     "programmingLanguage": "Python",
     "license": "https://opensource.org/licenses/MIT",
@@ -231,6 +231,18 @@ epub_exclude_files = ["search.html"]
 
 
 # -- Setup -------------------------------------------------
+def public_url(app, uri):
+    """Return the address other sites link to, which leaves out index.html."""
+    if uri == "index.html" or uri.endswith("/index.html"):
+        uri = uri.removesuffix("index.html")
+    return app.config.html_baseurl + uri
+
+
+def use_public_url(app, pagename, templatename, context, doctree):
+    if pagename in app.env.found_docs:
+        context["pageurl"] = public_url(app, app.builder.get_target_uri(pagename))
+
+
 def write_discovery_files(app, exception):
     if exception or app.builder.name != "html":
         return
@@ -244,13 +256,14 @@ def write_discovery_files(app, exception):
     for doc in sorted(app.env.found_docs):
         uri = app.builder.get_target_uri(doc)
         entry = ElementTree.SubElement(urls, "url")
-        ElementTree.SubElement(entry, "loc").text = app.config.html_baseurl + uri
+        ElementTree.SubElement(entry, "loc").text = public_url(app, uri)
     ElementTree.ElementTree(urls).write(
         Path(app.outdir) / "sitemap.xml", encoding="utf-8", xml_declaration=True
     )
 
 
 def setup(app):
+    app.connect("html-page-context", use_public_url)
     app.connect("build-finished", write_discovery_files)
     app.add_css_file("custom.css")
     # Only the hosted docs should load the shared GA4 configuration.
