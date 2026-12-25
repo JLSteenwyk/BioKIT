@@ -6,6 +6,10 @@ from `Steenwyk et al. (2019) <https://doi.org/10.1128/mBio.00925-19>`_.
 The input is aligned FASTA, so every record has the same number of columns,
 including gaps.
 
+Some steps use PhyKIT, which replaces several BioKIT commands
+(:ref:`see the list <moved-to-phykit>`). Install it with
+``pip install "phykit>=2.14.0"``.
+
 Count taxa and sites
 --------------------
 
@@ -60,7 +64,7 @@ The first column is a zero-based site index.
 
 .. code-block:: shell
 
-   biokit variable_sites "$aln" -v > site-classes.tsv
+   phykit variable_sites "$aln" -v > site-classes.tsv
    head -n 3 site-classes.tsv
 
 .. code-block:: text
@@ -108,15 +112,18 @@ there is A. If one of the Ns were G, that column would count as variable.
 .. code-block:: shell
 
    printf '>one\nGCA\n>two\nGCA\n>three\nGCN\n>four\nGCN\n' > missing.fa
-   biokit variable_sites missing.fa
-   biokit parsimony_informative_sites missing.fa
-   biokit gc_content missing.fa
+   phykit variable_sites missing.fa
+   phykit parsimony_informative_sites missing.fa
+   phykit gc_content missing.fa
 
 .. code-block:: text
 
-   0
-   0
+   0  3  0.0
+   0  3  0.0
    0.8
+
+The two site-count commands print the number of sites, the alignment length and
+the percentage of sites.
 
 The file has eight G or C bases among ten called bases. For a protein
 alignment with these same letters, pass ``--sequence-type protein`` to the
