@@ -95,6 +95,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Release notes</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Compare tools</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#which-commands-are-moving-to-phykit">Which commands are moving to PhyKIT?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#which-biokit-does-the-genetics-paper-describe">Which BioKIT does the Genetics paper describe?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#which-paper-should-i-cite">Which paper should I cite?</a></li>
 </ul>
@@ -168,6 +169,59 @@
 <p>BioKIT covers molecular sequence data, including reads, alignments, and genome
 assemblies. PhyKIT also reports alignment statistics, but its scope extends to
 evolutionary trees and comparative traits.</p>
+<section id="which-commands-are-moving-to-phykit">
+<span id="moved-to-phykit"></span><h2>Which commands are moving to PhyKIT?<a class="headerlink" href="#which-commands-are-moving-to-phykit" title="Link to this heading"></a></h2>
+<p>Seven BioKIT commands do the same work as PhyKIT commands of the same name.
+They still work and give the same results, but print a notice to standard error.
+BioKIT 2.0 will remove them, including their aliases and <code class="docutils literal notranslate"><span class="pre">bk_</span></code> executables.
+Install PhyKIT 2.14.0 or newer and replace <code class="docutils literal notranslate"><span class="pre">biokit</span></code> with <code class="docutils literal notranslate"><span class="pre">phykit</span></code>.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"phykit&gt;=2.14.0"</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>What to change</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">alignment_length</span></code></p></td>
+<td><p>Nothing else.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alignment_recoding</span></code></p></td>
+<td><p>Nothing else.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">faidx</span></code></p></td>
+<td><p>Nothing else.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gc_content</span></code></p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">--json</span></code> instead of <code class="docutils literal notranslate"><span class="pre">--format</span> <span class="pre">json</span></code>. With <code class="docutils literal notranslate"><span class="pre">--verbose</span></code>, a record
+with no called bases gives <code class="docutils literal notranslate"><span class="pre">0.0</span></code> instead of <code class="docutils literal notranslate"><span class="pre">NA</span></code>. Protein sequences
+give an error.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">parsimony_informative_sites</span></code></p></td>
+<td><p>The summary has three columns: the count, the alignment length and the
+percentage. Use <code class="docutils literal notranslate"><span class="pre">--json</span></code> instead of <code class="docutils literal notranslate"><span class="pre">--format</span> <span class="pre">json</span></code>. The short alias is
+<code class="docutils literal notranslate"><span class="pre">pis</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rename_fasta_entries</span></code></p></td>
+<td><p>Nothing else.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">variable_sites</span></code></p></td>
+<td><p>The summary has three columns: the count, the alignment length and the
+percentage. Use <code class="docutils literal notranslate"><span class="pre">--json</span></code> instead of <code class="docutils literal notranslate"><span class="pre">--format</span> <span class="pre">json</span></code>. The short alias is
+<code class="docutils literal notranslate"><span class="pre">vs</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>PhyKIT has no YAML output. The two site commands also detect DNA differently.
+PhyKIT needs at least three bases for every ambiguity code, so pass
+<code class="docutils literal notranslate"><span class="pre">--sequence-type</span></code> if an alignment has many ambiguity codes.</p>
+</section>
 <section id="which-biokit-does-the-genetics-paper-describe">
 <h2>Which BioKIT does the Genetics paper describe?<a class="headerlink" href="#which-biokit-does-the-genetics-paper-describe" title="Link to this heading"></a></h2>
 <p>The 2022 Genetics paper describes the JLSteenwyk/BioKIT project. Its Python

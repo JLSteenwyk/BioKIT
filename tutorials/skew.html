@@ -183,10 +183,11 @@
 Download the <a class="reference download internal" download="" href="../_downloads/6634d6b4a0bebedeb51596df752f1c07/strand-example.fa"><code class="xref download docutils literal notranslate"><span class="pre">strand</span> <span class="pre">example</span> <span class="pre">FASTA</span></code></a>.
 Its first two records are reverse complements. The next two illustrate
 balanced counts and an undefined ratio. This tutorial uses BioKIT 1.4.0
-or newer.</p>
+or newer, and PhyKIT 2.14.0 or newer for GC content
+(<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;phykit&gt;=2.14.0&quot;</span></code>).</p>
 <section id="compare-composition-with-skew">
 <h2>Compare composition with skew<a class="headerlink" href="#compare-composition-with-skew" title="Link to this heading"></a></h2>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>gc_content<span class="w"> </span>strand-example.fa<span class="w"> </span>-v
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>gc_content<span class="w"> </span>strand-example.fa<span class="w"> </span>-v
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>forward             0.5

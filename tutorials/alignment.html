@@ -186,6 +186,9 @@
 from <a class="reference external" href="https://doi.org/10.1128/mBio.00925-19">Steenwyk et al. (2019)</a>.
 The input is aligned FASTA, so every record has the same number of columns,
 including gaps.</p>
+<p>Some steps use PhyKIT, which replaces several BioKIT commands
+(<a class="reference internal" href="../other_software/index.html#moved-to-phykit"><span class="std std-ref">see the list</span></a>). Install it with
+<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;phykit&gt;=2.14.0&quot;</span></code>.</p>
 <section id="count-taxa-and-sites">
 <h2>Count taxa and sites<a class="headerlink" href="#count-taxa-and-sites" title="Link to this heading"></a></h2>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">aln</span><span class="o">=</span>Steenwyk_etal_mBio_2019_EOG091N44MS.aln.fa
@@ -227,7 +230,7 @@ BioKIT version when comparing analyses.</p>
 <h2>Inspect individual classifications<a class="headerlink" href="#inspect-individual-classifications" title="Link to this heading"></a></h2>
 <p>Save the per-column labels to a table and inspect the first three rows.
 The first column is a zero-based site index.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>variable_sites<span class="w"> </span><span class="s2">"</span><span class="nv">$aln</span><span class="s2">"</span><span class="w"> </span>-v<span class="w"> </span>&gt;<span class="w"> </span>site-classes.tsv
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>phykit<span class="w"> </span>variable_sites<span class="w"> </span><span class="s2">"</span><span class="nv">$aln</span><span class="s2">"</span><span class="w"> </span>-v<span class="w"> </span>&gt;<span class="w"> </span>site-classes.tsv
 head<span class="w"> </span>-n<span class="w"> </span><span class="m">3</span><span class="w"> </span>site-classes.tsv
 </pre></div>
 </div>
@@ -269,16 +272,18 @@ contributes to neither count.</p>
 <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">A</span> <span class="pre">N</span> <span class="pre">N</span></code>. In DNA, the two Ns are unknown, so the only observed base
 there is A. If one of the Ns were G, that column would count as variable.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">printf</span><span class="w"> </span><span class="s1">'&gt;one\nGCA\n&gt;two\nGCA\n&gt;three\nGCN\n&gt;four\nGCN\n'</span><span class="w"> </span>&gt;<span class="w"> </span>missing.fa
-biokit<span class="w"> </span>variable_sites<span class="w"> </span>missing.fa
-biokit<span class="w"> </span>parsimony_informative_sites<span class="w"> </span>missing.fa
-biokit<span class="w"> </span>gc_content<span class="w"> </span>missing.fa
+phykit<span class="w"> </span>variable_sites<span class="w"> </span>missing.fa
+phykit<span class="w"> </span>parsimony_informative_sites<span class="w"> </span>missing.fa
+phykit<span class="w"> </span>gc_content<span class="w"> </span>missing.fa
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0
-0
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0  3  0.0
+0  3  0.0
 0.8
 </pre></div>
 </div>
+<p>The two site-count commands print the number of sites, the alignment length and
+the percentage of sites.</p>
 <p>The file has eight G or C bases among ten called bases. For a protein
 alignment with these same letters, pass <code class="docutils literal notranslate"><span class="pre">--sequence-type</span> <span class="pre">protein</span></code> to the
 site-count commands. The two Ns then represent asparagine and the third

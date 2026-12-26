@@ -6,6 +6,12 @@ Change log
 
 Major changes to BioKIT are summarized here.
 
+*1.5.0* (unreleased): Seven commands that PhyKIT also provides are deprecated and will be
+removed in BioKIT 2.0: ``alignment_length``, ``alignment_recoding``, ``faidx``,
+``gc_content``, ``parsimony_informative_sites``, ``rename_fasta_entries`` and
+``variable_sites``. Their results are unchanged, but each now prints a notice to
+standard error. See :ref:`how to switch to PhyKIT <moved-to-phykit>`.
+
 *1.4.3* speeds up eight alignment commands without changing their
 options or output formats. ``alignment_summary``, ``constant_sites``,
 ``variable_sites``, ``parsimony_informative_sites``, ``consensus_sequence``
