@@ -5,14 +5,15 @@ Two sequences with the same GC content can have opposite GC skews.
 Download the :download:`strand example FASTA </data/strand-example.fa>`.
 Its first two records are reverse complements. The next two illustrate
 balanced counts and an undefined ratio. This tutorial uses BioKIT 1.4.0
-or newer.
+or newer, and PhyKIT 2.14.0 or newer for GC content
+(``pip install "phykit>=2.14.0"``).
 
 Compare composition with skew
 -----------------------------
 
 .. code-block:: shell
 
-   biokit gc_content strand-example.fa -v
+   phykit gc_content strand-example.fa -v
 
 .. code-block:: text
 

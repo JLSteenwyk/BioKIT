@@ -65,6 +65,10 @@ Alignment length
 Function names: alignment_length; aln_len |br|
 Command line interface: bk_alignment_length; bk_aln_len
 
+.. deprecated:: 1.5.0
+   This command will be removed in BioKIT 2.0. Use ``phykit alignment_length``.
+   See :ref:`how to switch <moved-to-phykit>`.
+
 Calculate the length of an alignment.
 
 .. code-block:: text
@@ -78,6 +82,10 @@ Alignment recoding
 ##################
 Function names: alignment_recoding; aln_recoding; recode |br|
 Command line interface: bk_alignment_recoding; bk_aln_recoding; bk_recode
+
+.. deprecated:: 1.5.0
+   This command will be removed in BioKIT 2.0. Use ``phykit alignment_recoding``.
+   See :ref:`how to switch <moved-to-phykit>`.
 
 Recode alignments using reduced character states.
 
@@ -261,6 +269,10 @@ Parsimony informative sites
 Function names: parsimony_informative_sites; pi_sites; pis |br|
 Command line interface: bk_parsimony_informative_sites; bk_pi_sites; bk_pis
 
+.. deprecated:: 1.5.0
+   This command will be removed in BioKIT 2.0. Use ``phykit parsimony_informative_sites``.
+   See :ref:`how to switch <moved-to-phykit>`.
+
 Calculate the number of parsimony informative
 sites in an alignment. A column is parsimony-informative if it contains
 at least two different observed characters that each occur twice or more.
@@ -323,6 +335,10 @@ Variable sites
 ##############
 Function names: variable_sites; var_sites; vs |br|
 Command line interface: bk_variable_sites; bk_var_sites; bk_vs
+
+.. deprecated:: 1.5.0
+   This command will be removed in BioKIT 2.0. Use ``phykit variable_sites``.
+   See :ref:`how to switch <moved-to-phykit>`.
 
 Count columns with at least two distinct observed characters, including
 singleton changes. See :ref:`how missing characters are handled <alignment-sequence-type>`.
@@ -913,6 +929,10 @@ GC content
 Function names: gc_content; gc |br|
 Command line interface: bk_gc_content; bk_gc
 
+.. deprecated:: 1.5.0
+   This command will be removed in BioKIT 2.0. Use ``phykit gc_content``.
+   See :ref:`how to switch <moved-to-phykit>`.
+
 Calculate the fraction of called bases that are G or C in nucleotide FASTA.
 The denominator counts A, C, G, T and U, ignoring case. Gaps and
 ambiguity codes such as N are excluded. The default pools base counts
@@ -1201,6 +1221,10 @@ Get FASTA entry (faidx)
 #######################
 Function names: faidx; get_entry; ge |br|
 Command line interface: bk_faidx; bk_get_entry; bk_ge
+
+.. deprecated:: 1.5.0
+   This command will be removed in BioKIT 2.0. Use ``phykit faidx``.
+   See :ref:`how to switch <moved-to-phykit>`.
 
 Extracts sequence entry from fasta file.
 
@@ -1561,6 +1585,10 @@ Rename FASTA entries
 ####################
 Function names: rename_fasta_entries; rename_fasta |br|
 Command line interface: bk_rename_fasta_entries; bk_rename_fasta
+
+.. deprecated:: 1.5.0
+   This command will be removed in BioKIT 2.0. Use ``phykit rename_fasta_entries``.
+   See :ref:`how to switch <moved-to-phykit>`.
 
 Renames FASTA entries.
 

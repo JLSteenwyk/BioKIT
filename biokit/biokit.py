@@ -31,6 +31,16 @@ def _run_service(service_module, service_class, args):
         os.dup2(devnull, sys.stdout.fileno())
         sys.exit(1)
 
+
+def _notify_moved_to_phykit(command):
+    """Print a removal notice to stderr, so that results on stdout stay unchanged."""
+    sys.stderr.write(
+        f"Notice: 'biokit {command}' will be removed in BioKIT 2.0. "
+        f"Use 'phykit {command}' instead (PhyKIT 2.14.0 or newer). "
+        "See https://jlsteenwyk.com/BioKIT/other_software/\n"
+    )
+
+
 help_header = fr"""
                  ____  _       _  _______ _______
                 |  _ \(_)     | |/ /_   _|__   __|
@@ -471,6 +481,9 @@ class Biokit(object):
 
                 Calculate the length of an alignment.
 
+                This command will be removed in BioKIT 2.0.
+                Use "phykit alignment_length" instead.
+
                 Aliases:
                   alignment_length, aln_len
                 Command line interfaces:
@@ -490,6 +503,7 @@ class Biokit(object):
 
         parser.add_argument("fasta", type=str, help=SUPPRESS)
         args = parser.parse_args(argv)
+        _notify_moved_to_phykit("alignment_length")
         _run_service("alignment.alignment_length", "AlignmentLength", args)
 
     @staticmethod
@@ -509,6 +523,9 @@ class Biokit(object):
                 as a two column file wherein the first column is the
                 recoded character and the second column is the character
                 in the alignment.
+
+                This command will be removed in BioKIT 2.0.
+                Use "phykit alignment_recoding" instead.
 
                 Aliases:
                   alignment_recoding, aln_recoding, recode
@@ -624,6 +641,7 @@ class Biokit(object):
         parser.add_argument("fasta", type=str, help=SUPPRESS)
         parser.add_argument("-c", "--code", type=str, help=SUPPRESS)
         args = parser.parse_args(argv)
+        _notify_moved_to_phykit("alignment_recoding")
         _run_service("alignment.alignment_recoding", "AlignmentRecoding", args)
 
     @staticmethod
@@ -796,6 +814,9 @@ class Biokit(object):
                 Ignore "-", "?", "*", and "X". Also ignore N in nucleotide
                 alignments. N represents asparagine in protein alignments.
 
+                This command will be removed in BioKIT 2.0.
+                Use "phykit parsimony_informative_sites" instead.
+
                 Aliases:
                   parsimony_informative_sites, pi_sites, pis
                 Command line interfaces:
@@ -834,6 +855,7 @@ class Biokit(object):
         )
         parser.add_argument("--sequence-type", choices=("auto", "dna", "protein"), default="auto", help=SUPPRESS)
         args = parser.parse_args(argv)
+        _notify_moved_to_phykit("parsimony_informative_sites")
         _run_service("alignment.parsimony_informative_sites", "ParsimonyInformativeSites", args)
 
     @staticmethod
@@ -957,6 +979,9 @@ class Biokit(object):
                 Ignore "-", "?", "*", and "X". Also ignore N in nucleotide
                 alignments. N represents asparagine in protein alignments.
 
+                This command will be removed in BioKIT 2.0.
+                Use "phykit variable_sites" instead.
+
                 Aliases:
                   variable_sites, var_sites, vs
                 Command line interfaces:
@@ -995,6 +1020,7 @@ class Biokit(object):
         )
         parser.add_argument("--sequence-type", choices=("auto", "dna", "protein"), default="auto", help=SUPPRESS)
         args = parser.parse_args(argv)
+        _notify_moved_to_phykit("variable_sites")
         _run_service("alignment.variable_sites", "VariableSites", args)
 
     # coding sequence functions
@@ -2317,6 +2343,9 @@ class Biokit(object):
                 --verbose, report each record in input order. No called bases
                 gives NA in text output and null in JSON or YAML.
 
+                This command will be removed in BioKIT 2.0.
+                Use "phykit gc_content" instead.
+
                 Aliases:
                   gc_content, gc
                 Command line interfaces:
@@ -2351,6 +2380,7 @@ class Biokit(object):
             choices=["tsv", "json", "yaml"], help=SUPPRESS
         )
         args = parser.parse_args(argv)
+        _notify_moved_to_phykit("gc_content")
         _run_service("genome.gc_content", "GCContent", args)
 
     @staticmethod
@@ -2831,6 +2861,9 @@ class Biokit(object):
                 in samtools, but does not require indexing the
                 sequence file.
 
+                This command will be removed in BioKIT 2.0.
+                Use "phykit faidx" instead.
+
                 Aliases:
                   faidx, get_entry, ge
                 Command line interfaces:
@@ -2853,6 +2886,7 @@ class Biokit(object):
         parser.add_argument("fasta", type=str, help=SUPPRESS)
         parser.add_argument("-e", "--entry", type=str, help=SUPPRESS)
         args = parser.parse_args(argv)
+        _notify_moved_to_phykit("faidx")
         _run_service("text.faidx", "Faidx", args)
 
     @staticmethod
@@ -3509,6 +3543,9 @@ class Biokit(object):
                 the second column is the new FASTA entry name in the resulting
                 output FASTA file.
 
+                This command will be removed in BioKIT 2.0.
+                Use "phykit rename_fasta_entries" instead.
+
                 Aliases:
                   rename_fasta_entries, rename_fasta
                 Command line interfaces:
@@ -3541,6 +3578,7 @@ class Biokit(object):
         parser.add_argument("-i", "--idmap", type=str, help=SUPPRESS)
         parser.add_argument("-o", "--output", type=str, required=False, help=SUPPRESS)
         args = parser.parse_args(argv)
+        _notify_moved_to_phykit("rename_fasta_entries")
         _run_service("text.rename_fasta_entries", "RenameFastaEntries", args)
 
     @staticmethod

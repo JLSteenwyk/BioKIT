@@ -7,6 +7,51 @@ BioKIT covers molecular sequence data, including reads, alignments, and genome
 assemblies. PhyKIT also reports alignment statistics, but its scope extends to
 evolutionary trees and comparative traits.
 
+.. _moved-to-phykit:
+
+Which commands are moving to PhyKIT?
+------------------------------------
+
+Seven BioKIT commands do the same work as PhyKIT commands of the same name.
+They still work and give the same results, but print a notice to standard error.
+BioKIT 2.0 will remove them, including their aliases and ``bk_`` executables.
+Install PhyKIT 2.14.0 or newer and replace ``biokit`` with ``phykit``.
+
+.. code-block:: shell
+
+   pip install "phykit>=2.14.0"
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Command
+     - What to change
+   * - ``alignment_length``
+     - Nothing else.
+   * - ``alignment_recoding``
+     - Nothing else.
+   * - ``faidx``
+     - Nothing else.
+   * - ``gc_content``
+     - Use ``--json`` instead of ``--format json``. With ``--verbose``, a record
+       with no called bases gives ``0.0`` instead of ``NA``. Protein sequences
+       give an error.
+   * - ``parsimony_informative_sites``
+     - The summary has three columns: the count, the alignment length and the
+       percentage. Use ``--json`` instead of ``--format json``. The short alias is
+       ``pis``.
+   * - ``rename_fasta_entries``
+     - Nothing else.
+   * - ``variable_sites``
+     - The summary has three columns: the count, the alignment length and the
+       percentage. Use ``--json`` instead of ``--format json``. The short alias is
+       ``vs``.
+
+PhyKIT has no YAML output. The two site commands also detect DNA differently.
+PhyKIT needs at least three bases for every ambiguity code, so pass
+``--sequence-type`` if an alignment has many ambiguity codes.
+
 Which BioKIT does the Genetics paper describe?
 ----------------------------------------------
 

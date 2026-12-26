@@ -1,3 +1,5 @@
 sphinx>=8.0
 sphinx_rtd_theme>=1.3
 sphinx-autobuild>=2021.3.14
+# The alignment and skew tutorials run PhyKIT commands
+phykit>=2.14.0
