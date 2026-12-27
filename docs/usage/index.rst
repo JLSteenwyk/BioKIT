@@ -8,6 +8,7 @@ command names, standalone executables, arguments, and options. In the
 usage lines, angle brackets denote values you supply and square brackets
 enclose optional arguments. For commands you can run on example files,
 see the :doc:`tutorials </tutorials/index>`.
+For coding sequences, :doc:`choose a command by question </codon-guide>`.
 
 .. contents::
    :local:
@@ -431,13 +432,16 @@ Options: |br|
 *-tt/\-\-translation_table*: code for the translation table to be used. Default: 1 (standard code) |br|
 *-v/\-\-verbose*: optional argument to print the GC content of each fasta entry
 
+.. _cmd-codon-matrix:
+
 Codon matrix
 ############
 Function names: codon_matrix |br|
 Command line interface: bk_codon_matrix
 
 Compare pooled RSCU or observed codon counts across CDS FASTA files.
-See the :doc:`worked example </tutorials/codon-comparisons>`.
+See the :doc:`worked example </tutorials/codon-comparisons>`
+or :doc:`choose a different comparison </codon-guide>`.
 
 .. code-block:: text
 
@@ -474,6 +478,8 @@ Records with incomplete triplets or empty sequences are excluded from
 counts. Other records contribute all recognized codons, including stops
 as the ``*`` family. BioKIT reports exclusions on standard error.
 Sample labels and genetic codes are strings in structured output.
+
+.. _cmd-codon-profile:
 
 Codon profile
 #############
@@ -526,6 +532,8 @@ sorted reported values, with minimum and maximum at probabilities 0
 and 1. A singleton supplies all three quartiles. Unassigned records
 form a separate group. No grouping pools genes across samples.
 
+.. _cmd-codon-contrast:
+
 Codon contrast
 ##############
 Function names: codon_contrast |br|
@@ -555,12 +563,15 @@ fraction with a positive denominator is still shown. Genes and codons
 within a sample are not independent sample replicates. This command
 makes no significance tests.
 
+.. _codon-distance:
+
 Codon usage distance
 ####################
 Function names: codon_usage_distance |br|
 Command line interface: bk_codon_usage_distance
 
 Compare all unordered pairs of samples in a ``codon_matrix`` manifest.
+See :doc:`pooled and matched distances in fruit flies </tutorials/fly-codons>`.
 
 .. code-block:: text
 
@@ -596,13 +607,17 @@ and an undefined distance. Rare families can inflate the distance by
 sampling noise. Pair-specific support or weights can break the triangle
 inequality. Avoid interpreting these values as evolutionary branch lengths.
 
+.. _cmd-ortholog-codon-usage:
+
 Ortholog codon usage
 ####################
 Function names: ortholog_codon_usage |br|
 Command line interface: bk_ortholog_codon_usage
 
 Use user-supplied orthogroups to compare codon fractions. BioKIT does
-not infer homology, align sequences or test conservation.
+not infer homology, align sequences or test conservation. The
+:doc:`fruit fly tutorial </tutorials/fly-codons>` supplies a working
+assignment table and shows how to summarize the resulting distances.
 
 .. code-block:: text
 
@@ -629,6 +644,8 @@ They return ``NA`` for undefined values in TSV and ``null`` in JSON and YAML.
 Pairs sharing taxa or genes are dependent. Consider ancestry, sequence
 length and background usage before interpreting similarities.
 
+.. _cmd-codon-entropy:
+
 Codon entropy
 #############
 Function names: codon_entropy |br|
@@ -654,14 +671,17 @@ Absent families, single-codon families and counts below ``--min-family``
 (default 1) have no diversity estimate. The ``status`` field distinguishes
 these cases. Sparse families tend to underestimate diversity.
 
+.. _cmd-codon-report:
+
 Codon report
 ############
 Function names: codon_report |br|
 Command line interface: bk_codon_report
 
 Audit the contents of a ``codon_matrix`` manifest without changing any
-records. The sample report includes BioKIT's version and the SHA-256
-digest of the file bytes, including compression where applicable.
+records. See the :doc:`fragment audit </tutorials/fly-codons>`. The sample
+report includes BioKIT's version and the SHA-256 digest of the file
+bytes, including compression where applicable.
 
 .. code-block:: text
 
@@ -689,6 +709,8 @@ boundary indicators and flags in sample and gene order. Missing starts
 or stops can be expected for fragments or trimmed alignments. A flag is
 a reason to inspect the annotation. These checks cannot establish the
 correct frame, genetic code, transcript boundaries or biological function.
+
+.. _cmd-codon-correspondence:
 
 Codon correspondence analysis
 #############################
@@ -733,6 +755,8 @@ interpretation. See `Perrière and Thioulouse (2002)
 <https://pmc.ncbi.nlm.nih.gov/articles/PMC137129/>`_ and the
 `within-group analysis in ade4 and seqinR
 <https://academic.oup.com/bioinformatics/article/21/4/545/203393>`_.
+
+.. _cmd-enc-prime:
 
 Composition-adjusted effective number of codons
 ###############################################
@@ -951,6 +975,8 @@ Options: |br|
 *-p/\-\-plot*: generate a scatter plot of AT-bias against GC-bias (saved as PNG) |br|
 *-o/\-\-output*: output file path for the plot (default: pr2_plot.png) |br|
 *-f/\-\-format*: output format (tsv, json, yaml). Default: tsv
+
+.. _cmd-grscu:
 
 Gene-wise relative synonymous codon usage (gRSCU)
 #################################################

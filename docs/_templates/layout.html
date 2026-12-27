@@ -50,6 +50,10 @@
 {% endif %}
 {% endblock %}
 
+{% block menu %}
+{{ super()|replace('role="heading">', 'role="heading" aria-level="2">') }}
+{% endblock %}
+
 {% block mobile_nav %}
 <button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
         aria-label="Toggle documentation navigation" aria-expanded="false"
@@ -63,6 +67,20 @@
     const toggle = document.querySelector('.docs-menu-toggle');
     const mobile = window.matchMedia('(max-width: 768px)');
     sidebar.id = 'docs-sidebar';
+
+    // Tab into wide output tables only when they need horizontal scrolling.
+    document.addEventListener('DOMContentLoaded', () => {
+      const blocks = new ResizeObserver(entries => {
+        for (const {target} of entries) {
+          if (target.scrollWidth > target.clientWidth) {
+            target.tabIndex = 0;
+          } else {
+            target.removeAttribute('tabindex');
+          }
+        }
+      });
+      document.querySelectorAll('.highlight pre').forEach(pre => blocks.observe(pre));
+    });
 
     const syncSidebar = () => {
       const open = sidebar.classList.contains('shift');

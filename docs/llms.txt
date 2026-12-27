@@ -18,6 +18,8 @@
 - [Installation](https://jlsteenwyk.com/BioKIT/getting_started/)
 - [Command reference](https://jlsteenwyk.com/BioKIT/usage/)
 - [Tutorials](https://jlsteenwyk.com/BioKIT/tutorials/)
+- [Choose a codon command by question](https://jlsteenwyk.com/BioKIT/codon-guide.html)
+- [Compare pooled and matched genes in fruit flies](https://jlsteenwyk.com/BioKIT/tutorials/fly-codons.html)
 - [Comparative codon usage](https://jlsteenwyk.com/BioKIT/tutorials/codon-comparisons.html)
 - [FAQ](https://jlsteenwyk.com/BioKIT/frequently_asked_questions/)
 - [Release notes](https://jlsteenwyk.com/BioKIT/change_log/)
