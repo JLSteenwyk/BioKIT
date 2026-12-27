@@ -1,3 +1,6 @@
 include biokit/recoding_tables/*
 include biokit/tables/*
 include biokit/adapters/*
+include CITATION.cff
+include docs/data/codon-*.fa docs/data/codon-*.tsv
+include docs/tutorials/codon-comparisons.rst docs/change_log/index.rst docs/usage/index.rst

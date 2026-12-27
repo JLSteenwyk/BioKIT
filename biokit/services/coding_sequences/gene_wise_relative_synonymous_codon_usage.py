@@ -1,17 +1,43 @@
+from collections import Counter
+from collections.abc import Iterator
+from pathlib import Path
 import statistics as stat
 from typing import Any
 
 from .base import CodingSequence
+from .codon_usage import count_codons
+from .comparative import Row, Table, external_reference, read_genes, scores_for_gene, write_rows
 from ...helpers.files import iter_fasta_entries
 
 
 class GeneWiseRelativeSynonymousCodonUsage(CodingSequence):
     def __init__(self, args: Any) -> None:
         super().__init__(**self.process_args(args))
+        self.reference: str | None = getattr(args, "reference", None)
+
+    def reference_rows(self, table: Table, reference: str) -> Iterator[Row]:
+        """An explicit reference uses the same coverage rules as codon_profile."""
+        assert self.fasta is not None
+        reference_id, scores = external_reference(reference, table)
+        for gene, seq in read_genes(Path(self.fasta)):
+            counts = count_codons(seq, table) if len(seq) % 3 == 0 else Counter()
+            values = scores_for_gene(counts, scores)
+            yield {
+                "gene_id": gene,
+                "mean_rscu": round(stat.mean(values), 4) if values else None,
+                "median_rscu": round(stat.median(values), 4) if values else None,
+                "stddev_rscu": round(stat.stdev(values), 4) if len(values) >= 2 else (0.0 if values else None),
+                "recognized_codons": counts.total(), "scored_codons": len(values), "reference_id": reference_id,
+            }
 
     def run(self) -> None:
         output_format = self.normalize_output_format(self.output_format)
         translation_table = self.read_translation_table(self.translation_table)  # noqa
+
+        if self.reference is not None:
+            scored = self.reference_rows(translation_table, self.reference)
+            write_rows(sorted(scored, key=lambda row: str(row["gene_id"])), output_format)
+            return
 
         # get rscu values
         rscu = self.calculate_rscu(translation_table)

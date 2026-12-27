@@ -33,6 +33,8 @@ Coding sequences
 
   :doc:`Measure synonymous codon usage <codon-usage>`. Compare the use
   of two codons for the same amino acid in budding yeast.
+- :doc:`Compare codon usage across samples <codon-comparisons>`. Read a
+  manifest and distinguish an absent family from a zero count.
 - .. _estimating-codon-optimization:
 
   :ref:`Summarize codon usage per gene <tutorial-gene-wise-rscu>`.
@@ -52,3 +54,4 @@ Coding sequences
    skew
    codon-usage
    codon-bias
+   codon-comparisons

@@ -88,6 +88,9 @@ html_context = {
         "tutorials/codon-bias": (
             "The BioKIT codon bias tutorial covers the effective number of codons (ENC) and parity rule 2 (PR2)."
         ),
+        "tutorials/codon-comparisons": (
+            "Compare codon usage across samples, gene groups and orthogroups with BioKIT's manifest-based commands."
+        ),
         "tutorials/codon-usage": (
             "The BioKIT tutorial on synonymous codon usage explains relative synonymous codon usage (RSCU) and codon frequencies."
         ),

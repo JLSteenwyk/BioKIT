@@ -32,6 +32,39 @@ def _run_service(service_module, service_class, args):
         sys.exit(1)
 
 
+def _comparative_parser(command, description):
+    parser = ArgumentParser(
+        prog=f"biokit {command}", description=description, allow_abbrev=False,
+        epilog=f"Also available as bk_{command}.",
+    )
+    parser.add_argument("--manifest", required=True, metavar="TSV",
+                        help="table with sample_id, fasta and genetic_code columns. "
+                             "Relative paths start at the manifest directory.")
+    parser.add_argument("-f", "--format", choices=("tsv", "json", "yaml"), default="tsv",
+                        help="output format (default: tsv)")
+    return parser
+
+
+def _family_options(parser, distance=False):
+    parser.add_argument("--min-family", type=int, default=1, metavar="N",
+                        help="minimum family count on each side to compare (default: 1)")
+    if distance:
+        parser.add_argument("--weight", choices=("equal", "coverage"), default="equal",
+                            help="equal family weights or harmonic mean of the two counts (default: equal)")
+
+
+def _run_comparison(parser, argv, command, service):
+    from csv import Error as TabularError
+
+    args = parser.parse_args(argv)
+    if getattr(args, "min_family", 1) < 1:
+        parser.error("--min-family must be positive")
+    try:
+        _run_service(f"coding_sequences.{command}", service, args)
+    except (ValueError, OSError, EOFError, TabularError) as error:
+        parser.error(str(error))
+
+
 def _notify_moved_to_phykit(command):
     """Print a removal notice to stderr, so that results on stdout stay unchanged."""
     sys.stderr.write(
@@ -176,6 +209,33 @@ class Biokit(object):
                 gc_content_four_fold_degenerate_sites (alias: gc4)
                     - calculate the GC content of four-fold degenerate
                       sites among coding sequences
+
+                codon_matrix
+                    - compare observed counts or RSCU across samples
+
+                codon_profile
+                    - summarize gene composition, gRSCU, ENC and data quality
+
+                codon_contrast
+                    - compare two labeled gene sets within each sample
+
+                codon_usage_distance
+                    - compare synonymous codon fractions between samples
+
+                ortholog_codon_usage
+                    - compare codon frequencies within supplied orthogroups
+
+                codon_entropy
+                    - measure diversity within each sense family and report degeneracy
+
+                codon_report
+                    - audit CDS boundaries, reading frames and usable coverage
+
+                codon_correspondence
+                    - ordinate sample and sense codon counts within amino acids or overall
+
+                enc_prime
+                    - estimate composition-adjusted ENC against declared base frequencies
 
                 codon_usage (alias: cu)
                     - codon usage table with counts, frequency per
@@ -1201,6 +1261,110 @@ class Biokit(object):
         )
 
     @staticmethod
+    def codon_matrix(argv):
+        parser = _comparative_parser(
+            "codon_matrix", "Compare samples in stable RNA codon order. Undefined RSCU is NA in TSV "
+            "and null in JSON or YAML. Each sample must use the same codon assignments.",
+        )
+        modes = parser.add_mutually_exclusive_group()
+        modes.add_argument("--metric", choices=("rscu", "count", "aa-count", "aa-fraction"), default="rscu",
+                           help="codon RSCU (default) or count, or amino acid count or fraction among sense codons")
+        modes.add_argument("--long", action="store_true",
+                           help="one row per sample and codon with counts, family totals and RSCU")
+        _run_comparison(parser, argv, "codon_matrix", "CodonMatrix")
+
+    @staticmethod
+    def codon_profile(argv):
+        parser = _comparative_parser(
+            "codon_profile", "Report GC by position, gRSCU, ENC, denominators and flags for every CDS. "
+            "Gene keys combine sample ID and the first word of the FASTA header.",
+        )
+        parser.add_argument("--groups", metavar="TSV",
+                            help="optional table with sample_id, gene_id and group. Unassigned genes are retained.")
+        parser.add_argument("-r", "--reference", metavar="FASTA",
+                            help="use this same CDS collection for every sample (default: each sample's own pool)")
+        parser.add_argument("--summary", action="store_true",
+                            help="gene counts, valid counts, medians and quartiles per sample, group and metric")
+        _run_comparison(parser, argv, "codon_profile", "CodonProfile")
+
+    @staticmethod
+    def codon_contrast(argv):
+        parser = _comparative_parser(
+            "codon_contrast", "Report within-family codon fractions and left minus right differences "
+            "for two gene groups in each sample. Counts are pooled across genes per group.",
+        )
+        parser.add_argument("--groups", required=True, metavar="TSV", help="sample_id, gene_id and group columns")
+        parser.add_argument("--left", required=True, help="first group label")
+        parser.add_argument("--right", required=True, help="second group label")
+        _family_options(parser)
+        _run_comparison(parser, argv, "codon_contrast", "CodonContrast")
+
+    @staticmethod
+    def codon_usage_distance(argv):
+        parser = _comparative_parser(
+            "codon_usage_distance", "For each pair, take the square root of the weighted mean "
+            "Jensen-Shannon divergence (bits) across shared synonymous families.",
+        )
+        _family_options(parser, distance=True)
+        _run_comparison(parser, argv, "codon_usage_distance", "CodonUsageDistance")
+
+    @staticmethod
+    def ortholog_codon_usage(argv):
+        parser = _comparative_parser(
+            "ortholog_codon_usage", "Report family-conditioned codon usage distances by orthogroup "
+            "and sample pair. Missing members and excluded paralogs have no distance.",
+        )
+        parser.add_argument("--orthogroups", required=True, metavar="TSV",
+                            help="assignments with sample_id, gene_id and orthogroup columns")
+        parser.add_argument("--paralogs", choices=("exclude", "pool"), default="exclude",
+                            help="exclude comparisons with multiple copies or pool counts (default: exclude)")
+        _family_options(parser, distance=True)
+        _run_comparison(parser, argv, "ortholog_codon_usage", "OrthologCodonUsage")
+
+    @staticmethod
+    def codon_entropy(argv):
+        parser = _comparative_parser(
+            "codon_entropy", "Measure pooled Shannon entropy (bits) and normalized entropy per amino acid. "
+            "Singleton families and insufficient observations have no diversity score.",
+        )
+        parser.add_argument("--min-family", type=int, default=1, metavar="N",
+                            help="minimum amino acid count to score (default: 1)")
+        _run_comparison(parser, argv, "codon_entropy", "CodonEntropy")
+
+    @staticmethod
+    def codon_report(argv):
+        parser = _comparative_parser(
+            "codon_report", "Report sample-level input checksums, CDS validation and usable counts. "
+            "The checks assume complete coding sequences. No sequences are modified.",
+        )
+        parser.add_argument("--per-gene", action="store_true",
+                            help="report boundary triplets and completeness checks per input record")
+        _run_comparison(parser, argv, "codon_report", "CodonReport")
+
+    @staticmethod
+    def codon_correspondence(argv):
+        parser = _comparative_parser(
+            "codon_correspondence", "Report sample and codon principal coordinates from pooled sense counts. "
+            "The default removes the between-amino-acid component of inertia.",
+        )
+        parser.add_argument("--analysis", choices=("within", "ordinary"), default="within",
+                            help="within-amino-acid (default) or ordinary correspondence analysis")
+        parser.add_argument("--axes", type=int, default=2, metavar="N",
+                            help="maximum number of positive-inertia axes (default: 2)")
+        _run_comparison(parser, argv, "codon_correspondence", "CodonCorrespondence")
+
+    @staticmethod
+    def enc_prime(argv):
+        parser = _comparative_parser(
+            "enc_prime", "Estimate Novembre's composition-adjusted effective number of codons. "
+            "A family needs six observations. Imputed classes are reported.",
+        )
+        parser.add_argument("--backgrounds", required=True, metavar="TSV",
+                            help="sample_id, A, C, G, T with positive base counts or frequencies per sample")
+        parser.add_argument("--pooled", action="store_true", help="pool genes within each sample")
+        _run_comparison(parser, argv, "enc_prime", "EncPrime")
+
+    @staticmethod
     def codon_usage(argv):
         parser = ArgumentParser(
             **PARSER_KWARGS,
@@ -1644,7 +1808,13 @@ class Biokit(object):
                 gene. This function also outputs the standard deviation
                 of RSCU values for a given gene.
 
-                The output is col 1: the gene identifier; col 2: the
+                With -r/--reference <fasta>, use a separate CDS pool.
+                Retain each gene and add a header, counts of recognized
+                and scored codons, and the reference ID. Families missing
+                in the reference do not contribute. A gene with no scored
+                codons has NA statistics (null in JSON or YAML).
+
+                The default output is col 1: the gene identifier; col 2: the
                 gw-RSCU based on the mean RSCU value observed in a gene;
                 col 3: the gw-RSCU based on the median RSCU value observed
                 in a gene; and the col 4: the standard deviation of
@@ -1660,7 +1830,7 @@ class Biokit(object):
                   bk_gene_wise_relative_synonymous_codon_usage; bk_gene_wise_rscu; bk_gw_rscu; bk_grscu
 
                 Usage:
-                biokit gene_wise_relative_synonymous_codon_usage <fasta>
+                biokit gene_wise_relative_synonymous_codon_usage <fasta> [--reference <fasta>]
                 [-tt/--translation_table <code>] [-f/--format <tsv|json|yaml>]
 
                 Options
@@ -1668,6 +1838,9 @@ class Biokit(object):
                 <fasta>                     first argument after
                                             function name should be
                                             a fasta file
+
+                -r/--reference              optional CDS FASTA supplying
+                                            a shared set of RSCU values
 
                 -tt/--translation_table     Code for the translation table
                                             to be used. Default: 1, which
@@ -1693,8 +1866,8 @@ class Biokit(object):
             choices=["tsv", "json", "yaml"],
             help=SUPPRESS,
         )
-        args = parser.parse_args(argv)
-        _run_service("coding_sequences.gene_wise_relative_synonymous_codon_usage", "GeneWiseRelativeSynonymousCodonUsage", args)
+        parser.add_argument("-r", "--reference", help=SUPPRESS)
+        _run_comparison(parser, argv, "gene_wise_relative_synonymous_codon_usage", "GeneWiseRelativeSynonymousCodonUsage")
 
     @staticmethod
     def relative_synonymous_codon_usage(argv):
@@ -3953,6 +4126,42 @@ def neutrality_plot(argv=None):
 
 def parity_rule_2_plot(argv=None):
     Biokit.parity_rule_2_plot(sys.argv[1:])
+
+
+def codon_matrix(argv=None):
+    Biokit.codon_matrix(sys.argv[1:] if argv is None else argv)
+
+
+def codon_profile(argv=None):
+    Biokit.codon_profile(sys.argv[1:] if argv is None else argv)
+
+
+def codon_contrast(argv=None):
+    Biokit.codon_contrast(sys.argv[1:] if argv is None else argv)
+
+
+def codon_usage_distance(argv=None):
+    Biokit.codon_usage_distance(sys.argv[1:] if argv is None else argv)
+
+
+def ortholog_codon_usage(argv=None):
+    Biokit.ortholog_codon_usage(sys.argv[1:] if argv is None else argv)
+
+
+def codon_entropy(argv=None):
+    Biokit.codon_entropy(sys.argv[1:] if argv is None else argv)
+
+
+def codon_report(argv=None):
+    Biokit.codon_report(sys.argv[1:] if argv is None else argv)
+
+
+def codon_correspondence(argv=None):
+    Biokit.codon_correspondence(sys.argv[1:] if argv is None else argv)
+
+
+def enc_prime(argv=None):
+    Biokit.enc_prime(sys.argv[1:] if argv is None else argv)
 
 
 def codon_usage(argv=None):

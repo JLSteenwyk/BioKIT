@@ -3,6 +3,15 @@ from typing import Any
 
 __all__ = [
     "CodonAdaptationIndex",
+    "CodonMatrix",
+    "CodonProfile",
+    "CodonContrast",
+    "CodonUsageDistance",
+    "OrthologCodonUsage",
+    "CodonEntropy",
+    "CodonReport",
+    "CodonCorrespondence",
+    "EncPrime",
     "CodonUsage",
     "EffectiveNumberOfCodons",
     "GCContentFirstPosition",
@@ -18,6 +27,15 @@ __all__ = [
 
 _LAZY_IMPORTS = {
     "CodonAdaptationIndex": ".codon_adaptation_index",
+    "CodonMatrix": ".codon_matrix",
+    "CodonProfile": ".codon_profile",
+    "CodonContrast": ".codon_contrast",
+    "CodonUsageDistance": ".codon_usage_distance",
+    "OrthologCodonUsage": ".ortholog_codon_usage",
+    "CodonEntropy": ".codon_entropy",
+    "CodonReport": ".codon_report",
+    "CodonCorrespondence": ".codon_correspondence",
+    "EncPrime": ".enc_prime",
     "CodonUsage": ".codon_usage",
     "EffectiveNumberOfCodons": ".effective_number_of_codons",
     "GCContentFirstPosition": ".gc_content_first_position",
