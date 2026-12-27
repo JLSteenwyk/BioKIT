@@ -431,6 +431,361 @@ Options: |br|
 *-tt/\-\-translation_table*: code for the translation table to be used. Default: 1 (standard code) |br|
 *-v/\-\-verbose*: optional argument to print the GC content of each fasta entry
 
+Codon matrix
+############
+Function names: codon_matrix |br|
+Command line interface: bk_codon_matrix
+
+Compare pooled RSCU or observed codon counts across CDS FASTA files.
+See the :doc:`worked example </tutorials/codon-comparisons>`.
+
+.. code-block:: text
+
+   biokit codon_matrix --manifest samples.tsv [--metric rscu|count|aa-count|aa-fraction | --long] [-f tsv|json|yaml]
+
+Use a tab-separated manifest with the exact headers ``sample_id``, ``fasta``
+and ``genetic_code`` in any order. Use unique sample IDs and BioKIT's
+built-in numeric translation table IDs. Every input must have the same
+codon assignments. Split incompatible codes into separate manifests.
+BioKIT uses the fixed assignments in its bundled tables, including the
+stop convention for context-dependent codes. Supply plain or gzip-compressed
+(``.gz``) FASTA paths relative to the manifest or as absolute paths. IDs
+are the first words of FASTA headers and must be unique within each file.
+Comparative commands remove sequence whitespace, convert T to U and
+accept lowercase input. Use printable identifiers. A missing result
+uses the literal ``NA`` in TSV. Select JSON or YAML if identifiers such as
+``NA`` or ``001`` could be misinterpreted by the next program.
+
+The default matrix has one row per sample (sorted by ID) and one column
+per RNA codon (alphabetical order). ``--metric count`` switches to raw counts.
+``--long`` returns one row per sample and codon with the encoded amino acid,
+observed count, family total and RSCU. RSCU equals count times family size
+divided by family total. An unobserved family gives ``NA`` in TSV or
+``null`` in JSON and YAML. The older single-file commands retain their
+historical zero for that case.
+
+To compare amino acid composition, use ``--metric aa-count`` or
+``--metric aa-fraction``. Columns such as ``aa_K`` use one-letter codes.
+Fractions divide by all recognized sense codons in the sample and are
+undefined without sense codons. These modes use fixed assignments at
+every position. They exclude stops and do not recode alternative starts.
+
+Records with incomplete triplets or empty sequences are excluded from
+counts. Other records contribute all recognized codons, including stops
+as the ``*`` family. BioKIT reports exclusions on standard error.
+Sample labels and genetic codes are strings in structured output.
+
+Codon profile
+#############
+Function names: codon_profile |br|
+Command line interface: bk_codon_profile
+
+Report one row per sample and gene, ordered by their identifiers.
+Use the same manifest as ``codon_matrix``. See the
+:doc:`comparison tutorial </tutorials/codon-comparisons>`.
+
+.. code-block:: text
+
+   biokit codon_profile --manifest samples.tsv [--groups groups.tsv]
+     [--reference reference.fa] [--summary] [-f tsv|json|yaml]
+
+Each sample supplies a pooled reference by default. To use one pool for
+all samples, pass a CDS FASTA file as ``--reference`` (``-r``). It must use
+the manifest's genetic code. Reference labels identify the sample ID
+or external filename. Keep filenames distinct when combining runs.
+A groups file is a TSV with columns ``sample_id``, ``gene_id`` and ``group``.
+Use unique keys from the manifest and FASTA files. Omit a row to leave a
+gene unassigned. BioKIT reports its group as missing and reserves the
+label ``NA`` for this case.
+
+- ``length_nt`` counts input characters. ``gc1``, ``gc2`` and ``gc3_all``
+  use all characters in the corresponding positions, including ambiguous
+  symbols and stops, as in ``gc1``, ``gc2`` and ``gc3``.
+- ``recognized_codons`` counts triplets found in the table, including stops.
+  ``unknown_triplets`` counts other triplets. ``internal_stops`` excludes the
+  final triplet, which has its own ``terminal_stop`` indicator (1 or 0).
+  An empty or incomplete record retains its position statistics where
+  defined but contributes no codons.
+- ``gc3_sense`` uses the ``sense_codons`` recognized as non-stop.
+  ``gc3s`` uses the subset ``synonymous_codons`` whose amino acids have
+  multiple codons. ``enc`` uses the same estimator as ``biokit enc``.
+- ``mean_grscu`` averages reference RSCU values across ``scored_codons``.
+  An absent family has no defined score. Individual absent codons in
+  observed families contribute zero. As in legacy gRSCU, recognized
+  stops and single-codon families contribute if the reference covers them.
+  ``codon_usage --per-gene`` instead computes separate codon frequencies
+  within each gene.
+- ``flags`` identifies incomplete frames, missing reference families,
+  unknown triplets, internal stops and insufficient data. Zero
+  denominators give ``NA`` in TSV and ``null`` in JSON and YAML.
+
+Use ``--summary`` for one row per sample, group and metric. Each gene has
+equal weight. ``n_genes`` counts all rows and ``n_valid`` counts available
+values. Quartiles interpolate linearly at fractional indices of the
+sorted reported values, with minimum and maximum at probabilities 0
+and 1. A singleton supplies all three quartiles. Unassigned records
+form a separate group. No grouping pools genes across samples.
+
+Codon contrast
+##############
+Function names: codon_contrast |br|
+Command line interface: bk_codon_contrast
+
+Compare two gene sets separately within each sample. Use the manifest
+from ``codon_matrix`` and group assignments from ``codon_profile``.
+
+.. code-block:: text
+
+   biokit codon_contrast --manifest samples.tsv --groups groups.tsv
+     --left L --right R [--min-family N] [-f tsv|json|yaml]
+
+For each multi-codon sense family, pool counts on each side. Divide each
+codon's count by the corresponding family total. The effect is the left
+fraction minus the right fraction, bounded by −1 and 1. Counts weight
+longer genes more heavily. ``genes_left`` and ``genes_right`` include
+all assigned members, even those with no usable counts. Check the numbers
+of genes with the family on each side. ``other_genes`` counts records
+outside the comparison, including unassigned genes.
+
+Both labels must occur somewhere in the assignments. An absent group
+within a sample gives ``missing_group``. Fewer than ``--min-family``
+observations of the amino acid on either side (default 1) gives
+``insufficient_family``. Both cases leave the effect undefined. A
+fraction with a positive denominator is still shown. Genes and codons
+within a sample are not independent sample replicates. This command
+makes no significance tests.
+
+Codon usage distance
+####################
+Function names: codon_usage_distance |br|
+Command line interface: bk_codon_usage_distance
+
+Compare all unordered pairs of samples in a ``codon_matrix`` manifest.
+
+.. code-block:: text
+
+   biokit codon_usage_distance --manifest samples.tsv
+     [--min-family N] [--weight equal|coverage] [-f tsv|json|yaml]
+
+Within each sense family with at least two codons, compute codon
+fractions separately in each sample. Require at least ``--min-family``
+counts of the amino acid in each (default 1). For fractions P and Q
+let M = (P + Q) / 2. The Jensen–Shannon divergence in bits is the mean
+of the two relative entropies to M, summing P log2(P / M) or Q log2(Q / M)
+over positive terms only. BioKIT reports the square root of the weighted
+mean divergence over retained families. Zero denotes identical fractions
+on this support and one denotes disjoint use in every retained family.
+See `Lin (1991) <https://doi.org/10.1109/18.61115>`_ for the divergence.
+
+With complete coverage, equal weights and no smoothing, this distance
+is proportional to synonymous codon usage frequency similarity
+(`Diament et al., 2014 <https://doi.org/10.1038/ncomms6876>`_).
+For the `codon-bias implementation <https://codon-bias.readthedocs.io/en/latest/codonbias.html>`_
+with stops excluded and pseudocount zero, the conversion is
+``synCUFS / sqrt(2 × ln(2) × K)``, where K is the number of multi-codon
+sense families. This converts natural-log sums into a mean in bits.
+Check the support before applying this conversion.
+
+The default weights families equally. ``--weight coverage`` uses the
+harmonic mean 2nm / (n + m) of the two family counts. It emphasizes
+frequently observed families. ``synonymous_a`` and ``synonymous_b``
+count all multi-codon sense observations. ``used_a`` and ``used_b``
+count the subset in retained families. Compare ``families_used`` with
+``families_possible``. No shared support yields ``no_shared_support``
+and an undefined distance. Rare families can inflate the distance by
+sampling noise. Pair-specific support or weights can break the triangle
+inequality. Avoid interpreting these values as evolutionary branch lengths.
+
+Ortholog codon usage
+####################
+Function names: ortholog_codon_usage |br|
+Command line interface: bk_ortholog_codon_usage
+
+Use user-supplied orthogroups to compare codon fractions. BioKIT does
+not infer homology, align sequences or test conservation.
+
+.. code-block:: text
+
+   biokit ortholog_codon_usage --manifest samples.tsv --orthogroups assignments.tsv
+     [--paralogs exclude|pool] [--min-family N] [--weight equal|coverage] [-f tsv|json|yaml]
+
+The assignments TSV has the columns ``sample_id``, ``gene_id`` and
+``orthogroup`` with a unique sample and gene key. Unassigned genes
+are ignored. Every listed group has one row per unordered sample pair.
+A gene ID is shown only for a single member. ``copies_a`` and ``copies_b``
+include all assigned genes. ``usable_a`` and ``usable_b`` count those
+with at least one recognized sense codon in a complete frame.
+
+Missing members give ``missing_member``. The default excludes multicopy
+pairs (``multiple_copies``). ``--paralogs pool`` combines their observed
+counts, changing the unit to a set of copies. If a represented side has
+no usable genes, the status is ``no_usable_member``. Other pairs use the
+``codon_usage_distance`` formula and coverage fields. All comparisons
+require identical codon assignments across the manifest. Analyze other
+codes separately. Audit input records with ``codon_profile``.
+
+All three commands use the same frame and ambiguity rules as ``codon_matrix``.
+They return ``NA`` for undefined values in TSV and ``null`` in JSON and YAML.
+Pairs sharing taxa or genes are dependent. Consider ancestry, sequence
+length and background usage before interpreting similarities.
+
+Codon entropy
+#############
+Function names: codon_entropy |br|
+Command line interface: bk_codon_entropy
+
+Report the distribution of synonymous counts within each sense family.
+
+.. code-block:: text
+
+   biokit codon_entropy --manifest samples.tsv [--min-family N] [-f tsv|json|yaml]
+
+The input and counting conventions match ``codon_matrix``. For each amino
+acid, ``family_size`` is the number of synonyms k and ``observed_codons``
+counts distinct synonyms in the sample. ``family_total`` counts all their
+occurrences. ``fourfold_sites`` counts occurrences for which all four
+third bases encode the same amino acid. For example, only the CUN part of
+the six-codon leucine family qualifies under code 1.
+
+Shannon entropy is the sum of p log2(1/p) over positive fractions p
+within a family. Divide by log2(k) for normalized entropy. A single
+observed codon type gives zero and equal use of all k types gives one.
+Absent families, single-codon families and counts below ``--min-family``
+(default 1) have no diversity estimate. The ``status`` field distinguishes
+these cases. Sparse families tend to underestimate diversity.
+
+Codon report
+############
+Function names: codon_report |br|
+Command line interface: bk_codon_report
+
+Audit the contents of a ``codon_matrix`` manifest without changing any
+records. The sample report includes BioKIT's version and the SHA-256
+digest of the file bytes, including compression where applicable.
+
+.. code-block:: text
+
+   biokit codon_report --manifest samples.tsv [--per-gene] [-f tsv|json|yaml]
+
+``records`` partitions into ``empty``, ``incomplete_frame`` and
+``in_frame``. The remaining counts use nonempty, in-frame records.
+The ``with_`` columns count records and may overlap. ``with_start``
+uses the allowed start set for the declared
+`NCBI code <https://www.ncbi.nlm.nih.gov/datasets/docs/v2/data-processing/taxonomy-processing/genetic-codes/>`_
+as provided by Biopython. ``with_stop`` counts terminal stops under
+BioKIT's fixed mapping. ``complete_cds`` requires an allowed start, a
+terminal stop, sense sequence, no internal stops and no unknown triplets.
+Codes 27, 28 and 31 have context-dependent stops. Code 50 has no NCBI
+start set here. Their start and completeness checks are undefined.
+
+Counts and pooled GC fractions include recognized codons from all
+in-frame records, including those that fail the complete-CDS check.
+GC fractions use recognized sense third positions, third positions of
+multi-codon sense families, or fourfold third sites, respectively.
+Ambiguous triplets are excluded from these denominators.
+
+Use ``--per-gene`` for the first and last triplets (RNA alphabet),
+boundary indicators and flags in sample and gene order. Missing starts
+or stops can be expected for fragments or trimmed alignments. A flag is
+a reason to inspect the annotation. These checks cannot establish the
+correct frame, genetic code, transcript boundaries or biological function.
+
+Codon correspondence analysis
+#############################
+Function names: codon_correspondence |br|
+Command line interface: bk_codon_correspondence
+
+Ordinate pooled sense codon counts from at least two samples in a
+``codon_matrix`` manifest. Zero-total codon columns are omitted. A sample
+without sense codons is an error. If no positive-inertia axis remains,
+the command reports no variation and exits with status 2.
+
+.. code-block:: text
+
+   biokit codon_correspondence --manifest samples.tsv
+     [--analysis within|ordinary] [--axes N] [-f tsv|json|yaml]
+
+Let P be the sample-by-codon matrix divided by its grand total. The
+row and column sums r and c are the masses. Ordinary correspondence
+analysis uses expected values r(i)c(j), so differences in amino acid
+composition and in synonymous usage can both contribute. The default
+``within`` replaces this expectation with the sample's mass for the amino
+acid times the pooled fraction of that codon within the family. This
+projects out between-amino-acid variation. In both cases divide each
+residual by the square root of r(i)c(j) before singular value decomposition.
+
+Each axis reports its squared singular value and its fraction of the
+total inertia of the selected analysis. ``ordinary_inertia`` gives the
+total before removing the between-family component. The fraction uses
+all positive axes even when ``--axes`` limits the output (default 2).
+For each sample or active codon, ``coordinate`` is the corresponding
+singular vector entry times the singular value divided by the square
+root of its mass. ``contribution`` is mass times squared coordinate
+divided by the eigenvalue. Contributions sum to one separately for
+samples and codons on each axis.
+
+The first largest absolute codon loading fixes the positive direction.
+Axis orientation is conventional, and equal eigenvalues allow rotations
+of their subspace. Larger samples have more mass. Rare codons can be
+influential. Use the contribution columns and inspect the underlying
+counts. These are descriptive axes, with no significance or causal
+interpretation. See `Perrière and Thioulouse (2002)
+<https://pmc.ncbi.nlm.nih.gov/articles/PMC137129/>`_ and the
+`within-group analysis in ade4 and seqinR
+<https://academic.oup.com/bioinformatics/article/21/4/545/203393>`_.
+
+Composition-adjusted effective number of codons
+###############################################
+Function names: enc_prime |br|
+Command line interface: bk_enc_prime
+
+Estimate composition-adjusted ENC (Nc′) per gene or for a whole sample.
+Supply a ``codon_matrix`` manifest and a separate tab-separated table
+with the exact headers ``sample_id``, ``A``, ``C``, ``G`` and ``T``. Provide
+one row per sample. Use positive finite counts or frequencies from a
+justified background, for example a documented set of noncoding regions.
+The command normalizes each row and returns the frequencies it used.
+The choice of background is part of the model. Coding sequence
+composition can itself reflect the bias being measured.
+
+.. code-block:: text
+
+   biokit enc_prime --manifest samples.tsv --backgrounds backgrounds.tsv [--pooled] [-f tsv|json|yaml]
+
+``--pooled`` sums observed counts within samples before scoring. Otherwise
+the output retains each gene even if no estimate is possible. The frame
+and ambiguity rules match ``codon_matrix``. The expected frequency of a
+codon is proportional to the product of its three base frequencies,
+normalized within its sense family. This assumes independent positions
+and the same background at each position. For k synonyms and n observations
+compute Pearson's chi-square X² against those expectations. The adjusted
+homozygosity is (X² + n − k) / [k(n − 1)].
+
+The calculation follows `Novembre (2002)
+<https://doi.org/10.1093/oxfordjournals.molbev.a004201>`_ and the
+`ENCprime implementation
+<https://github.com/NovembreLab/ENCprime/tree/446f3f3f47a09e2ee665e143a0bf7d7b362ae810>`_ with explicit coverage reporting.
+
+- Use multi-codon families with at least six observations. Report
+  ``used_codons``, ``families_used`` and ``families_possible``.
+- Average homozygosity equally within each degeneracy class. Interpolate
+  an unsupported three-codon class from the two- and four-codon means if
+  both are available. Use equal usage (1/k) for other missing classes.
+  Bound each mean below by 1/k. The result sums the number of families
+  per class divided by that mean, plus the single-codon families.
+- Inspect ``imputed_classes``. ``imputed`` indicates that at least one
+  class used an assumption. With no eligible family BioKIT returns
+  ``no_supported_family`` and a missing value instead of a score
+  entirely determined by imputation. Extreme backgrounds can yield
+  adjusted homozygosity above one. The upper bound on the reported
+  score is the number of sense codons. Do not assume a lower bound of 20.
+
+This command differs from the GC3s expected-curve ratio of ``enc --ratio``.
+Even a uniform background can give a different result from ``enc`` because
+the two commands have different rules for sparse observations and bounds.
+The class calculation generalizes to the declared fixed mapping. Use
+particular caution for unusual genetic codes and small samples.
+
 Codon usage table
 #################
 Function names: codon_usage; cu |br|
@@ -606,6 +961,14 @@ Calculate pooled RSCU across the input coding sequences, then look up the
 value for every recognized codon occurrence in each gene. The four output
 columns are FASTA ID, mean, median, and sample standard deviation of those
 values. Use the same input collection when comparing gene scores.
+
+With ``--reference`` (``-r``), supply a separate CDS FASTA pool using the
+same genetic code. This mode takes named files with unique record IDs
+and adds a TSV header, recognized and scored codon counts and a reference
+label. It retains all query records in gene ID order. Missing reference families contribute
+no scores. A gene with no scored triplets has missing statistics. A single
+scored triplet has standard deviation zero under the historical convention.
+The default output without this option is unchanged.
 See :ref:`the yeast example <tutorial-gene-wise-rscu>`.
 
 Custom genetic codes can be used as input and should
@@ -614,7 +977,7 @@ resulting amino acid in the second column.
 
 .. code-block:: text
 
-   biokit gene_wise_relative_synonymous_codon_usage <fasta>
+   biokit gene_wise_relative_synonymous_codon_usage <fasta> [--reference reference.fa]
    [--translation_table <code>] [--format <tsv|json|yaml>]
 
 Options: |br|

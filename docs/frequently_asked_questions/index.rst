@@ -28,6 +28,16 @@ Which file do I need for a tutorial?
 - Use :doc:`coding sequences in FASTA </tutorials/codon-usage>` for codon usage. Each record must start in the correct reading frame.
 - Use :doc:`DNA sequences in FASTA </tutorials/skew>` for nucleotide skew. Each record gets its own result.
 
+How do I compare codon usage across files?
+-------------------------------------------
+
+The :doc:`comparative tutorial </tutorials/codon-comparisons>` starts
+with a manifest pairing sample IDs with CDS FASTA paths and genetic
+codes. Check ``codon_report`` before comparing the ``codon_matrix``
+columns. For per-gene estimates use ``codon_profile``. A group label
+defines a set of genes within a sample. It does not define a new
+reference or an independent biological replicate.
+
 How do I save results for another program?
 ------------------------------------------
 

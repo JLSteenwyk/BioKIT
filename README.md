@@ -117,6 +117,25 @@ To test biokit installation, launch the help message
 biokit -h
 ```
 
+## Compare codon usage
+
+Install BioKIT 1.5.0 or later and run these examples from the repository
+root. The manifest identifies each sample, its FASTA path and its genetic
+code.
+
+```shell
+biokit codon_report --manifest docs/data/codon-samples.tsv
+biokit codon_matrix --manifest docs/data/codon-samples.tsv --long
+biokit codon_profile --manifest docs/data/codon-samples.tsv --groups docs/data/codon-groups.tsv
+biokit ortholog_codon_usage --manifest docs/data/codon-samples.tsv --orthogroups docs/data/codon-orthogroups.tsv
+```
+
+Each comparison reports the observations supporting it. A missing
+family has an undefined RSCU, while an unused codon in an observed
+family has RSCU zero. See the [worked examples](https://jlsteenwyk.com/BioKIT/tutorials/codon-comparisons.html)
+and [migration notes](https://jlsteenwyk.com/BioKIT/change_log/) for the reference,
+coverage and output conventions.
+
 ## Development
 
 See the [contributor guide](CONTRIBUTING.rst) for local quality checks and profiling commands.

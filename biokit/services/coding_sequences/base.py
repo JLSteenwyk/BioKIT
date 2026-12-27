@@ -127,7 +127,7 @@ class CodingSequence(BaseService):
 
         return output_lines
 
-    def read_translation_table(self, translation_table: str | None) -> dict[str, str]:
+    def read_translation_table(self, translation_table: str | None, *, allow_custom: bool = True) -> dict[str, str]:
         """
         return translation table with codons as keys and amino acids as values
         """
@@ -215,6 +215,8 @@ class CodingSequence(BaseService):
             pathing = path.join(here, "../../tables/CUG_ala_code.txt")
         # case handling for a custom translation table
         else:
+            if not allow_custom:
+                raise ValueError(f"unsupported built-in genetic code {translation_table!r}")
             pathing = str(translation_table)
 
         with open(pathing) as code:

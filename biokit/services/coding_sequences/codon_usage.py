@@ -9,6 +9,16 @@ from ...helpers.files import iter_fasta_entries
 FIELD_ORDER = ["codon", "amino_acid", "count", "per_thousand", "fraction", "rscu"]
 
 
+def count_codons(sequence: str, table: dict[str, str]) -> Counter[str]:
+    """Count recognized triplets in an in-frame, uppercase RNA sequence."""
+    counts: Counter[str] = Counter()
+    for position in range(0, len(sequence), 3):
+        codon = sequence[position:position + 3]
+        if codon in table:
+            counts[codon] += 1
+    return counts
+
+
 class CodonUsage(CodingSequence):
     """Codon usage table: counts, frequency per thousand, fraction within
     the encoded amino acid, and RSCU, pooled across all sequences or per gene.
@@ -46,17 +56,11 @@ class CodonUsage(CodingSequence):
         multiple of three. Codons absent from the translation table, such as
         those with ambiguous characters, are skipped."""
         assert self.fasta is not None
-        valid_codons = set(translation_table)
         for seq_id, seq in iter_fasta_entries(self.fasta):
             sequence = seq.upper().replace("T", "U")
             if len(sequence) % 3 != 0:
                 continue
-            counts: Counter[str] = Counter()
-            for position in range(0, len(sequence), 3):
-                codon = sequence[position:position + 3]
-                if codon in valid_codons:
-                    counts[codon] += 1
-            yield seq_id, counts
+            yield seq_id, count_codons(sequence, translation_table)
 
     @staticmethod
     def usage_rows(

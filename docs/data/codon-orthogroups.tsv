@@ -1,0 +1,5 @@
+sample_id	gene_id	orthogroup
+B	g1	OG1
+A	g2	OG2
+A	g1	OG1
+B	g2	OG2

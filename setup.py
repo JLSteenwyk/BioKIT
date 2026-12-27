@@ -1,7 +1,7 @@
 from os import path
 from pathlib import Path
 import re
-from setuptools import setup, find_packages
+from setuptools import setup, find_namespace_packages
 
 here = path.abspath(path.dirname(__file__))
 version_text = Path(here, "biokit", "version.py").read_text(encoding="utf-8")
@@ -40,7 +40,8 @@ setup(
     author="Jacob L. Steenwyk",
     author_email="jlsteenwyk@gmail.com",
     url="https://github.com/jlsteenwyk/biokit",
-    packages=find_packages(),
+    # Include the data-only adapters and translation/recoding table directories.
+    packages=find_namespace_packages(include=["biokit", "biokit.*"]),
     classifiers=CLASSIFIERS,
     entry_points={
         "console_scripts": [
@@ -78,6 +79,15 @@ setup(
             "bk_parity_rule_2_plot = biokit.biokit:parity_rule_2_plot",
             "bk_pr2 = biokit.biokit:parity_rule_2_plot",
             "bk_pr2_plot = biokit.biokit:parity_rule_2_plot",
+            "bk_codon_matrix = biokit.biokit:codon_matrix",
+            "bk_codon_profile = biokit.biokit:codon_profile",
+            "bk_codon_contrast = biokit.biokit:codon_contrast",
+            "bk_codon_usage_distance = biokit.biokit:codon_usage_distance",
+            "bk_ortholog_codon_usage = biokit.biokit:ortholog_codon_usage",
+            "bk_codon_entropy = biokit.biokit:codon_entropy",
+            "bk_codon_report = biokit.biokit:codon_report",
+            "bk_codon_correspondence = biokit.biokit:codon_correspondence",
+            "bk_enc_prime = biokit.biokit:enc_prime",
             "bk_codon_usage = biokit.biokit:codon_usage",
             "bk_cu = biokit.biokit:codon_usage",
             "bk_effective_number_of_codons = biokit.biokit:effective_number_of_codons",
