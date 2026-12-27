@@ -1,0 +1,449 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+
+  <title>Compare codon usage across samples &mdash; BioKIT documentation</title>
+
+
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fe18a077" />
+
+  
+    <link rel="shortcut icon" href="../_static/flavicon.png"/>
+    <link rel="canonical" href="https://jlsteenwyk.com/BioKIT/tutorials/codon-comparisons.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e0a75244"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>if (location.hostname === 'jlsteenwyk.com') {
+  const tag = document.createElement('script');
+  tag.src = 'https://jlsteenwyk.com/assets/js/analytics.js';
+  document.head.appendChild(tag);
+}</script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Command reference" href="../usage/index.html" />
+    <link rel="prev" title="Explore codon bias with ENC and PR2" href="codon-bias.html" />
+ 
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+
+
+
+
+
+
+<meta name="description" content="Compare codon usage across samples, gene groups and orthogroups with BioKIT&#39;s manifest-based commands.">
+<meta property="og:description" content="Compare codon usage across samples, gene groups and orthogroups with BioKIT&#39;s manifest-based commands.">
+
+<meta property="og:title" content="Compare codon usage across samples — BioKIT">
+<meta property="og:site_name" content="BioKIT">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jlsteenwyk.com/BioKIT/tutorials/codon-comparisons.html">
+<meta property="og:image" content="https://jlsteenwyk.com/BioKIT/_static/img/biokit_logo.jpg">
+<meta property="og:image:alt" content="BioKIT logo">
+<meta name="twitter:card" content="summary">
+<link rel="help" type="text/plain" href="../llms.txt" title="Documentation index">
+
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/BioKIT/#software", "@type": "SoftwareSourceCode", "name": "BioKIT"}, "description": "Compare codon usage across samples, gene groups and orthogroups with BioKIT\u0027s manifest-based commands.", "headline": "Compare codon usage across samples", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "BioKIT documentation", "url": "https://jlsteenwyk.com/BioKIT/"}, "url": "https://jlsteenwyk.com/BioKIT/tutorials/codon-comparisons.html"}
+</script>
+
+
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/index.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#reads-assemblies-and-alignments">Reads, assemblies, and alignments</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#coding-sequences">Coding sequences</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="fastq.html">Check and trim single-end FASTQ reads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly.html">Assess a genome assembly</a></li>
+<li class="toctree-l3"><a class="reference internal" href="alignment.html">Summarize an alignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skew.html">Compare nucleotide skew between strands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="codon-usage.html">Measure synonymous codon usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="codon-bias.html">Explore codon bias with ENC and PR2</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Compare codon usage across samples</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#read-the-manifest">Read the manifest</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#compare-like-with-like">Compare like with like</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#distinguish-zero-from-missing">Distinguish zero from missing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#join-genes-to-labels">Join genes to labels</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#compare-against-a-common-reference">Compare against a common reference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#check-support-before-comparing">Check support before comparing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#compare-matching-genes">Compare matching genes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#check-input-quality">Check input quality</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#measure-synonymous-diversity">Measure synonymous diversity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#separate-two-sources-of-variation">Separate two sources of variation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#require-evidence-for-adjusted-enc">Require evidence for adjusted ENC</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Use BioKIT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../frequently_asked_questions/index.html">Frequently asked questions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Compare tools</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="../index.html">BioKIT</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">Compare codon usage across samples</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="compare-codon-usage-across-samples">
+<h1>Compare codon usage across samples<a class="headerlink" href="#compare-codon-usage-across-samples" title="Link to this heading"></a></h1>
+<p>Download <a class="reference download internal" download="" href="../_downloads/8becc100a5a67496ce3e7bc4678d5bdc/codon-samples.tsv"><code class="xref download docutils literal notranslate"><span class="pre">codon-samples.tsv</span></code></a>,
+<a class="reference download internal" download="" href="../_downloads/b06e6679b5e95c7b61b0271f171012ea/codon-a.fa"><code class="xref download docutils literal notranslate"><span class="pre">codon-a.fa</span></code></a> and
+<a class="reference download internal" download="" href="../_downloads/0d2df6e2a5f0e1bba68040aac6635a86/codon-b.fa"><code class="xref download docutils literal notranslate"><span class="pre">codon-b.fa</span></code></a> to the same directory.
+These tiny counting examples each have two records. The labels A and B
+identify files, and the same gene ID can appear in both.</p>
+<section id="read-the-manifest">
+<h2>Read the manifest<a class="headerlink" href="#read-the-manifest" title="Link to this heading"></a></h2>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>codon-samples.tsv
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample_id   fasta        genetic_code
+B           codon-b.fa   1
+A           codon-a.fa   1
+</pre></div>
+</div>
+<p>This tab-separated file declares the standard genetic code for both
+samples. Paths start in the manifest’s directory. The command sorts
+samples by ID, so switching the lines in this file leaves the matrix unchanged.</p>
+</section>
+<section id="compare-like-with-like">
+<h2>Compare like with like<a class="headerlink" href="#compare-like-with-like" title="Link to this heading"></a></h2>
+<p>The full matrix has 64 RNA codon columns after the sample ID and code.
+View just the first four codons.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>codon_matrix<span class="w"> </span>--manifest<span class="w"> </span>codon-samples.tsv<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-f1-6
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample_id  genetic_code  AAA     AAC  AAG     AAU
+A          1             1.3333  2.0  0.6667  0.0
+B          1             1.0     NA   1.0     NA
+</pre></div>
+</div>
+<p>AAA and AAG both encode lysine. Sample A contains two AAA and one AAG.
+Their equal-use expectation is 1.5 each, so AAA has relative synonymous
+codon usage (RSCU) of 2 / 1.5, or 1.3333. Each sample gets its own
+denominator. To compare counts instead, add <code class="docutils literal notranslate"><span class="pre">--metric</span> <span class="pre">count</span></code>.</p>
+</section>
+<section id="distinguish-zero-from-missing">
+<h2>Distinguish zero from missing<a class="headerlink" href="#distinguish-zero-from-missing" title="Link to this heading"></a></h2>
+<p>Inspect the asparagine family. The long table includes a denominator
+for each codon.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>codon_matrix<span class="w"> </span>--manifest<span class="w"> </span>codon-samples.tsv<span class="w"> </span>--long<span class="w"> </span><span class="p">|</span>
+<span class="w">  </span>awk<span class="w"> </span><span class="s1">'NR == 1 || $3 == "AAC" || $3 == "AAU"'</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample_id  genetic_code  codon  amino_acid  count  family_total  rscu
+A          1             AAC    N           1      1             2.0
+A          1             AAU    N           0      1             0.0
+B          1             AAC    N           0      0             NA
+B          1             AAU    N           0      0             NA
+</pre></div>
+</div>
+<p>Sample A contains AAC but no AAU. Its AAU value is zero. B has no
+asparagine codons, so both ratios are undefined. Avoid replacing them
+with zero when comparing samples. When combining historical
+<code class="docutils literal notranslate"><span class="pre">biokit</span> <span class="pre">rscu</span></code> results, join by codon because that command sorts by value.</p>
+</section>
+<section id="join-genes-to-labels">
+<h2>Join genes to labels<a class="headerlink" href="#join-genes-to-labels" title="Link to this heading"></a></h2>
+<p>Download <a class="reference download internal" download="" href="../_downloads/ca57bec4f3ef69015dd59f4f26ba8ffa/codon-groups.tsv"><code class="xref download docutils literal notranslate"><span class="pre">codon-groups.tsv</span></code></a>.
+This file labels the first and second genes in each sample. The rows
+are deliberately out of order. The join uses both IDs.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>codon_profile<span class="w"> </span>--manifest<span class="w"> </span>codon-samples.tsv<span class="w"> </span>--groups<span class="w"> </span>codon-groups.tsv<span class="w"> </span><span class="p">|</span>
+<span class="w">  </span>cut<span class="w"> </span>-f1,2,4,5,19,20,21
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample_id  gene_id  group   reference_id  mean_grscu  enc  flags
+A          g1       first   sample:A      1.1111      NA   insufficient_enc
+A          g2       second  sample:A      2.0         NA   insufficient_enc
+B          g1       first   sample:B      1.0         NA   insufficient_enc
+B          g2       second  sample:B      1.0         NA   insufficient_enc
+</pre></div>
+</div>
+<p>Each gene’s mean is the average of the sample’s RSCU values at its
+recognized codons. Gene g1 in A has mean (1.3333 + 1.3333 + 0.6667) / 3.
+The short examples lack enough observations to estimate the effective
+number of codons (ENC). The genes still appear in the output.</p>
+</section>
+<section id="compare-against-a-common-reference">
+<h2>Compare against a common reference<a class="headerlink" href="#compare-against-a-common-reference" title="Link to this heading"></a></h2>
+<p>Use a separate reference to answer a different question. Here we
+measure the usage in A relative to B. Both samples use the same code.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>grscu<span class="w"> </span>codon-a.fa<span class="w"> </span>--reference<span class="w"> </span>codon-b.fa
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>gene_id  mean_rscu  median_rscu  stddev_rscu  recognized_codons  scored_codons  reference_id
+g1       1.0        1.0          0.0          3                  3              file:codon-b.fa
+g2       1.0        1.0          0.0          2                  1              file:codon-b.fa
+</pre></div>
+</div>
+<p>B has no asparagine codons. Only one of the two triplets in g2 has a
+defined reference value. Check coverage before comparing genes. Passing
+<code class="docutils literal notranslate"><span class="pre">--reference</span> <span class="pre">codon-b.fa</span></code> to <code class="docutils literal notranslate"><span class="pre">codon_profile</span></code> applies the same reference to
+every sample. A group label never changes which pool supplies the scores.</p>
+</section>
+<section id="check-support-before-comparing">
+<h2>Check support before comparing<a class="headerlink" href="#check-support-before-comparing" title="Link to this heading"></a></h2>
+<p>The two samples share lysine and phenylalanine. Asparagine is present
+only in A. These commands compare synonymous fractions within each
+shared family.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>codon_usage_distance<span class="w"> </span>--manifest<span class="w"> </span>codon-samples.tsv<span class="w"> </span><span class="p">|</span>
+<span class="w">  </span>cut<span class="w"> </span>-f1,2,5-9,13
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample_a  sample_b  synonymous_a  synonymous_b  used_a  used_b  families_used  distance
+A         B         5             4             4       4       2              0.40743034
+</pre></div>
+</div>
+<p>Each family has the same weight. Raising the minimum family count to
+two removes phenylalanine. Only lysine supports the new comparison.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>codon_usage_distance<span class="w"> </span>--manifest<span class="w"> </span>codon-samples.tsv<span class="w"> </span>--min-family<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">|</span>
+<span class="w">  </span>cut<span class="w"> </span>-f1,2,7-9,13
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample_a  sample_b  used_a  used_b  families_used  distance
+A         B         3       2       1              0.14394735
+</pre></div>
+</div>
+<p>Within each sample, only the first group contains lysine. The group
+contrast therefore returns a missing effect for AAA.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>codon_contrast<span class="w"> </span>--manifest<span class="w"> </span>codon-samples.tsv<span class="w"> </span>--groups<span class="w"> </span>codon-groups.tsv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--left<span class="w"> </span>first<span class="w"> </span>--right<span class="w"> </span>second<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'NR == 1 || $6 == "AAA"'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-f1,6,14,15,18,20
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample_id  codon  family_left  family_right  difference  status
+A          AAA    3            0             NA          insufficient_family
+B          AAA    2            0             NA          insufficient_family
+</pre></div>
+</div>
+</section>
+<section id="compare-matching-genes">
+<h2>Compare matching genes<a class="headerlink" href="#compare-matching-genes" title="Link to this heading"></a></h2>
+<p>Download <a class="reference download internal" download="" href="../_downloads/551dd0c000b55e49357fc9251f8b9755/codon-orthogroups.tsv"><code class="xref download docutils literal notranslate"><span class="pre">codon-orthogroups.tsv</span></code></a>.
+Use the orthogroup column to link the two records in each example pair.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>ortholog_codon_usage<span class="w"> </span>--manifest<span class="w"> </span>codon-samples.tsv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--orthogroups<span class="w"> </span>codon-orthogroups.tsv<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-f1,6-9,17,21,22
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>orthogroup  gene_a  gene_b  copies_a  copies_b  families_used  distance    status
+OG1         g1      g1      1         1         1              0.14394735  ok
+OG2         g2      g2      1         1         1              0.55792305  ok
+</pre></div>
+</div>
+<p>Only one family supports each distance. With so few triplets a single
+observation has a large effect. Keep the coverage columns when filtering
+or plotting these results.</p>
+</section>
+<section id="check-input-quality">
+<h2>Check input quality<a class="headerlink" href="#check-input-quality" title="Link to this heading"></a></h2>
+<p>The counting examples are short fragments. Both files have two in-frame
+records. Neither contains a complete CDS under the standard code.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>codon_report<span class="w"> </span>--manifest<span class="w"> </span>codon-samples.tsv<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-f1,5,8,13,17,21
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample_id  records  in_frame  complete_cds  sense_codons  gc3s
+A          2        2         0             5             0.4
+B          2        2         0             4             0.5
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--per-gene</span></code> to see which checks failed. To inspect amino acid
+composition, select phenylalanine, lysine and asparagine counts.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>codon_matrix<span class="w"> </span>--manifest<span class="w"> </span>codon-samples.tsv<span class="w"> </span>--metric<span class="w"> </span>aa-count<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-f1,7,11,14
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample_id  aa_F  aa_K  aa_N
+A          1     3     1
+B          2     2     0
+</pre></div>
+</div>
+</section>
+<section id="measure-synonymous-diversity">
+<h2>Measure synonymous diversity<a class="headerlink" href="#measure-synonymous-diversity" title="Link to this heading"></a></h2>
+<p>Lysine has two possible codons. Sample B uses both equally, giving one
+bit of entropy. The two-to-one split in A gives slightly less.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>codon_entropy<span class="w"> </span>--manifest<span class="w"> </span>codon-samples.tsv<span class="w"> </span><span class="p">|</span>
+<span class="w">  </span>awk<span class="w"> </span><span class="s1">'NR == 1 || $3 == "K"'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-f1,3-6,8
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample_id  amino_acid  family_size  family_total  observed_codons  entropy_bits
+A          K           2            3             2                0.91829583
+B          K           2            2             2                1.0
+</pre></div>
+</div>
+<p>Check <code class="docutils literal notranslate"><span class="pre">family_total</span></code> before comparing diversity. A family with a single
+observation always has zero observed entropy, even if usage in a larger
+sample would be diverse.</p>
+</section>
+<section id="separate-two-sources-of-variation">
+<h2>Separate two sources of variation<a class="headerlink" href="#separate-two-sources-of-variation" title="Link to this heading"></a></h2>
+<p>The two files differ in amino acid composition and in codon fractions
+within amino acids. Use correspondence analysis of their counts to
+separate these components. Print the first sample’s axis summary.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>codon_correspondence<span class="w"> </span>--manifest<span class="w"> </span>codon-samples.tsv<span class="w"> </span><span class="p">|</span>
+<span class="w">  </span>awk<span class="w"> </span><span class="s1">'NR == 1 {print $1, $2, $5, $6} NR == 2 {printf "%s %d %.2f %.2f\n", $1, $2, $5, $6}'</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>analysis  axis  total_inertia  ordinary_inertia
+within    1     0.09           0.25
+</pre></div>
+</div>
+<p>Only one axis is possible for two samples. Of the ordinary inertia
+of 0.25, the within-amino-acid component is 0.09. Asparagine contributes
+no within-family variation here because only one asparagine codon
+occurs across the two files. The <code class="docutils literal notranslate"><span class="pre">kind</span></code> field distinguishes the sample
+and codon coordinates in the full output.</p>
+</section>
+<section id="require-evidence-for-adjusted-enc">
+<h2>Require evidence for adjusted ENC<a class="headerlink" href="#require-evidence-for-adjusted-enc" title="Link to this heading"></a></h2>
+<p>Download <a class="reference download internal" download="" href="../_downloads/ab1a965d0b3be07dbc5f4f5a1744fa27/codon-backgrounds.tsv"><code class="xref download docutils literal notranslate"><span class="pre">codon-backgrounds.tsv</span></code></a>.
+The two illustrative background rows specify positive A, C, G and T
+counts for each sample. Real analyses need a biologically justified
+background for each sample.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>enc_prime<span class="w"> </span>--manifest<span class="w"> </span>codon-samples.tsv<span class="w"> </span>--backgrounds<span class="w"> </span>codon-backgrounds.tsv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--pooled<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-f1,9-11,14,15
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample_id  sense_codons  used_codons  families_used  enc_prime  status
+A          5             0            0              NA         no_supported_family
+B          4             0            0              NA         no_supported_family
+</pre></div>
+</div>
+<p>Neither pool contains an amino acid observed at least six times.
+The command still reports both samples. Increasing the number of
+observations can change an estimate as well as its availability.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="codon-bias.html" class="btn btn-neutral float-left" title="Explore codon bias with ENC and PR2" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../usage/index.html" class="btn btn-neutral float-right" title="Command reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022 Jacob L. Steenwyk.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

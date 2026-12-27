@@ -20,7 +20,7 @@
     <link rel="canonical" href="https://jlsteenwyk.com/BioKIT/frequently_asked_questions/" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=a68a9277"></script>
+      <script src="../_static/documentation_options.js?v=e0a75244"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script>if (location.hostname === 'jlsteenwyk.com') {
@@ -92,6 +92,7 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Frequently asked questions</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#how-do-i-troubleshoot-installation">How do I troubleshoot installation?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#which-file-do-i-need-for-a-tutorial">Which file do I need for a tutorial?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-do-i-compare-codon-usage-across-files">How do I compare codon usage across files?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#how-do-i-save-results-for-another-program">How do I save results for another program?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#how-do-i-report-a-problem-or-request-a-feature">How do I report a problem or request a feature?</a></li>
 </ul>
@@ -177,7 +178,7 @@ python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </sp
 biokit<span class="w"> </span>version
 </pre></div>
 </div>
-<p>BioKIT 1.4.3 requires Python 3.12 or newer. If pip cannot find the package
+<p>BioKIT 1.5.0 requires Python 3.12 or newer. If pip cannot find the package
 or the shell cannot find the command, follow <a class="reference internal" href="../getting_started/index.html"><span class="doc">the installation guide</span></a> to install it in an active environment.</p>
 </section>
 <section id="which-file-do-i-need-for-a-tutorial">
@@ -189,6 +190,15 @@ or the shell cannot find the command, follow <a class="reference internal" href=
 <li><p>Use <a class="reference internal" href="../tutorials/codon-usage.html"><span class="doc">coding sequences in FASTA</span></a> for codon usage. Each record must start in the correct reading frame.</p></li>
 <li><p>Use <a class="reference internal" href="../tutorials/skew.html"><span class="doc">DNA sequences in FASTA</span></a> for nucleotide skew. Each record gets its own result.</p></li>
 </ul>
+</section>
+<section id="how-do-i-compare-codon-usage-across-files">
+<h2>How do I compare codon usage across files?<a class="headerlink" href="#how-do-i-compare-codon-usage-across-files" title="Link to this heading"></a></h2>
+<p>The <a class="reference internal" href="../tutorials/codon-comparisons.html"><span class="doc">comparative tutorial</span></a> starts
+with a manifest pairing sample IDs with CDS FASTA paths and genetic
+codes. Check <code class="docutils literal notranslate"><span class="pre">codon_report</span></code> before comparing the <code class="docutils literal notranslate"><span class="pre">codon_matrix</span></code>
+columns. For per-gene estimates use <code class="docutils literal notranslate"><span class="pre">codon_profile</span></code>. A group label
+defines a set of genes within a sample. It does not define a new
+reference or an independent biological replicate.</p>
 </section>
 <section id="how-do-i-save-results-for-another-program">
 <h2>How do I save results for another program?<a class="headerlink" href="#how-do-i-save-results-for-another-program" title="Link to this heading"></a></h2>

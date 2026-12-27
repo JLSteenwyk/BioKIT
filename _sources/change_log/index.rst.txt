@@ -6,11 +6,61 @@ Change log
 
 Major changes to BioKIT are summarized here.
 
-*1.5.0* (unreleased): Seven commands that PhyKIT also provides are deprecated and will be
+1.5.0
+-----
+
+BioKIT 1.5.0 introduces nine comparative commands and extends ``grscu``.
+No additional runtime dependencies are required. The
+:doc:`comparison tutorial </tutorials/codon-comparisons>` contains sample
+files and runnable commands.
+
+- ``codon_matrix`` returns counts, RSCU or amino acid composition for
+  each sample. Its long form includes family totals.
+- ``codon_report`` audits the input. ``codon_profile`` keeps each gene
+  with its reference, QC flags, counts, GC fractions, gRSCU and ENC.
+  ``grscu --reference`` and ``codon_profile --reference`` accept a
+  separate CDS pool.
+- ``codon_contrast`` compares two sets of genes within samples.
+  ``codon_usage_distance`` and ``ortholog_codon_usage`` compare samples
+  or genes in supplied groups, with coverage and copy counts.
+- ``codon_entropy`` summarizes synonymous diversity and degeneracy.
+  ``codon_correspondence`` ordinates sense counts overall or within amino
+  acids. ``enc_prime`` estimates composition-adjusted ENC using a table of
+  background nucleotide frequencies.
+
+Migrating codon workflows
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Existing single-file invocations retain their output conventions. To
+adopt the new commands, prepare a TSV with ``sample_id``, ``fasta`` and
+``genetic_code``. Keep files with differing codon assignments in separate
+manifests. The new commands expect unique sample IDs and unique FASTA IDs
+within each file. All nine have a ``bk_`` executable and support TSV, JSON
+and YAML.
+
+- When replacing loops over ``rscu``, join on sample and codon. The
+  historical command sorts by value. The new matrix sorts by ID and
+  codon. Undefined RSCU now appears as ``NA`` or structured ``null``
+  in the matrix. A zero in an observed family remains zero.
+- Replace positional joins of ``gc3 -v``, ``enc -v`` and ``grscu`` with
+  ``codon_profile``. Compare ``gc3_all`` with the first command,
+  ``gc3_sense`` with the second, and ``gc3s`` with ``enc --ratio``.
+  Check denominators and flags, especially when no observations qualify.
+- Adding ``--reference`` to ``grscu`` opts into a header, additional
+  coverage columns, retained missing records and gene ID ordering.
+  Otherwise its original four-column TSV remains unchanged.
+
+Planned changes for 2.0
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Seven commands that PhyKIT also provides are deprecated and will be
 removed in BioKIT 2.0: ``alignment_length``, ``alignment_recoding``, ``faidx``,
 ``gc_content``, ``parsimony_informative_sites``, ``rename_fasta_entries`` and
 ``variable_sites``. Their results are unchanged, but each now prints a notice to
 standard error. See :ref:`how to switch to PhyKIT <moved-to-phykit>`.
+
+Earlier releases
+----------------
 
 *1.4.3* speeds up eight alignment commands without changing their
 options or output formats. ``alignment_summary``, ``constant_sites``,

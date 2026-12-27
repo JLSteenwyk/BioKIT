@@ -20,7 +20,7 @@
     <link rel="canonical" href="https://jlsteenwyk.com/BioKIT/usage/" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=a68a9277"></script>
+      <script src="../_static/documentation_options.js?v=e0a75244"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script>if (location.hostname === 'jlsteenwyk.com') {
@@ -32,7 +32,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Frequently asked questions" href="../frequently_asked_questions/index.html" />
-    <link rel="prev" title="Explore codon bias with ENC and PR2" href="../tutorials/codon-bias.html" />
+    <link rel="prev" title="Compare codon usage across samples" href="../tutorials/codon-comparisons.html" />
  
 <link rel="sitemap" type="application/xml" href="../sitemap.xml">
 
@@ -112,6 +112,15 @@
 <li class="toctree-l3"><a class="reference internal" href="#gc-content-second-codon-position">GC content second codon position</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#gc-content-third-codon-position">GC content third codon position</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#gc-content-four-fold-degenerate-sites">GC content four-fold degenerate sites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#codon-matrix">Codon matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#codon-profile">Codon profile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#codon-contrast">Codon contrast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#codon-usage-distance">Codon usage distance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ortholog-codon-usage">Ortholog codon usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#codon-entropy">Codon entropy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#codon-report">Codon report</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#codon-correspondence-analysis">Codon correspondence analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#composition-adjusted-effective-number-of-codons">Composition-adjusted effective number of codons</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#codon-usage-table">Codon usage table</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#effective-number-of-codons-enc">Effective number of codons (ENC)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#codon-adaptation-index-cai">Codon adaptation index (CAI)</a></li>
@@ -618,6 +627,316 @@ divisible by three.</p>
 <em>-tt/--translation_table</em>: code for the translation table to be used. Default: 1 (standard code) <br/>
 <em>-v/--verbose</em>: optional argument to print the GC content of each fasta entry</p>
 </section>
+<section id="codon-matrix">
+<h3>Codon matrix<a class="headerlink" href="#codon-matrix" title="Link to this heading"></a></h3>
+<p>Function names: codon_matrix <br/>
+Command line interface: bk_codon_matrix</p>
+<p>Compare pooled RSCU or observed codon counts across CDS FASTA files.
+See the <a class="reference internal" href="../tutorials/codon-comparisons.html"><span class="doc">worked example</span></a>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>biokit codon_matrix --manifest samples.tsv [--metric rscu|count|aa-count|aa-fraction | --long] [-f tsv|json|yaml]
+</pre></div>
+</div>
+<p>Use a tab-separated manifest with the exact headers <code class="docutils literal notranslate"><span class="pre">sample_id</span></code>, <code class="docutils literal notranslate"><span class="pre">fasta</span></code>
+and <code class="docutils literal notranslate"><span class="pre">genetic_code</span></code> in any order. Use unique sample IDs and BioKIT’s
+built-in numeric translation table IDs. Every input must have the same
+codon assignments. Split incompatible codes into separate manifests.
+BioKIT uses the fixed assignments in its bundled tables, including the
+stop convention for context-dependent codes. Supply plain or gzip-compressed
+(<code class="docutils literal notranslate"><span class="pre">.gz</span></code>) FASTA paths relative to the manifest or as absolute paths. IDs
+are the first words of FASTA headers and must be unique within each file.
+Comparative commands remove sequence whitespace, convert T to U and
+accept lowercase input. Use printable identifiers. A missing result
+uses the literal <code class="docutils literal notranslate"><span class="pre">NA</span></code> in TSV. Select JSON or YAML if identifiers such as
+<code class="docutils literal notranslate"><span class="pre">NA</span></code> or <code class="docutils literal notranslate"><span class="pre">001</span></code> could be misinterpreted by the next program.</p>
+<p>The default matrix has one row per sample (sorted by ID) and one column
+per RNA codon (alphabetical order). <code class="docutils literal notranslate"><span class="pre">--metric</span> <span class="pre">count</span></code> switches to raw counts.
+<code class="docutils literal notranslate"><span class="pre">--long</span></code> returns one row per sample and codon with the encoded amino acid,
+observed count, family total and RSCU. RSCU equals count times family size
+divided by family total. An unobserved family gives <code class="docutils literal notranslate"><span class="pre">NA</span></code> in TSV or
+<code class="docutils literal notranslate"><span class="pre">null</span></code> in JSON and YAML. The older single-file commands retain their
+historical zero for that case.</p>
+<p>To compare amino acid composition, use <code class="docutils literal notranslate"><span class="pre">--metric</span> <span class="pre">aa-count</span></code> or
+<code class="docutils literal notranslate"><span class="pre">--metric</span> <span class="pre">aa-fraction</span></code>. Columns such as <code class="docutils literal notranslate"><span class="pre">aa_K</span></code> use one-letter codes.
+Fractions divide by all recognized sense codons in the sample and are
+undefined without sense codons. These modes use fixed assignments at
+every position. They exclude stops and do not recode alternative starts.</p>
+<p>Records with incomplete triplets or empty sequences are excluded from
+counts. Other records contribute all recognized codons, including stops
+as the <code class="docutils literal notranslate"><span class="pre">*</span></code> family. BioKIT reports exclusions on standard error.
+Sample labels and genetic codes are strings in structured output.</p>
+</section>
+<section id="codon-profile">
+<h3>Codon profile<a class="headerlink" href="#codon-profile" title="Link to this heading"></a></h3>
+<p>Function names: codon_profile <br/>
+Command line interface: bk_codon_profile</p>
+<p>Report one row per sample and gene, ordered by their identifiers.
+Use the same manifest as <code class="docutils literal notranslate"><span class="pre">codon_matrix</span></code>. See the
+<a class="reference internal" href="../tutorials/codon-comparisons.html"><span class="doc">comparison tutorial</span></a>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>biokit codon_profile --manifest samples.tsv [--groups groups.tsv]
+  [--reference reference.fa] [--summary] [-f tsv|json|yaml]
+</pre></div>
+</div>
+<p>Each sample supplies a pooled reference by default. To use one pool for
+all samples, pass a CDS FASTA file as <code class="docutils literal notranslate"><span class="pre">--reference</span></code> (<code class="docutils literal notranslate"><span class="pre">-r</span></code>). It must use
+the manifest’s genetic code. Reference labels identify the sample ID
+or external filename. Keep filenames distinct when combining runs.
+A groups file is a TSV with columns <code class="docutils literal notranslate"><span class="pre">sample_id</span></code>, <code class="docutils literal notranslate"><span class="pre">gene_id</span></code> and <code class="docutils literal notranslate"><span class="pre">group</span></code>.
+Use unique keys from the manifest and FASTA files. Omit a row to leave a
+gene unassigned. BioKIT reports its group as missing and reserves the
+label <code class="docutils literal notranslate"><span class="pre">NA</span></code> for this case.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">length_nt</span></code> counts input characters. <code class="docutils literal notranslate"><span class="pre">gc1</span></code>, <code class="docutils literal notranslate"><span class="pre">gc2</span></code> and <code class="docutils literal notranslate"><span class="pre">gc3_all</span></code>
+use all characters in the corresponding positions, including ambiguous
+symbols and stops, as in <code class="docutils literal notranslate"><span class="pre">gc1</span></code>, <code class="docutils literal notranslate"><span class="pre">gc2</span></code> and <code class="docutils literal notranslate"><span class="pre">gc3</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">recognized_codons</span></code> counts triplets found in the table, including stops.
+<code class="docutils literal notranslate"><span class="pre">unknown_triplets</span></code> counts other triplets. <code class="docutils literal notranslate"><span class="pre">internal_stops</span></code> excludes the
+final triplet, which has its own <code class="docutils literal notranslate"><span class="pre">terminal_stop</span></code> indicator (1 or 0).
+An empty or incomplete record retains its position statistics where
+defined but contributes no codons.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gc3_sense</span></code> uses the <code class="docutils literal notranslate"><span class="pre">sense_codons</span></code> recognized as non-stop.
+<code class="docutils literal notranslate"><span class="pre">gc3s</span></code> uses the subset <code class="docutils literal notranslate"><span class="pre">synonymous_codons</span></code> whose amino acids have
+multiple codons. <code class="docutils literal notranslate"><span class="pre">enc</span></code> uses the same estimator as <code class="docutils literal notranslate"><span class="pre">biokit</span> <span class="pre">enc</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mean_grscu</span></code> averages reference RSCU values across <code class="docutils literal notranslate"><span class="pre">scored_codons</span></code>.
+An absent family has no defined score. Individual absent codons in
+observed families contribute zero. As in legacy gRSCU, recognized
+stops and single-codon families contribute if the reference covers them.
+<code class="docutils literal notranslate"><span class="pre">codon_usage</span> <span class="pre">--per-gene</span></code> instead computes separate codon frequencies
+within each gene.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">flags</span></code> identifies incomplete frames, missing reference families,
+unknown triplets, internal stops and insufficient data. Zero
+denominators give <code class="docutils literal notranslate"><span class="pre">NA</span></code> in TSV and <code class="docutils literal notranslate"><span class="pre">null</span></code> in JSON and YAML.</p></li>
+</ul>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--summary</span></code> for one row per sample, group and metric. Each gene has
+equal weight. <code class="docutils literal notranslate"><span class="pre">n_genes</span></code> counts all rows and <code class="docutils literal notranslate"><span class="pre">n_valid</span></code> counts available
+values. Quartiles interpolate linearly at fractional indices of the
+sorted reported values, with minimum and maximum at probabilities 0
+and 1. A singleton supplies all three quartiles. Unassigned records
+form a separate group. No grouping pools genes across samples.</p>
+</section>
+<section id="codon-contrast">
+<h3>Codon contrast<a class="headerlink" href="#codon-contrast" title="Link to this heading"></a></h3>
+<p>Function names: codon_contrast <br/>
+Command line interface: bk_codon_contrast</p>
+<p>Compare two gene sets separately within each sample. Use the manifest
+from <code class="docutils literal notranslate"><span class="pre">codon_matrix</span></code> and group assignments from <code class="docutils literal notranslate"><span class="pre">codon_profile</span></code>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>biokit codon_contrast --manifest samples.tsv --groups groups.tsv
+  --left L --right R [--min-family N] [-f tsv|json|yaml]
+</pre></div>
+</div>
+<p>For each multi-codon sense family, pool counts on each side. Divide each
+codon’s count by the corresponding family total. The effect is the left
+fraction minus the right fraction, bounded by −1 and 1. Counts weight
+longer genes more heavily. <code class="docutils literal notranslate"><span class="pre">genes_left</span></code> and <code class="docutils literal notranslate"><span class="pre">genes_right</span></code> include
+all assigned members, even those with no usable counts. Check the numbers
+of genes with the family on each side. <code class="docutils literal notranslate"><span class="pre">other_genes</span></code> counts records
+outside the comparison, including unassigned genes.</p>
+<p>Both labels must occur somewhere in the assignments. An absent group
+within a sample gives <code class="docutils literal notranslate"><span class="pre">missing_group</span></code>. Fewer than <code class="docutils literal notranslate"><span class="pre">--min-family</span></code>
+observations of the amino acid on either side (default 1) gives
+<code class="docutils literal notranslate"><span class="pre">insufficient_family</span></code>. Both cases leave the effect undefined. A
+fraction with a positive denominator is still shown. Genes and codons
+within a sample are not independent sample replicates. This command
+makes no significance tests.</p>
+</section>
+<section id="codon-usage-distance">
+<h3>Codon usage distance<a class="headerlink" href="#codon-usage-distance" title="Link to this heading"></a></h3>
+<p>Function names: codon_usage_distance <br/>
+Command line interface: bk_codon_usage_distance</p>
+<p>Compare all unordered pairs of samples in a <code class="docutils literal notranslate"><span class="pre">codon_matrix</span></code> manifest.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>biokit codon_usage_distance --manifest samples.tsv
+  [--min-family N] [--weight equal|coverage] [-f tsv|json|yaml]
+</pre></div>
+</div>
+<p>Within each sense family with at least two codons, compute codon
+fractions separately in each sample. Require at least <code class="docutils literal notranslate"><span class="pre">--min-family</span></code>
+counts of the amino acid in each (default 1). For fractions P and Q
+let M = (P + Q) / 2. The Jensen–Shannon divergence in bits is the mean
+of the two relative entropies to M, summing P log2(P / M) or Q log2(Q / M)
+over positive terms only. BioKIT reports the square root of the weighted
+mean divergence over retained families. Zero denotes identical fractions
+on this support and one denotes disjoint use in every retained family.
+See <a class="reference external" href="https://doi.org/10.1109/18.61115">Lin (1991)</a> for the divergence.</p>
+<p>With complete coverage, equal weights and no smoothing, this distance
+is proportional to synonymous codon usage frequency similarity
+(<a class="reference external" href="https://doi.org/10.1038/ncomms6876">Diament et al., 2014</a>).
+For the <a class="reference external" href="https://codon-bias.readthedocs.io/en/latest/codonbias.html">codon-bias implementation</a>
+with stops excluded and pseudocount zero, the conversion is
+<code class="docutils literal notranslate"><span class="pre">synCUFS</span> <span class="pre">/</span> <span class="pre">sqrt(2</span> <span class="pre">×</span> <span class="pre">ln(2)</span> <span class="pre">×</span> <span class="pre">K)</span></code>, where K is the number of multi-codon
+sense families. This converts natural-log sums into a mean in bits.
+Check the support before applying this conversion.</p>
+<p>The default weights families equally. <code class="docutils literal notranslate"><span class="pre">--weight</span> <span class="pre">coverage</span></code> uses the
+harmonic mean 2nm / (n + m) of the two family counts. It emphasizes
+frequently observed families. <code class="docutils literal notranslate"><span class="pre">synonymous_a</span></code> and <code class="docutils literal notranslate"><span class="pre">synonymous_b</span></code>
+count all multi-codon sense observations. <code class="docutils literal notranslate"><span class="pre">used_a</span></code> and <code class="docutils literal notranslate"><span class="pre">used_b</span></code>
+count the subset in retained families. Compare <code class="docutils literal notranslate"><span class="pre">families_used</span></code> with
+<code class="docutils literal notranslate"><span class="pre">families_possible</span></code>. No shared support yields <code class="docutils literal notranslate"><span class="pre">no_shared_support</span></code>
+and an undefined distance. Rare families can inflate the distance by
+sampling noise. Pair-specific support or weights can break the triangle
+inequality. Avoid interpreting these values as evolutionary branch lengths.</p>
+</section>
+<section id="ortholog-codon-usage">
+<h3>Ortholog codon usage<a class="headerlink" href="#ortholog-codon-usage" title="Link to this heading"></a></h3>
+<p>Function names: ortholog_codon_usage <br/>
+Command line interface: bk_ortholog_codon_usage</p>
+<p>Use user-supplied orthogroups to compare codon fractions. BioKIT does
+not infer homology, align sequences or test conservation.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>biokit ortholog_codon_usage --manifest samples.tsv --orthogroups assignments.tsv
+  [--paralogs exclude|pool] [--min-family N] [--weight equal|coverage] [-f tsv|json|yaml]
+</pre></div>
+</div>
+<p>The assignments TSV has the columns <code class="docutils literal notranslate"><span class="pre">sample_id</span></code>, <code class="docutils literal notranslate"><span class="pre">gene_id</span></code> and
+<code class="docutils literal notranslate"><span class="pre">orthogroup</span></code> with a unique sample and gene key. Unassigned genes
+are ignored. Every listed group has one row per unordered sample pair.
+A gene ID is shown only for a single member. <code class="docutils literal notranslate"><span class="pre">copies_a</span></code> and <code class="docutils literal notranslate"><span class="pre">copies_b</span></code>
+include all assigned genes. <code class="docutils literal notranslate"><span class="pre">usable_a</span></code> and <code class="docutils literal notranslate"><span class="pre">usable_b</span></code> count those
+with at least one recognized sense codon in a complete frame.</p>
+<p>Missing members give <code class="docutils literal notranslate"><span class="pre">missing_member</span></code>. The default excludes multicopy
+pairs (<code class="docutils literal notranslate"><span class="pre">multiple_copies</span></code>). <code class="docutils literal notranslate"><span class="pre">--paralogs</span> <span class="pre">pool</span></code> combines their observed
+counts, changing the unit to a set of copies. If a represented side has
+no usable genes, the status is <code class="docutils literal notranslate"><span class="pre">no_usable_member</span></code>. Other pairs use the
+<code class="docutils literal notranslate"><span class="pre">codon_usage_distance</span></code> formula and coverage fields. All comparisons
+require identical codon assignments across the manifest. Analyze other
+codes separately. Audit input records with <code class="docutils literal notranslate"><span class="pre">codon_profile</span></code>.</p>
+<p>All three commands use the same frame and ambiguity rules as <code class="docutils literal notranslate"><span class="pre">codon_matrix</span></code>.
+They return <code class="docutils literal notranslate"><span class="pre">NA</span></code> for undefined values in TSV and <code class="docutils literal notranslate"><span class="pre">null</span></code> in JSON and YAML.
+Pairs sharing taxa or genes are dependent. Consider ancestry, sequence
+length and background usage before interpreting similarities.</p>
+</section>
+<section id="codon-entropy">
+<h3>Codon entropy<a class="headerlink" href="#codon-entropy" title="Link to this heading"></a></h3>
+<p>Function names: codon_entropy <br/>
+Command line interface: bk_codon_entropy</p>
+<p>Report the distribution of synonymous counts within each sense family.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>biokit codon_entropy --manifest samples.tsv [--min-family N] [-f tsv|json|yaml]
+</pre></div>
+</div>
+<p>The input and counting conventions match <code class="docutils literal notranslate"><span class="pre">codon_matrix</span></code>. For each amino
+acid, <code class="docutils literal notranslate"><span class="pre">family_size</span></code> is the number of synonyms k and <code class="docutils literal notranslate"><span class="pre">observed_codons</span></code>
+counts distinct synonyms in the sample. <code class="docutils literal notranslate"><span class="pre">family_total</span></code> counts all their
+occurrences. <code class="docutils literal notranslate"><span class="pre">fourfold_sites</span></code> counts occurrences for which all four
+third bases encode the same amino acid. For example, only the CUN part of
+the six-codon leucine family qualifies under code 1.</p>
+<p>Shannon entropy is the sum of p log2(1/p) over positive fractions p
+within a family. Divide by log2(k) for normalized entropy. A single
+observed codon type gives zero and equal use of all k types gives one.
+Absent families, single-codon families and counts below <code class="docutils literal notranslate"><span class="pre">--min-family</span></code>
+(default 1) have no diversity estimate. The <code class="docutils literal notranslate"><span class="pre">status</span></code> field distinguishes
+these cases. Sparse families tend to underestimate diversity.</p>
+</section>
+<section id="codon-report">
+<h3>Codon report<a class="headerlink" href="#codon-report" title="Link to this heading"></a></h3>
+<p>Function names: codon_report <br/>
+Command line interface: bk_codon_report</p>
+<p>Audit the contents of a <code class="docutils literal notranslate"><span class="pre">codon_matrix</span></code> manifest without changing any
+records. The sample report includes BioKIT’s version and the SHA-256
+digest of the file bytes, including compression where applicable.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>biokit codon_report --manifest samples.tsv [--per-gene] [-f tsv|json|yaml]
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">records</span></code> partitions into <code class="docutils literal notranslate"><span class="pre">empty</span></code>, <code class="docutils literal notranslate"><span class="pre">incomplete_frame</span></code> and
+<code class="docutils literal notranslate"><span class="pre">in_frame</span></code>. The remaining counts use nonempty, in-frame records.
+The <code class="docutils literal notranslate"><span class="pre">with_</span></code> columns count records and may overlap. <code class="docutils literal notranslate"><span class="pre">with_start</span></code>
+uses the allowed start set for the declared
+<a class="reference external" href="https://www.ncbi.nlm.nih.gov/datasets/docs/v2/data-processing/taxonomy-processing/genetic-codes/">NCBI code</a>
+as provided by Biopython. <code class="docutils literal notranslate"><span class="pre">with_stop</span></code> counts terminal stops under
+BioKIT’s fixed mapping. <code class="docutils literal notranslate"><span class="pre">complete_cds</span></code> requires an allowed start, a
+terminal stop, sense sequence, no internal stops and no unknown triplets.
+Codes 27, 28 and 31 have context-dependent stops. Code 50 has no NCBI
+start set here. Their start and completeness checks are undefined.</p>
+<p>Counts and pooled GC fractions include recognized codons from all
+in-frame records, including those that fail the complete-CDS check.
+GC fractions use recognized sense third positions, third positions of
+multi-codon sense families, or fourfold third sites, respectively.
+Ambiguous triplets are excluded from these denominators.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--per-gene</span></code> for the first and last triplets (RNA alphabet),
+boundary indicators and flags in sample and gene order. Missing starts
+or stops can be expected for fragments or trimmed alignments. A flag is
+a reason to inspect the annotation. These checks cannot establish the
+correct frame, genetic code, transcript boundaries or biological function.</p>
+</section>
+<section id="codon-correspondence-analysis">
+<h3>Codon correspondence analysis<a class="headerlink" href="#codon-correspondence-analysis" title="Link to this heading"></a></h3>
+<p>Function names: codon_correspondence <br/>
+Command line interface: bk_codon_correspondence</p>
+<p>Ordinate pooled sense codon counts from at least two samples in a
+<code class="docutils literal notranslate"><span class="pre">codon_matrix</span></code> manifest. Zero-total codon columns are omitted. A sample
+without sense codons is an error. If no positive-inertia axis remains,
+the command reports no variation and exits with status 2.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>biokit codon_correspondence --manifest samples.tsv
+  [--analysis within|ordinary] [--axes N] [-f tsv|json|yaml]
+</pre></div>
+</div>
+<p>Let P be the sample-by-codon matrix divided by its grand total. The
+row and column sums r and c are the masses. Ordinary correspondence
+analysis uses expected values r(i)c(j), so differences in amino acid
+composition and in synonymous usage can both contribute. The default
+<code class="docutils literal notranslate"><span class="pre">within</span></code> replaces this expectation with the sample’s mass for the amino
+acid times the pooled fraction of that codon within the family. This
+projects out between-amino-acid variation. In both cases divide each
+residual by the square root of r(i)c(j) before singular value decomposition.</p>
+<p>Each axis reports its squared singular value and its fraction of the
+total inertia of the selected analysis. <code class="docutils literal notranslate"><span class="pre">ordinary_inertia</span></code> gives the
+total before removing the between-family component. The fraction uses
+all positive axes even when <code class="docutils literal notranslate"><span class="pre">--axes</span></code> limits the output (default 2).
+For each sample or active codon, <code class="docutils literal notranslate"><span class="pre">coordinate</span></code> is the corresponding
+singular vector entry times the singular value divided by the square
+root of its mass. <code class="docutils literal notranslate"><span class="pre">contribution</span></code> is mass times squared coordinate
+divided by the eigenvalue. Contributions sum to one separately for
+samples and codons on each axis.</p>
+<p>The first largest absolute codon loading fixes the positive direction.
+Axis orientation is conventional, and equal eigenvalues allow rotations
+of their subspace. Larger samples have more mass. Rare codons can be
+influential. Use the contribution columns and inspect the underlying
+counts. These are descriptive axes, with no significance or causal
+interpretation. See <a class="reference external" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC137129/">Perrière and Thioulouse (2002)</a> and the
+<a class="reference external" href="https://academic.oup.com/bioinformatics/article/21/4/545/203393">within-group analysis in ade4 and seqinR</a>.</p>
+</section>
+<section id="composition-adjusted-effective-number-of-codons">
+<h3>Composition-adjusted effective number of codons<a class="headerlink" href="#composition-adjusted-effective-number-of-codons" title="Link to this heading"></a></h3>
+<p>Function names: enc_prime <br/>
+Command line interface: bk_enc_prime</p>
+<p>Estimate composition-adjusted ENC (Nc′) per gene or for a whole sample.
+Supply a <code class="docutils literal notranslate"><span class="pre">codon_matrix</span></code> manifest and a separate tab-separated table
+with the exact headers <code class="docutils literal notranslate"><span class="pre">sample_id</span></code>, <code class="docutils literal notranslate"><span class="pre">A</span></code>, <code class="docutils literal notranslate"><span class="pre">C</span></code>, <code class="docutils literal notranslate"><span class="pre">G</span></code> and <code class="docutils literal notranslate"><span class="pre">T</span></code>. Provide
+one row per sample. Use positive finite counts or frequencies from a
+justified background, for example a documented set of noncoding regions.
+The command normalizes each row and returns the frequencies it used.
+The choice of background is part of the model. Coding sequence
+composition can itself reflect the bias being measured.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>biokit enc_prime --manifest samples.tsv --backgrounds backgrounds.tsv [--pooled] [-f tsv|json|yaml]
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--pooled</span></code> sums observed counts within samples before scoring. Otherwise
+the output retains each gene even if no estimate is possible. The frame
+and ambiguity rules match <code class="docutils literal notranslate"><span class="pre">codon_matrix</span></code>. The expected frequency of a
+codon is proportional to the product of its three base frequencies,
+normalized within its sense family. This assumes independent positions
+and the same background at each position. For k synonyms and n observations
+compute Pearson’s chi-square X² against those expectations. The adjusted
+homozygosity is (X² + n − k) / [k(n − 1)].</p>
+<p>The calculation follows <a class="reference external" href="https://doi.org/10.1093/oxfordjournals.molbev.a004201">Novembre (2002)</a> and the
+<a class="reference external" href="https://github.com/NovembreLab/ENCprime/tree/446f3f3f47a09e2ee665e143a0bf7d7b362ae810">ENCprime implementation</a> with explicit coverage reporting.</p>
+<ul class="simple">
+<li><p>Use multi-codon families with at least six observations. Report
+<code class="docutils literal notranslate"><span class="pre">used_codons</span></code>, <code class="docutils literal notranslate"><span class="pre">families_used</span></code> and <code class="docutils literal notranslate"><span class="pre">families_possible</span></code>.</p></li>
+<li><p>Average homozygosity equally within each degeneracy class. Interpolate
+an unsupported three-codon class from the two- and four-codon means if
+both are available. Use equal usage (1/k) for other missing classes.
+Bound each mean below by 1/k. The result sums the number of families
+per class divided by that mean, plus the single-codon families.</p></li>
+<li><p>Inspect <code class="docutils literal notranslate"><span class="pre">imputed_classes</span></code>. <code class="docutils literal notranslate"><span class="pre">imputed</span></code> indicates that at least one
+class used an assumption. With no eligible family BioKIT returns
+<code class="docutils literal notranslate"><span class="pre">no_supported_family</span></code> and a missing value instead of a score
+entirely determined by imputation. Extreme backgrounds can yield
+adjusted homozygosity above one. The upper bound on the reported
+score is the number of sense codons. Do not assume a lower bound of 20.</p></li>
+</ul>
+<p>This command differs from the GC3s expected-curve ratio of <code class="docutils literal notranslate"><span class="pre">enc</span> <span class="pre">--ratio</span></code>.
+Even a uniform background can give a different result from <code class="docutils literal notranslate"><span class="pre">enc</span></code> because
+the two commands have different rules for sparse observations and bounds.
+The class calculation generalizes to the declared fixed mapping. Use
+particular caution for unusual genetic codes and small samples.</p>
+</section>
 <section id="codon-usage-table">
 <h3>Codon usage table<a class="headerlink" href="#codon-usage-table" title="Link to this heading"></a></h3>
 <p>Function names: codon_usage; cu <br/>
@@ -768,12 +1087,19 @@ Command line interface: bk_gene_wise_relative_synonymous_codon_usage; bk_gene_wi
 <p>Calculate pooled RSCU across the input coding sequences, then look up the
 value for every recognized codon occurrence in each gene. The four output
 columns are FASTA ID, mean, median, and sample standard deviation of those
-values. Use the same input collection when comparing gene scores.
+values. Use the same input collection when comparing gene scores.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">--reference</span></code> (<code class="docutils literal notranslate"><span class="pre">-r</span></code>), supply a separate CDS FASTA pool using the
+same genetic code. This mode takes named files with unique record IDs
+and adds a TSV header, recognized and scored codon counts and a reference
+label. It retains all query records in gene ID order. Missing reference families contribute
+no scores. A gene with no scored triplets has missing statistics. A single
+scored triplet has standard deviation zero under the historical convention.
+The default output without this option is unchanged.
 See <a class="reference internal" href="../tutorials/codon-usage.html#tutorial-gene-wise-rscu"><span class="std std-ref">the yeast example</span></a>.</p>
 <p>Custom genetic codes can be used as input and should
 be formatted with the codon in the first column and the
 resulting amino acid in the second column.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>biokit gene_wise_relative_synonymous_codon_usage &lt;fasta&gt;
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>biokit gene_wise_relative_synonymous_codon_usage &lt;fasta&gt; [--reference reference.fa]
 [--translation_table &lt;code&gt;] [--format &lt;tsv|json|yaml&gt;]
 </pre></div>
 </div>
@@ -1655,7 +1981,7 @@ Command line interface: bk_single_line_to_multiple_line_fasta; bk_sl2ml</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../tutorials/codon-bias.html" class="btn btn-neutral float-left" title="Explore codon bias with ENC and PR2" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../tutorials/codon-comparisons.html" class="btn btn-neutral float-left" title="Compare codon usage across samples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="../frequently_asked_questions/index.html" class="btn btn-neutral float-right" title="Frequently asked questions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

@@ -20,7 +20,7 @@
     <link rel="canonical" href="https://jlsteenwyk.com/BioKIT/change_log/" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=a68a9277"></script>
+      <script src="../_static/documentation_options.js?v=e0a75244"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script>if (location.hostname === 'jlsteenwyk.com') {
@@ -94,7 +94,15 @@
 <p class="caption" role="heading"><span class="caption-text">Project</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Release notes</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Release notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">1.5.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#migrating-codon-workflows">Migrating codon workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#planned-changes-for-2-0">Planned changes for 2.0</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#earlier-releases">Earlier releases</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Compare tools</a></li>
 </ul>
 
@@ -163,11 +171,60 @@
   <section id="change-log">
 <span id="id1"></span><h1>Change log<a class="headerlink" href="#change-log" title="Link to this heading"></a></h1>
 <p>Major changes to BioKIT are summarized here.</p>
-<p><em>1.5.0</em> (unreleased): Seven commands that PhyKIT also provides are deprecated and will be
+<section id="id2">
+<h2>1.5.0<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>BioKIT 1.5.0 introduces nine comparative commands and extends <code class="docutils literal notranslate"><span class="pre">grscu</span></code>.
+No additional runtime dependencies are required. The
+<a class="reference internal" href="../tutorials/codon-comparisons.html"><span class="doc">comparison tutorial</span></a> contains sample
+files and runnable commands.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">codon_matrix</span></code> returns counts, RSCU or amino acid composition for
+each sample. Its long form includes family totals.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">codon_report</span></code> audits the input. <code class="docutils literal notranslate"><span class="pre">codon_profile</span></code> keeps each gene
+with its reference, QC flags, counts, GC fractions, gRSCU and ENC.
+<code class="docutils literal notranslate"><span class="pre">grscu</span> <span class="pre">--reference</span></code> and <code class="docutils literal notranslate"><span class="pre">codon_profile</span> <span class="pre">--reference</span></code> accept a
+separate CDS pool.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">codon_contrast</span></code> compares two sets of genes within samples.
+<code class="docutils literal notranslate"><span class="pre">codon_usage_distance</span></code> and <code class="docutils literal notranslate"><span class="pre">ortholog_codon_usage</span></code> compare samples
+or genes in supplied groups, with coverage and copy counts.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">codon_entropy</span></code> summarizes synonymous diversity and degeneracy.
+<code class="docutils literal notranslate"><span class="pre">codon_correspondence</span></code> ordinates sense counts overall or within amino
+acids. <code class="docutils literal notranslate"><span class="pre">enc_prime</span></code> estimates composition-adjusted ENC using a table of
+background nucleotide frequencies.</p></li>
+</ul>
+<section id="migrating-codon-workflows">
+<h3>Migrating codon workflows<a class="headerlink" href="#migrating-codon-workflows" title="Link to this heading"></a></h3>
+<p>Existing single-file invocations retain their output conventions. To
+adopt the new commands, prepare a TSV with <code class="docutils literal notranslate"><span class="pre">sample_id</span></code>, <code class="docutils literal notranslate"><span class="pre">fasta</span></code> and
+<code class="docutils literal notranslate"><span class="pre">genetic_code</span></code>. Keep files with differing codon assignments in separate
+manifests. The new commands expect unique sample IDs and unique FASTA IDs
+within each file. All nine have a <code class="docutils literal notranslate"><span class="pre">bk_</span></code> executable and support TSV, JSON
+and YAML.</p>
+<ul class="simple">
+<li><p>When replacing loops over <code class="docutils literal notranslate"><span class="pre">rscu</span></code>, join on sample and codon. The
+historical command sorts by value. The new matrix sorts by ID and
+codon. Undefined RSCU now appears as <code class="docutils literal notranslate"><span class="pre">NA</span></code> or structured <code class="docutils literal notranslate"><span class="pre">null</span></code>
+in the matrix. A zero in an observed family remains zero.</p></li>
+<li><p>Replace positional joins of <code class="docutils literal notranslate"><span class="pre">gc3</span> <span class="pre">-v</span></code>, <code class="docutils literal notranslate"><span class="pre">enc</span> <span class="pre">-v</span></code> and <code class="docutils literal notranslate"><span class="pre">grscu</span></code> with
+<code class="docutils literal notranslate"><span class="pre">codon_profile</span></code>. Compare <code class="docutils literal notranslate"><span class="pre">gc3_all</span></code> with the first command,
+<code class="docutils literal notranslate"><span class="pre">gc3_sense</span></code> with the second, and <code class="docutils literal notranslate"><span class="pre">gc3s</span></code> with <code class="docutils literal notranslate"><span class="pre">enc</span> <span class="pre">--ratio</span></code>.
+Check denominators and flags, especially when no observations qualify.</p></li>
+<li><p>Adding <code class="docutils literal notranslate"><span class="pre">--reference</span></code> to <code class="docutils literal notranslate"><span class="pre">grscu</span></code> opts into a header, additional
+coverage columns, retained missing records and gene ID ordering.
+Otherwise its original four-column TSV remains unchanged.</p></li>
+</ul>
+</section>
+<section id="planned-changes-for-2-0">
+<h3>Planned changes for 2.0<a class="headerlink" href="#planned-changes-for-2-0" title="Link to this heading"></a></h3>
+<p>Seven commands that PhyKIT also provides are deprecated and will be
 removed in BioKIT 2.0: <code class="docutils literal notranslate"><span class="pre">alignment_length</span></code>, <code class="docutils literal notranslate"><span class="pre">alignment_recoding</span></code>, <code class="docutils literal notranslate"><span class="pre">faidx</span></code>,
 <code class="docutils literal notranslate"><span class="pre">gc_content</span></code>, <code class="docutils literal notranslate"><span class="pre">parsimony_informative_sites</span></code>, <code class="docutils literal notranslate"><span class="pre">rename_fasta_entries</span></code> and
 <code class="docutils literal notranslate"><span class="pre">variable_sites</span></code>. Their results are unchanged, but each now prints a notice to
 standard error. See <a class="reference internal" href="../other_software/index.html#moved-to-phykit"><span class="std std-ref">how to switch to PhyKIT</span></a>.</p>
+</section>
+</section>
+<section id="earlier-releases">
+<h2>Earlier releases<a class="headerlink" href="#earlier-releases" title="Link to this heading"></a></h2>
 <p><em>1.4.3</em> speeds up eight alignment commands without changing their
 options or output formats. <code class="docutils literal notranslate"><span class="pre">alignment_summary</span></code>, <code class="docutils literal notranslate"><span class="pre">constant_sites</span></code>,
 <code class="docutils literal notranslate"><span class="pre">variable_sites</span></code>, <code class="docutils literal notranslate"><span class="pre">parsimony_informative_sites</span></code>, <code class="docutils literal notranslate"><span class="pre">consensus_sequence</span></code>
@@ -324,6 +381,7 @@ of each site in an alignment.</p>
 <p><em>0.0.9</em>: Functions that look at codons (e.g., RSCU and gw-RSCU) now can account for ambiguous codons.
 For example, codons that have ambiguous characters like the codon “CNN.” These codons
 are skipped during analysis of RSCU and gw-RSCU.</p>
+</section>
 </section>
 
 
