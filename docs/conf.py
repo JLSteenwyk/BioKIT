@@ -79,6 +79,12 @@ html_baseurl = "https://jlsteenwyk.com/BioKIT/"
 html_title = project + " documentation"
 html_context = {
     "page_summaries": {
+        "codon-guide": (
+            "Choose a BioKIT command to audit coding sequences, build codon tables, score genes or compare species."
+        ),
+        "tutorials/fly-codons": (
+            "Compare pooled codon usage with matched orthogroups using data and reproducible plots for 12 fruit flies."
+        ),
         "tutorials/alignment": (
             "BioKIT alignment summaries describe the size and composition of a multiple sequence alignment."
         ),

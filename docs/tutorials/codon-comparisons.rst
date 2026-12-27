@@ -7,6 +7,9 @@ Download :download:`codon-samples.tsv </data/codon-samples.tsv>`,
 These tiny counting examples each have two records. The labels A and B
 identify files, and the same gene ID can appear in both.
 
+New to comparison workflows? :doc:`Choose a command </codon-guide>`
+or :doc:`apply these comparisons to 12 fly species <fly-codons>`.
+
 Read the manifest
 -----------------
 

@@ -234,11 +234,6 @@
     margin: 0;
 }
 
-.rst-content pre,
-.rst-content code {
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-}
-
 .rst-content div[class^="highlight"] {
     background: var(--docs-code);
     border-color: var(--docs-line);
@@ -364,6 +359,9 @@
 }
 
 .rst-content .docs-home-actions p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.6rem;
     margin: 0;
 }
 
@@ -378,4 +376,90 @@
 .rst-content .docs-first-command .highlight pre {
     overflow-wrap: anywhere;
     white-space: pre-wrap;
+}
+
+.rst-content .docs-fly-feature {
+    background: var(--docs-rail);
+    border-inline-start: .25rem solid var(--docs-accent);
+    margin-block: 1rem 1.5rem;
+    padding: 1rem 1.35rem;
+}
+
+.rst-content .docs-fly-feature p:first-child {
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-wrap: balance;
+    margin: 0 0 .3rem;
+}
+
+.rst-content .docs-fly-feature p:last-child {
+    margin: 0;
+}
+
+.rst-content .codon-choices a.reference {
+    font-size: .92em;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.rst-content .codon-choices code.literal {
+    white-space: nowrap;
+}
+
+.rst-content .codon-choices dd p {
+    color: var(--docs-ink);
+}
+
+.rst-content figure:has(.fly-plot) {
+    margin: 1.25rem 0 .75rem;
+    max-width: 100%;
+}
+
+.rst-content img.fly-plot {
+    display: block;
+    width: 100%;
+    max-width: 42rem;
+    margin: 0 auto 1rem;
+}
+
+.rst-content figure:has(.fly-plot) figcaption .caption-text {
+    font-style: normal;
+    font-size: 1rem;
+    text-align: left;
+}
+
+.rst-content div.highlight-shell pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.rst-content footer {
+    color: var(--docs-muted);
+}
+
+.rst-content footer a:not(.btn) {
+    color: var(--docs-accent);
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+
+.wy-menu-vertical li.current > a.reference.current {
+    background-color: var(--docs-accent-soft);
+    color: var(--docs-ink);
+}
+
+.rst-content pre, .rst-content code, .rst-content .codon-choices a {
+    font-variant-ligatures: none;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.rst-content .highlight pre:focus-visible {
+    outline-offset: -2px;
+}
+
+@media (max-width: 420px) {
+    .rst-content div.highlight pre {
+        font-size: .8rem;
+        padding-inline: .65rem;
+    }
 }

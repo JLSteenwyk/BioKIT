@@ -1,0 +1,13 @@
+sample_id	fasta	genetic_code
+melanogaster	melanogaster.fa.gz	1
+simulans	simulans.fa.gz	1
+sechellia	sechellia.fa.gz	1
+yakuba	yakuba.fa.gz	1
+erecta	erecta.fa.gz	1
+ananassae	ananassae.fa.gz	1
+pseudoobscura	pseudoobscura.fa.gz	1
+persimilis	persimilis.fa.gz	1
+willistoni	willistoni.fa.gz	1
+grimshawi	grimshawi.fa.gz	1
+virilis	virilis.fa.gz	1
+mojavensis	mojavensis.fa.gz	1

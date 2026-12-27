@@ -119,6 +119,11 @@ biokit -h
 
 ## Compare codon usage
 
+[Choose a command by biological question](https://jlsteenwyk.com/BioKIT/codon-guide.html)
+or [compare corresponding genes in 12 fruit fly species](https://jlsteenwyk.com/BioKIT/tutorials/fly-codons.html).
+The fly tutorial includes the data and scripts to reproduce both figures
+with the installed BioKIT package.
+
 Install BioKIT 1.5.0 or later and run these examples from the repository
 root. The manifest identifies each sample, its FASTA path and its genetic
 code.
@@ -138,4 +143,4 @@ coverage and output conventions.
 
 ## Development
 
-See the [contributor guide](CONTRIBUTING.rst) for local quality checks and profiling commands.
+See the [contributor guide](https://github.com/JLSteenwyk/BioKIT/blob/main/CONTRIBUTING.rst) for local quality checks and profiling commands.

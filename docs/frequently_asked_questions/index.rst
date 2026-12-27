@@ -38,6 +38,10 @@ columns. For per-gene estimates use ``codon_profile``. A group label
 defines a set of genes within a sample. It does not define a new
 reference or an independent biological replicate.
 
+:doc:`Choose a codon command </codon-guide>` by question, or
+:doc:`compare matched genes across 12 fly species </tutorials/fly-codons>`
+with a downloadable dataset.
+
 How do I save results for another program?
 ------------------------------------------
 

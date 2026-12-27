@@ -13,6 +13,14 @@ Analyze sequences and genome assemblies
    .. container:: docs-home-actions
 
       :doc:`Browse commands <usage/index>`
+      :doc:`Choose a codon command <codon-guide>`
+
+.. container:: docs-fly-feature
+
+   :doc:`Compare codon usage across 12 fly species <tutorials/fly-codons>`
+
+   Use 96 groups of corresponding genes to see how pooling changes
+   the distance between species.
 
 .. _biokit-quick-start:
 
@@ -72,6 +80,7 @@ or :doc:`compare related tools and their papers <other_software/index>`.
    :hidden:
 
    usage/index
+   codon-guide
    frequently_asked_questions/index
 
 .. toctree::

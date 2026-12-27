@@ -29,12 +29,16 @@ Reads, assemblies, and alignments
 Coding sequences
 ----------------
 
+:doc:`Choose a codon command </codon-guide>` by the question you want to answer.
+
 - .. _calculate-relative-synonymous-codon-usage-bias:
 
   :doc:`Measure synonymous codon usage <codon-usage>`. Compare the use
   of two codons for the same amino acid in budding yeast.
 - :doc:`Compare codon usage across samples <codon-comparisons>`. Read a
   manifest and distinguish an absent family from a zero count.
+- :doc:`Compare corresponding genes across 12 fruit flies <fly-codons>`.
+  See how pooling counts changes the distance between species.
 - .. _estimating-codon-optimization:
 
   :ref:`Summarize codon usage per gene <tutorial-gene-wise-rscu>`.
@@ -55,3 +59,4 @@ Coding sequences
    codon-usage
    codon-bias
    codon-comparisons
+   fly-codons
