@@ -13,7 +13,7 @@
 
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fe18a077" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a14472ee" />
 
   
     <link rel="shortcut icon" href="../_static/flavicon.png"/>
@@ -32,7 +32,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="About" href="../about/index.html" />
-    <link rel="prev" title="Command reference" href="../usage/index.html" />
+    <link rel="prev" title="Choose a codon command" href="../codon-guide.html" />
  
 <link rel="sitemap" type="application/xml" href="../sitemap.xml">
 
@@ -81,14 +81,16 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+
+              <p class="caption" role="heading" aria-level="2"><span class="caption-text">Get started</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../getting_started/index.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Use BioKIT</span></p>
+<p class="caption" role="heading" aria-level="2"><span class="caption-text">Use BioKIT</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../codon-guide.html">Choose a codon command</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Frequently asked questions</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#how-do-i-troubleshoot-installation">How do I troubleshoot installation?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#which-file-do-i-need-for-a-tutorial">Which file do I need for a tutorial?</a></li>
@@ -98,12 +100,13 @@
 </ul>
 </li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<p class="caption" role="heading" aria-level="2"><span class="caption-text">Project</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Compare tools</a></li>
 </ul>
+
 
         </div>
       </div>
@@ -122,6 +125,20 @@
     const toggle = document.querySelector('.docs-menu-toggle');
     const mobile = window.matchMedia('(max-width: 768px)');
     sidebar.id = 'docs-sidebar';
+
+    // Tab into wide output tables only when they need horizontal scrolling.
+    document.addEventListener('DOMContentLoaded', () => {
+      const blocks = new ResizeObserver(entries => {
+        for (const {target} of entries) {
+          if (target.scrollWidth > target.clientWidth) {
+            target.tabIndex = 0;
+          } else {
+            target.removeAttribute('tabindex');
+          }
+        }
+      });
+      document.querySelectorAll('.highlight pre').forEach(pre => blocks.observe(pre));
+    });
 
     const syncSidebar = () => {
       const open = sidebar.classList.contains('shift');
@@ -199,6 +216,9 @@ codes. Check <code class="docutils literal notranslate"><span class="pre">codon_
 columns. For per-gene estimates use <code class="docutils literal notranslate"><span class="pre">codon_profile</span></code>. A group label
 defines a set of genes within a sample. It does not define a new
 reference or an independent biological replicate.</p>
+<p><a class="reference internal" href="../codon-guide.html"><span class="doc">Choose a codon command</span></a> by question, or
+<a class="reference internal" href="../tutorials/fly-codons.html"><span class="doc">compare matched genes across 12 fly species</span></a>
+with a downloadable dataset.</p>
 </section>
 <section id="how-do-i-save-results-for-another-program">
 <h2>How do I save results for another program?<a class="headerlink" href="#how-do-i-save-results-for-another-program" title="Link to this heading"></a></h2>
@@ -222,7 +242,7 @@ contact the lead developer by <a class="reference external" href="https://jlstee
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../usage/index.html" class="btn btn-neutral float-left" title="Command reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../codon-guide.html" class="btn btn-neutral float-left" title="Choose a codon command" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="../about/index.html" class="btn btn-neutral float-right" title="About" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

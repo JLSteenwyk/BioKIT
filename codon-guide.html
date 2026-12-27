@@ -1,0 +1,301 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+
+  <title>Choose a codon command &mdash; BioKIT documentation</title>
+
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a14472ee" />
+
+  
+    <link rel="shortcut icon" href="_static/flavicon.png"/>
+    <link rel="canonical" href="https://jlsteenwyk.com/BioKIT/codon-guide.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=e0a75244"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>if (location.hostname === 'jlsteenwyk.com') {
+  const tag = document.createElement('script');
+  tag.src = 'https://jlsteenwyk.com/assets/js/analytics.js';
+  document.head.appendChild(tag);
+}</script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Frequently asked questions" href="frequently_asked_questions/index.html" />
+    <link rel="prev" title="Command reference" href="usage/index.html" />
+ 
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+
+
+
+
+
+
+<meta name="description" content="Choose a BioKIT command to audit coding sequences, build codon tables, score genes or compare species.">
+<meta property="og:description" content="Choose a BioKIT command to audit coding sequences, build codon tables, score genes or compare species.">
+
+<meta property="og:title" content="Choose a codon command — BioKIT">
+<meta property="og:site_name" content="BioKIT">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jlsteenwyk.com/BioKIT/codon-guide.html">
+<meta property="og:image" content="https://jlsteenwyk.com/BioKIT/_static/img/biokit_logo.jpg">
+<meta property="og:image:alt" content="BioKIT logo">
+<meta name="twitter:card" content="summary">
+<link rel="help" type="text/plain" href="llms.txt" title="Documentation index">
+
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/BioKIT/#software", "@type": "SoftwareSourceCode", "name": "BioKIT"}, "description": "Choose a BioKIT command to audit coding sequences, build codon tables, score genes or compare species.", "headline": "Choose a codon command", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "BioKIT documentation", "url": "https://jlsteenwyk.com/BioKIT/"}, "url": "https://jlsteenwyk.com/BioKIT/codon-guide.html"}
+</script>
+
+
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+
+              <p class="caption" role="heading" aria-level="2"><span class="caption-text">Get started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="2"><span class="caption-text">Use BioKIT</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="usage/index.html">Command reference</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Choose a codon command</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#check-and-count">Check and count</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#compare-genes-and-samples">Compare genes and samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#choose-a-reference-or-a-model">Choose a reference or a model</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">Frequently asked questions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="2"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Compare tools</a></li>
+</ul>
+
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="index.html">BioKIT</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    // Tab into wide output tables only when they need horizontal scrolling.
+    document.addEventListener('DOMContentLoaded', () => {
+      const blocks = new ResizeObserver(entries => {
+        for (const {target} of entries) {
+          if (target.scrollWidth > target.clientWidth) {
+            target.tabIndex = 0;
+          } else {
+            target.removeAttribute('tabindex');
+          }
+        }
+      });
+      document.querySelectorAll('.highlight pre').forEach(pre => blocks.observe(pre));
+    });
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Choose a codon command</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="choose-a-codon-command">
+<h1>Choose a codon command<a class="headerlink" href="#choose-a-codon-command" title="Link to this heading"></a></h1>
+<p>Start with the unit you want to compare. A pooled sample, a gene and an
+orthogroup give different answers even when they use the same sequences.
+Each command below links to its options and output columns.</p>
+<p>For the manifest commands, put one row per sample in a tab-separated
+file with headers <code class="docutils literal notranslate"><span class="pre">sample_id</span></code>, <code class="docutils literal notranslate"><span class="pre">fasta</span></code> and <code class="docutils literal notranslate"><span class="pre">genetic_code</span></code>.
+Use distinct sample IDs and unique gene IDs within each FASTA. Compare
+files with the same codon assignments. The
+<a class="reference internal" href="tutorials/codon-comparisons.html"><span class="doc">two-sample example</span></a>
+includes a ready-to-use manifest.</p>
+<section id="check-and-count">
+<h2>Check and count<a class="headerlink" href="#check-and-count" title="Link to this heading"></a></h2>
+<div class="docs-paths codon-choices docutils container">
+<dl class="simple">
+<dt>Which records need inspection?</dt><dd><p><a class="reference internal" href="usage/index.html#cmd-codon-report"><span class="std std-ref">codon_report</span></a> with a manifest. Add
+<code class="docutils literal notranslate"><span class="pre">--per-gene</span></code> to locate incomplete frames, internal stops or
+unknown triplets. A missing terminal stop can be expected in
+a trimmed fragment.</p>
+</dd>
+<dt>How do I make a codon table across species?</dt><dd><p><a class="reference internal" href="usage/index.html#cmd-codon-matrix"><span class="std std-ref">codon_matrix</span></a> with a manifest. Use
+<code class="docutils literal notranslate"><span class="pre">--metric</span> <span class="pre">count</span></code> for counts or <code class="docutils literal notranslate"><span class="pre">--long</span></code> for counts, family
+totals and relative synonymous codon usage (RSCU). Join by sample
+and codon.</p>
+</dd>
+<dt>How evenly are synonyms used?</dt><dd><p><a class="reference internal" href="usage/index.html#cmd-codon-entropy"><span class="std std-ref">codon_entropy</span></a> with a manifest. In a
+supported family, normalized entropy runs from zero for a single
+observed codon to one for equal use. Check the family total.</p>
+</dd>
+</dl>
+</div>
+</section>
+<section id="compare-genes-and-samples">
+<h2>Compare genes and samples<a class="headerlink" href="#compare-genes-and-samples" title="Link to this heading"></a></h2>
+<div class="docs-paths codon-choices docutils container">
+<dl class="simple">
+<dt>Which genes differ in composition or bias?</dt><dd><p><a class="reference internal" href="usage/index.html#cmd-codon-profile"><span class="std std-ref">codon_profile</span></a> with a manifest. Read GC
+fractions, effective number of codons (ENC) and reference scores
+beside each gene’s flags. A groups table and <code class="docutils literal notranslate"><span class="pre">--summary</span></code> give
+gene-level medians and quartiles.</p>
+</dd>
+<dt>How do two gene sets differ within a sample?</dt><dd><p><a class="reference internal" href="usage/index.html#cmd-codon-contrast"><span class="std std-ref">codon_contrast</span></a> with a manifest, group
+assignments and two labels. Read the left minus right codon
+fraction within each family. More occurrences carry more weight.</p>
+</dd>
+<dt>How different are whole samples?</dt><dd><p><a class="reference internal" href="usage/index.html#codon-distance"><span class="std std-ref">codon_usage_distance</span></a> with at least two
+samples in the manifest. Pool genes first. Larger distances mean
+less similar codon fractions over the shared families.</p>
+</dd>
+<dt>How do I compare matched orthologs?</dt><dd><p><a class="reference internal" href="usage/index.html#cmd-ortholog-codon-usage"><span class="std std-ref">ortholog_codon_usage</span></a> with a
+manifest and orthogroup assignments. Read one distance per group
+and sample pair. Check missing members and extra copies before
+summarizing.</p>
+</dd>
+</dl>
+</div>
+<p>See how the two distance commands give different results
+<a class="reference internal" href="tutorials/fly-codons.html"><span class="doc">using the same genes from 12 fruit fly species</span></a>.</p>
+</section>
+<section id="choose-a-reference-or-a-model">
+<h2>Choose a reference or a model<a class="headerlink" href="#choose-a-reference-or-a-model" title="Link to this heading"></a></h2>
+<div class="docs-paths codon-choices docutils container">
+<dl class="simple">
+<dt>How do my genes score against a separate collection?</dt><dd><p><a class="reference internal" href="usage/index.html#cmd-grscu"><span class="std std-ref">grscu –reference</span></a> takes a query FASTA and a
+compatible reference FASTA. Check the number of codons with
+reference scores. Use <code class="docutils literal notranslate"><span class="pre">codon_profile</span> <span class="pre">--reference</span></code> for several
+query files.</p>
+</dd>
+<dt>Which codons contribute to variation across samples?</dt><dd><p><a class="reference internal" href="usage/index.html#cmd-codon-correspondence"><span class="std std-ref">codon_correspondence</span></a> with two
+or more samples in the manifest. The default isolates within-family
+variation. <code class="docutils literal notranslate"><span class="pre">--analysis</span> <span class="pre">ordinary</span></code> also includes differences in amino
+acid composition. Inspect contributions and rare counts.</p>
+</dd>
+<dt>Can I adjust ENC for nucleotide composition?</dt><dd><p><a class="reference internal" href="usage/index.html#cmd-enc-prime"><span class="std std-ref">enc_prime</span></a> needs a manifest and a justified
+A, C, G, T background for each sample. Check family coverage and
+imputation. Without a defensible background, report ordinary ENC
+and composition separately.</p>
+</dd>
+</dl>
+</div>
+<p>Use <a class="reference internal" href="usage/index.html"><span class="doc">the command reference</span></a> for full syntax or
+<a class="reference internal" href="frequently_asked_questions/index.html"><span class="doc">the FAQ</span></a> for input and installation help.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="usage/index.html" class="btn btn-neutral float-left" title="Command reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="frequently_asked_questions/index.html" class="btn btn-neutral float-right" title="Frequently asked questions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022 Jacob L. Steenwyk.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

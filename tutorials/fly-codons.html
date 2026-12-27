@@ -1,0 +1,460 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+
+  <title>Does pooling genes change codon usage distances? &mdash; BioKIT documentation</title>
+
+
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a14472ee" />
+
+  
+    <link rel="shortcut icon" href="../_static/flavicon.png"/>
+    <link rel="canonical" href="https://jlsteenwyk.com/BioKIT/tutorials/fly-codons.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e0a75244"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>if (location.hostname === 'jlsteenwyk.com') {
+  const tag = document.createElement('script');
+  tag.src = 'https://jlsteenwyk.com/assets/js/analytics.js';
+  document.head.appendChild(tag);
+}</script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Command reference" href="../usage/index.html" />
+    <link rel="prev" title="Compare codon usage across samples" href="codon-comparisons.html" />
+ 
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+
+
+
+
+
+
+<meta name="description" content="Compare pooled codon usage with matched orthogroups using data and reproducible plots for 12 fruit flies.">
+<meta property="og:description" content="Compare pooled codon usage with matched orthogroups using data and reproducible plots for 12 fruit flies.">
+
+<meta property="og:title" content="Does pooling genes change codon usage distances? — BioKIT">
+<meta property="og:site_name" content="BioKIT">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jlsteenwyk.com/BioKIT/tutorials/fly-codons.html">
+<meta property="og:image" content="https://jlsteenwyk.com/BioKIT/_static/img/biokit_logo.jpg">
+<meta property="og:image:alt" content="BioKIT logo">
+<meta name="twitter:card" content="summary">
+<link rel="help" type="text/plain" href="../llms.txt" title="Documentation index">
+
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/BioKIT/#software", "@type": "SoftwareSourceCode", "name": "BioKIT"}, "description": "Compare pooled codon usage with matched orthogroups using data and reproducible plots for 12 fruit flies.", "headline": "Does pooling genes change codon usage distances?", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "BioKIT documentation", "url": "https://jlsteenwyk.com/BioKIT/"}, "url": "https://jlsteenwyk.com/BioKIT/tutorials/fly-codons.html"}
+</script>
+
+
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+
+              <p class="caption" role="heading" aria-level="2"><span class="caption-text">Get started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/index.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#reads-assemblies-and-alignments">Reads, assemblies, and alignments</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#coding-sequences">Coding sequences</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="fastq.html">Check and trim single-end FASTQ reads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assembly.html">Assess a genome assembly</a></li>
+<li class="toctree-l3"><a class="reference internal" href="alignment.html">Summarize an alignment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skew.html">Compare nucleotide skew between strands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="codon-usage.html">Measure synonymous codon usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="codon-bias.html">Explore codon bias with ENC and PR2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="codon-comparisons.html">Compare codon usage across samples</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Does pooling genes change codon usage distances?</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#check-the-sample">Check the sample</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#read-a-codon-family">Read a codon family</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#compare-the-same-66-pairs-twice">Compare the same 66 pairs twice</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#follow-one-pair">Follow one pair</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#read-the-figures">Read the figures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#check-what-the-result-supports">Check what the result supports</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#regenerate-the-example">Regenerate the example</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#data-and-scope">Data and scope</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="2"><span class="caption-text">Use BioKIT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../codon-guide.html">Choose a codon command</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../frequently_asked_questions/index.html">Frequently asked questions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="2"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Compare tools</a></li>
+</ul>
+
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="../index.html">BioKIT</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    // Tab into wide output tables only when they need horizontal scrolling.
+    document.addEventListener('DOMContentLoaded', () => {
+      const blocks = new ResizeObserver(entries => {
+        for (const {target} of entries) {
+          if (target.scrollWidth > target.clientWidth) {
+            target.tabIndex = 0;
+          } else {
+            target.removeAttribute('tabindex');
+          }
+        }
+      });
+      document.querySelectorAll('.highlight pre').forEach(pre => blocks.observe(pre));
+    });
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">Does pooling genes change codon usage distances?</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="does-pooling-genes-change-codon-usage-distances">
+<h1>Does pooling genes change codon usage distances?<a class="headerlink" href="#does-pooling-genes-change-codon-usage-distances" title="Link to this heading"></a></h1>
+<p>Two species can use similar proportions of synonymous codons overall
+while individual genes differ. Here we compare 12 fruit fly species
+twice, using the same 96 groups of corresponding genes. What happens
+when we pool the counts before computing a distance?</p>
+<p>Download <a class="reference download internal" download="" href="../_downloads/b68b6ba0eb99d85116321674fb7454e5/fly-codons.zip"><code class="xref download docutils literal notranslate"><span class="pre">the</span> <span class="pre">fruit</span> <span class="pre">fly</span> <span class="pre">example</span></code></a>
+into an empty directory. Use a Bash-compatible shell with
+<a class="reference internal" href="../getting_started/index.html"><span class="doc">BioKIT 1.5.0 or later installed</span></a>.
+Run the blocks in order. The download includes all inputs and a
+<a class="reference internal" href="#fly-rerun"><span class="std std-ref">one-command rerun</span></a> (about 0.5 MB in total).</p>
+<section id="check-the-sample">
+<h2>Check the sample<a class="headerlink" href="#check-the-sample" title="Link to this heading"></a></h2>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>zipfile<span class="w"> </span>-e<span class="w"> </span>fly-codons.zip<span class="w"> </span>.
+<span class="nb">cd</span><span class="w"> </span>fly-codons
+biokit<span class="w"> </span>codon_report<span class="w"> </span>--manifest<span class="w"> </span>samples.tsv<span class="w"> </span>&gt;<span class="w"> </span>report.tsv
+python<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<span class="s">import csv</span>
+<span class="s">with open("report.tsv") as f:</span>
+<span class="s">    rows = list(csv.DictReader(f, delimiter="\t"))</span>
+<span class="s">print(len(rows), "samples")</span>
+<span class="s">for field in ("records", "sense_codons", "unknown_triplets", "with_stop"):</span>
+<span class="s">    print(field, sum(int(row[field]) for row in rows))</span>
+<span class="s">PY</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>12 samples
+records 1152
+sense_codons 561336
+unknown_triplets 8
+with_stop 0
+</pre></div>
+</div>
+<p>The manifest links each short species name to a compressed FASTA and
+the standard nuclear code (1). Each file holds 96 fragments with alignment
+gaps removed. BioKIT reports the eight ambiguous triplets on standard
+error and skips them in the counts. Trimming explains why a terminal
+stop is not required here. Filtering for complete coding sequences
+would leave no records.</p>
+</section>
+<section id="read-a-codon-family">
+<h2>Read a codon family<a class="headerlink" href="#read-a-codon-family" title="Link to this heading"></a></h2>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>biokit<span class="w"> </span>codon_matrix<span class="w"> </span>--long<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--manifest<span class="w"> </span>samples.tsv<span class="w"> </span><span class="p">|</span>
+<span class="w">  </span>awk<span class="w"> </span>-F<span class="w"> </span><span class="s1">'\t'</span><span class="w"> </span><span class="s1">'NR == 1 || ($1 == "melanogaster" &amp;&amp; $4 == "K") {</span>
+<span class="s1">    print $3, $5, $6, $7</span>
+<span class="s1">  }'</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>codon count family_total rscu
+AAA   624   2536         0.4921
+AAG   1912  2536         1.5079
+</pre></div>
+</div>
+<p>The two lysine codons occur 2,536 times in <em>D. melanogaster</em>.
+Equal use would give 1,268 of each. Dividing 624 by 1,268 gives
+a relative synonymous codon usage (RSCU) of 0.4921 for AAA.
+AAG is more common in this sample. These counts cannot explain why.
+An unused codon in an observed family has zero RSCU. An absent family
+has no denominator and returns <code class="docutils literal notranslate"><span class="pre">NA</span></code>. See the
+<a class="reference internal" href="codon-comparisons.html"><span class="doc">small counting example</span></a>.</p>
+</section>
+<section id="compare-the-same-66-pairs-twice">
+<h2>Compare the same 66 pairs twice<a class="headerlink" href="#compare-the-same-66-pairs-twice" title="Link to this heading"></a></h2>
+<p>A <strong>codon family</strong> here consists of two or more codons for one amino
+acid. Both commands compare the fractions within each family. The
+<a class="reference internal" href="../usage/index.html#codon-distance"><span class="std std-ref">distance</span></a> ranges from zero for identical fractions
+to one for disjoint codon use in every retained family.</p>
+<ul class="simple">
+<li><p><strong>Pool first.</strong> <code class="docutils literal notranslate"><span class="pre">codon_usage_distance</span></code> combines counts across genes
+within each species. Genes with more occurrences of a given amino
+acid contribute more to its fractions.</p></li>
+<li><p><strong>Match first.</strong> <code class="docutils literal notranslate"><span class="pre">ortholog_codon_usage</span></code> compares corresponding
+fragments within each orthogroup. Then take the median of those
+distances for the species pair. Each usable group contributes one distance.</p></li>
+</ul>
+<p>The first pass requires at least four observations of the amino acid
+on each side. The second lowers the minimum to one. Both give each
+qualifying family equal weight. <code class="docutils literal notranslate"><span class="pre">orthogroups.tsv</span></code> assigns one gene
+per species to each group. BioKIT uses the supplied assignments.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>results
+<span class="k">for</span><span class="w"> </span>n<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>biokit<span class="w"> </span>codon_usage_distance<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--manifest<span class="w"> </span>samples.tsv<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--weight<span class="w"> </span>equal<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--min-family<span class="w"> </span><span class="s2">"</span><span class="nv">$n</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>&gt;<span class="w"> </span><span class="s2">"results/pooled-</span><span class="nv">$n</span><span class="s2">.tsv"</span>
+<span class="w">  </span>biokit<span class="w"> </span>ortholog_codon_usage<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--manifest<span class="w"> </span>samples.tsv<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--orthogroups<span class="w"> </span>orthogroups.tsv<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--weight<span class="w"> </span>equal<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--min-family<span class="w"> </span><span class="s2">"</span><span class="nv">$n</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>&gt;<span class="w"> </span><span class="s2">"results/groups-</span><span class="nv">$n</span><span class="s2">.tsv"</span>
+<span class="k">done</span>
+python<span class="w"> </span>compare.py<span class="w"> </span>--from-tables
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Minimum per family: 4
+  Pooled median     0.08563
+  Matched median    0.23877
+  Pooled smaller    66/66
+  Group comparisons 6336
+  Families used     9-18
+Minimum per family: 1
+  Pooled median     0.08563
+  Matched median    0.24656
+  Pooled smaller    66/66
+  Group comparisons 6336
+  Families used     16-18
+Tables and plots in results/
+</pre></div>
+</div>
+<p><strong>The pooled distance was smaller in all 66 pairs.</strong> At four observations,
+the median pooled distance was 0.08563. The median of the 66 pair-specific
+orthogroup medians was 0.23877. Lowering the threshold left the pooled
+median unchanged but increased the second summary to 0.24656. With small
+counts, a single observation can shift a codon fraction considerably.</p>
+</section>
+<section id="follow-one-pair">
+<h2>Follow one pair<a class="headerlink" href="#follow-one-pair" title="Link to this heading"></a></h2>
+<p>Use both sample IDs as the key. Within the matched table, also use the
+orthogroup ID. The supplied script checks the individual gene IDs against
+the assignment table. Joining by row position would mix different groups.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<span class="s">import csv</span>
+<span class="s">from statistics import median</span>
+<span class="s">def pair(table):</span>
+<span class="s">    with open("results/" + table + "-4.tsv") as f:</span>
+<span class="s">        for r in csv.DictReader(f, delimiter="\t"):</span>
+<span class="s">            if (r["sample_a"], r["sample_b"]) == ("melanogaster", "simulans"):</span>
+<span class="s">                yield r</span>
+<span class="s">pooled, = pair("pooled")</span>
+<span class="s">groups = {r["orthogroup"]: float(r["distance"])</span>
+<span class="s">          for r in pair("groups") if r["status"] == "ok"}</span>
+<span class="s">print("pooled", pooled["distance"])</span>
+<span class="s">print(len(groups), "groups, median", round(median(groups.values()), 5))</span>
+<span class="s">PY</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>pooled 0.01771408
+96 groups, median 0.08925
+</pre></div>
+</div>
+<p>In <em>D. melanogaster</em> and <em>D. simulans</em>, the pooled codon fractions
+look similar. Differences in individual genes can cancel when counts
+are combined. The two calculations can also use different families.
+All 18 families passed the pooled threshold. Only 11 to 18 passed
+within individual groups for this pair.</p>
+</section>
+<section id="read-the-figures">
+<h2>Read the figures<a class="headerlink" href="#read-the-figures" title="Link to this heading"></a></h2>
+<figure class="align-default" id="id1">
+<a class="fly-plot reference internal image-reference" href="../_images/pooled.svg"><img alt="Symmetric distance heatmap. The darkest cells involve D. willistoni. D. persimilis and D. pseudoobscura form the lightest pair." class="fly-plot" src="../_images/pooled.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Pooled distances at a minimum count of four.</strong> Use the row numbers
+to identify columns. The white diagonal omits self-comparisons.
+The smallest distance is 0.00369 (<em>D. persimilis</em> and <em>D. pseudoobscura</em>).
+The largest is 0.22964 (<em>D. erecta</em> and <em>D. willistoni</em>).
+These are differences in codon usage in this panel. They do not estimate evolutionary time.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><a class="reference download internal" download="" href="../_downloads/abf445c9544d9dfea4aac0010605eef7/pooled.svg"><code class="xref download docutils literal notranslate"><span class="pre">Heatmap</span> <span class="pre">as</span> <span class="pre">SVG</span></code></a> ·
+<a class="reference download internal" download="" href="../_downloads/4c90023085914bc954715cfedf4f1e0e/pooled.pdf"><code class="xref download docutils literal notranslate"><span class="pre">Print</span> <span class="pre">PDF</span></code></a></p>
+<figure class="align-default" id="id2">
+<a class="fly-plot reference internal image-reference" href="../_images/paired.svg"><img alt="All 66 species pairs lie above the equality line. Triangles mark pairs involving D. willistoni." class="fly-plot" src="../_images/paired.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><strong>Each mark represents the same pair on both axes.</strong> Above the dashed
+line, the median across orthogroups exceeds the pooled distance.
+Triangles identify pairs involving <em>D. willistoni</em>, species 11 in the
+heatmap. Both figures show the observed portion of the distance scale.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><a class="reference download internal" download="" href="../_downloads/af388f83a77d7d91b6dddd4984af74a2/paired.svg"><code class="xref download docutils literal notranslate"><span class="pre">Paired</span> <span class="pre">plot</span> <span class="pre">as</span> <span class="pre">SVG</span></code></a> ·
+<a class="reference download internal" download="" href="../_downloads/3633805da8b284ef5b9c3928ca53c2f0/paired.pdf"><code class="xref download docutils literal notranslate"><span class="pre">Print</span> <span class="pre">PDF</span></code></a> ·
+<a class="reference download internal" download="" href="../_downloads/74a8ac141035c094180605a73781784a/pairs.tsv"><code class="xref download docutils literal notranslate"><span class="pre">Table</span> <span class="pre">for</span> <span class="pre">both</span> <span class="pre">figures</span> <span class="pre">and</span> <span class="pre">thresholds</span></code></a></p>
+</section>
+<section id="check-what-the-result-supports">
+<h2>Check what the result supports<a class="headerlink" href="#check-what-the-result-supports" title="Link to this heading"></a></h2>
+<p>All 6,336 expected group comparisons (96 × 66) were usable at each
+threshold. None was missing or excluded for multiple copies. At four,
+the number of qualifying families per group comparison ranged from
+9 to 18 across the panel. At one, it ranged from 16 to 18. See the
+coverage and exclusion columns of <code class="docutils literal notranslate"><span class="pre">results/pairs.tsv</span></code> before interpreting
+a distance. The script stops on a missing row or inconsistent gene ID.</p>
+<p>Pooling answers a question about overall composition. The matched
+summary describes a typical group among these selected fragments.
+Finite counts and changes in family coverage can produce a gap between
+the summaries. The 66 pairs share species and evolutionary history.
+Treat them as descriptive comparisons. They do not establish selection
+or explain why one species differs from another.</p>
+</section>
+<section id="regenerate-the-example">
+<span id="fly-rerun"></span><h2>Regenerate the example<a class="headerlink" href="#regenerate-the-example" title="Link to this heading"></a></h2>
+<p>After unpacking, run this single command inside <code class="docutils literal notranslate"><span class="pre">fly-codons</span></code> to rebuild
+all tables and figures. It replaces the example outputs in <code class="docutils literal notranslate"><span class="pre">results/</span></code>.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>compare.py
+</pre></div>
+</div>
+<div class="output-excerpt highlight-text notranslate"><div class="highlight"><pre><span></span>Minimum per family: 4
+  Pooled median     0.08563
+  Matched median    0.23877
+</pre></div>
+</div>
+<p>For other questions, <a class="reference internal" href="../codon-guide.html"><span class="doc">choose a codon command</span></a>
+or read the <a class="reference internal" href="../usage/index.html#cmd-ortholog-codon-usage"><span class="std std-ref">orthogroup options</span></a>.</p>
+</section>
+<section id="data-and-scope">
+<h2>Data and scope<a class="headerlink" href="#data-and-scope" title="Link to this heading"></a></h2>
+<p>The observed fragments and group assignments come from
+<a class="reference external" href="https://doi.org/10.5281/zenodo.18453526">Dhakad and Obbard, Zenodo v5</a>
+under <a class="reference external" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+The <a class="reference external" href="https://doi.org/10.1371/journal.pbio.3003663">resource paper</a>
+describes the annotations. The authors’ identifiers are retained.
+For this exercise we chose groups with one copy per species and
+at least five amino acids with four conserved positions each. This
+favors widely retained proteins. We removed alignment gaps, kept all
+remaining positions and used the source species labels. The download
+includes attribution, checksums, selection details and an optional
+script to rebuild the subset from the public data.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="codon-comparisons.html" class="btn btn-neutral float-left" title="Compare codon usage across samples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../usage/index.html" class="btn btn-neutral float-right" title="Command reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022 Jacob L. Steenwyk.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -13,7 +13,7 @@
 
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fe18a077" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a14472ee" />
 
   
     <link rel="shortcut icon" href="../_static/flavicon.png"/>
@@ -31,8 +31,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Frequently asked questions" href="../frequently_asked_questions/index.html" />
-    <link rel="prev" title="Compare codon usage across samples" href="../tutorials/codon-comparisons.html" />
+    <link rel="next" title="Choose a codon command" href="../codon-guide.html" />
+    <link rel="prev" title="Does pooling genes change codon usage distances?" href="../tutorials/fly-codons.html" />
  
 <link rel="sitemap" type="application/xml" href="../sitemap.xml">
 
@@ -81,12 +81,13 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+
+              <p class="caption" role="heading" aria-level="2"><span class="caption-text">Get started</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../getting_started/index.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Use BioKIT</span></p>
+<p class="caption" role="heading" aria-level="2"><span class="caption-text">Use BioKIT</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Command reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#general-usage">General usage</a><ul>
@@ -185,14 +186,16 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../codon-guide.html">Choose a codon command</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../frequently_asked_questions/index.html">Frequently asked questions</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<p class="caption" role="heading" aria-level="2"><span class="caption-text">Project</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Compare tools</a></li>
 </ul>
+
 
         </div>
       </div>
@@ -211,6 +214,20 @@
     const toggle = document.querySelector('.docs-menu-toggle');
     const mobile = window.matchMedia('(max-width: 768px)');
     sidebar.id = 'docs-sidebar';
+
+    // Tab into wide output tables only when they need horizontal scrolling.
+    document.addEventListener('DOMContentLoaded', () => {
+      const blocks = new ResizeObserver(entries => {
+        for (const {target} of entries) {
+          if (target.scrollWidth > target.clientWidth) {
+            target.tabIndex = 0;
+          } else {
+            target.removeAttribute('tabindex');
+          }
+        }
+      });
+      document.querySelectorAll('.highlight pre').forEach(pre => blocks.observe(pre));
+    });
 
     const syncSidebar = () => {
       const open = sidebar.classList.contains('shift');
@@ -262,7 +279,8 @@
 command names, standalone executables, arguments, and options. In the
 usage lines, angle brackets denote values you supply and square brackets
 enclose optional arguments. For commands you can run on example files,
-see the <a class="reference internal" href="../tutorials/index.html"><span class="doc">tutorials</span></a>.</p>
+see the <a class="reference internal" href="../tutorials/index.html"><span class="doc">tutorials</span></a>.
+For coding sequences, <a class="reference internal" href="../codon-guide.html"><span class="doc">choose a command by question</span></a>.</p>
 <nav class="contents local" id="contents">
 <ul class="simple">
 <li><p><a class="reference internal" href="#general-usage" id="id1">General usage</a></p></li>
@@ -628,11 +646,12 @@ divisible by three.</p>
 <em>-v/--verbose</em>: optional argument to print the GC content of each fasta entry</p>
 </section>
 <section id="codon-matrix">
-<h3>Codon matrix<a class="headerlink" href="#codon-matrix" title="Link to this heading"></a></h3>
+<span id="cmd-codon-matrix"></span><h3>Codon matrix<a class="headerlink" href="#codon-matrix" title="Link to this heading"></a></h3>
 <p>Function names: codon_matrix <br/>
 Command line interface: bk_codon_matrix</p>
 <p>Compare pooled RSCU or observed codon counts across CDS FASTA files.
-See the <a class="reference internal" href="../tutorials/codon-comparisons.html"><span class="doc">worked example</span></a>.</p>
+See the <a class="reference internal" href="../tutorials/codon-comparisons.html"><span class="doc">worked example</span></a>
+or <a class="reference internal" href="../codon-guide.html"><span class="doc">choose a different comparison</span></a>.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>biokit codon_matrix --manifest samples.tsv [--metric rscu|count|aa-count|aa-fraction | --long] [-f tsv|json|yaml]
 </pre></div>
 </div>
@@ -666,7 +685,7 @@ as the <code class="docutils literal notranslate"><span class="pre">*</span></co
 Sample labels and genetic codes are strings in structured output.</p>
 </section>
 <section id="codon-profile">
-<h3>Codon profile<a class="headerlink" href="#codon-profile" title="Link to this heading"></a></h3>
+<span id="cmd-codon-profile"></span><h3>Codon profile<a class="headerlink" href="#codon-profile" title="Link to this heading"></a></h3>
 <p>Function names: codon_profile <br/>
 Command line interface: bk_codon_profile</p>
 <p>Report one row per sample and gene, ordered by their identifiers.
@@ -714,7 +733,7 @@ and 1. A singleton supplies all three quartiles. Unassigned records
 form a separate group. No grouping pools genes across samples.</p>
 </section>
 <section id="codon-contrast">
-<h3>Codon contrast<a class="headerlink" href="#codon-contrast" title="Link to this heading"></a></h3>
+<span id="cmd-codon-contrast"></span><h3>Codon contrast<a class="headerlink" href="#codon-contrast" title="Link to this heading"></a></h3>
 <p>Function names: codon_contrast <br/>
 Command line interface: bk_codon_contrast</p>
 <p>Compare two gene sets separately within each sample. Use the manifest
@@ -739,10 +758,11 @@ within a sample are not independent sample replicates. This command
 makes no significance tests.</p>
 </section>
 <section id="codon-usage-distance">
-<h3>Codon usage distance<a class="headerlink" href="#codon-usage-distance" title="Link to this heading"></a></h3>
+<span id="codon-distance"></span><h3>Codon usage distance<a class="headerlink" href="#codon-usage-distance" title="Link to this heading"></a></h3>
 <p>Function names: codon_usage_distance <br/>
 Command line interface: bk_codon_usage_distance</p>
-<p>Compare all unordered pairs of samples in a <code class="docutils literal notranslate"><span class="pre">codon_matrix</span></code> manifest.</p>
+<p>Compare all unordered pairs of samples in a <code class="docutils literal notranslate"><span class="pre">codon_matrix</span></code> manifest.
+See <a class="reference internal" href="../tutorials/fly-codons.html"><span class="doc">pooled and matched distances in fruit flies</span></a>.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>biokit codon_usage_distance --manifest samples.tsv
   [--min-family N] [--weight equal|coverage] [-f tsv|json|yaml]
 </pre></div>
@@ -775,11 +795,13 @@ sampling noise. Pair-specific support or weights can break the triangle
 inequality. Avoid interpreting these values as evolutionary branch lengths.</p>
 </section>
 <section id="ortholog-codon-usage">
-<h3>Ortholog codon usage<a class="headerlink" href="#ortholog-codon-usage" title="Link to this heading"></a></h3>
+<span id="cmd-ortholog-codon-usage"></span><h3>Ortholog codon usage<a class="headerlink" href="#ortholog-codon-usage" title="Link to this heading"></a></h3>
 <p>Function names: ortholog_codon_usage <br/>
 Command line interface: bk_ortholog_codon_usage</p>
 <p>Use user-supplied orthogroups to compare codon fractions. BioKIT does
-not infer homology, align sequences or test conservation.</p>
+not infer homology, align sequences or test conservation. The
+<a class="reference internal" href="../tutorials/fly-codons.html"><span class="doc">fruit fly tutorial</span></a> supplies a working
+assignment table and shows how to summarize the resulting distances.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>biokit ortholog_codon_usage --manifest samples.tsv --orthogroups assignments.tsv
   [--paralogs exclude|pool] [--min-family N] [--weight equal|coverage] [-f tsv|json|yaml]
 </pre></div>
@@ -803,7 +825,7 @@ Pairs sharing taxa or genes are dependent. Consider ancestry, sequence
 length and background usage before interpreting similarities.</p>
 </section>
 <section id="codon-entropy">
-<h3>Codon entropy<a class="headerlink" href="#codon-entropy" title="Link to this heading"></a></h3>
+<span id="cmd-codon-entropy"></span><h3>Codon entropy<a class="headerlink" href="#codon-entropy" title="Link to this heading"></a></h3>
 <p>Function names: codon_entropy <br/>
 Command line interface: bk_codon_entropy</p>
 <p>Report the distribution of synonymous counts within each sense family.</p>
@@ -824,12 +846,13 @@ Absent families, single-codon families and counts below <code class="docutils li
 these cases. Sparse families tend to underestimate diversity.</p>
 </section>
 <section id="codon-report">
-<h3>Codon report<a class="headerlink" href="#codon-report" title="Link to this heading"></a></h3>
+<span id="cmd-codon-report"></span><h3>Codon report<a class="headerlink" href="#codon-report" title="Link to this heading"></a></h3>
 <p>Function names: codon_report <br/>
 Command line interface: bk_codon_report</p>
 <p>Audit the contents of a <code class="docutils literal notranslate"><span class="pre">codon_matrix</span></code> manifest without changing any
-records. The sample report includes BioKIT’s version and the SHA-256
-digest of the file bytes, including compression where applicable.</p>
+records. See the <a class="reference internal" href="../tutorials/fly-codons.html"><span class="doc">fragment audit</span></a>. The sample
+report includes BioKIT’s version and the SHA-256 digest of the file
+bytes, including compression where applicable.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>biokit codon_report --manifest samples.tsv [--per-gene] [-f tsv|json|yaml]
 </pre></div>
 </div>
@@ -855,7 +878,7 @@ a reason to inspect the annotation. These checks cannot establish the
 correct frame, genetic code, transcript boundaries or biological function.</p>
 </section>
 <section id="codon-correspondence-analysis">
-<h3>Codon correspondence analysis<a class="headerlink" href="#codon-correspondence-analysis" title="Link to this heading"></a></h3>
+<span id="cmd-codon-correspondence"></span><h3>Codon correspondence analysis<a class="headerlink" href="#codon-correspondence-analysis" title="Link to this heading"></a></h3>
 <p>Function names: codon_correspondence <br/>
 Command line interface: bk_codon_correspondence</p>
 <p>Ordinate pooled sense codon counts from at least two samples in a
@@ -892,7 +915,7 @@ interpretation. See <a class="reference external" href="https://pmc.ncbi.nlm.nih
 <a class="reference external" href="https://academic.oup.com/bioinformatics/article/21/4/545/203393">within-group analysis in ade4 and seqinR</a>.</p>
 </section>
 <section id="composition-adjusted-effective-number-of-codons">
-<h3>Composition-adjusted effective number of codons<a class="headerlink" href="#composition-adjusted-effective-number-of-codons" title="Link to this heading"></a></h3>
+<span id="cmd-enc-prime"></span><h3>Composition-adjusted effective number of codons<a class="headerlink" href="#composition-adjusted-effective-number-of-codons" title="Link to this heading"></a></h3>
 <p>Function names: enc_prime <br/>
 Command line interface: bk_enc_prime</p>
 <p>Estimate composition-adjusted ENC (Nc′) per gene or for a whole sample.
@@ -1081,7 +1104,7 @@ saved as a PNG.</p>
 <em>-f/--format</em>: output format (tsv, json, yaml). Default: tsv</p>
 </section>
 <section id="gene-wise-relative-synonymous-codon-usage-grscu">
-<h3>Gene-wise relative synonymous codon usage (gRSCU)<a class="headerlink" href="#gene-wise-relative-synonymous-codon-usage-grscu" title="Link to this heading"></a></h3>
+<span id="cmd-grscu"></span><h3>Gene-wise relative synonymous codon usage (gRSCU)<a class="headerlink" href="#gene-wise-relative-synonymous-codon-usage-grscu" title="Link to this heading"></a></h3>
 <p>Function names: gene_wise_relative_synonymous_codon_usage; gene_wise_rscu; gw_rscu; grscu <br/>
 Command line interface: bk_gene_wise_relative_synonymous_codon_usage; bk_gene_wise_rscu; bk_gw_rscu; bk_grscu</p>
 <p>Calculate pooled RSCU across the input coding sequences, then look up the
@@ -1981,8 +2004,8 @@ Command line interface: bk_single_line_to_multiple_line_fasta; bk_sl2ml</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../tutorials/codon-comparisons.html" class="btn btn-neutral float-left" title="Compare codon usage across samples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../frequently_asked_questions/index.html" class="btn btn-neutral float-right" title="Frequently asked questions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../tutorials/fly-codons.html" class="btn btn-neutral float-left" title="Does pooling genes change codon usage distances?" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../codon-guide.html" class="btn btn-neutral float-right" title="Choose a codon command" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

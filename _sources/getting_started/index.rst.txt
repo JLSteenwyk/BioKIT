@@ -54,4 +54,5 @@ arguments for a single command.
 
 Try the :ref:`Quick Start <biokit-quick-start>` to calculate N50 from
 a downloadable assembly, or :doc:`choose a tutorial </tutorials/index>`
-for your data type.
+for your data type. For coding sequences, start with the
+:doc:`codon command guide </codon-guide>`.

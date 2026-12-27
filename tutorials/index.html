@@ -13,7 +13,7 @@
 
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fe18a077" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a14472ee" />
 
   
     <link rel="shortcut icon" href="../_static/flavicon.png"/>
@@ -81,7 +81,8 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+
+              <p class="caption" role="heading" aria-level="2"><span class="caption-text">Get started</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../getting_started/index.html">Installation</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Tutorials</a><ul>
@@ -94,22 +95,25 @@
 <li class="toctree-l3"><a class="reference internal" href="codon-usage.html">Measure synonymous codon usage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="codon-bias.html">Explore codon bias with ENC and PR2</a></li>
 <li class="toctree-l3"><a class="reference internal" href="codon-comparisons.html">Compare codon usage across samples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fly-codons.html">Does pooling genes change codon usage distances?</a></li>
 </ul>
 </li>
 </ul>
 </li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Use BioKIT</span></p>
+<p class="caption" role="heading" aria-level="2"><span class="caption-text">Use BioKIT</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../usage/index.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../codon-guide.html">Choose a codon command</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../frequently_asked_questions/index.html">Frequently asked questions</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<p class="caption" role="heading" aria-level="2"><span class="caption-text">Project</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Compare tools</a></li>
 </ul>
+
 
         </div>
       </div>
@@ -128,6 +132,20 @@
     const toggle = document.querySelector('.docs-menu-toggle');
     const mobile = window.matchMedia('(max-width: 768px)');
     sidebar.id = 'docs-sidebar';
+
+    // Tab into wide output tables only when they need horizontal scrolling.
+    document.addEventListener('DOMContentLoaded', () => {
+      const blocks = new ResizeObserver(entries => {
+        for (const {target} of entries) {
+          if (target.scrollWidth > target.clientWidth) {
+            target.tabIndex = 0;
+          } else {
+            target.removeAttribute('tabindex');
+          }
+        }
+      });
+      document.querySelectorAll('.highlight pre').forEach(pre => blocks.observe(pre));
+    });
 
     const syncSidebar = () => {
       const open = sidebar.classList.contains('shift');
@@ -198,12 +216,15 @@ content from strand asymmetry and read missing values in JSON output.</p></li>
 </section>
 <section id="coding-sequences">
 <h2>Coding sequences<a class="headerlink" href="#coding-sequences" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="../codon-guide.html"><span class="doc">Choose a codon command</span></a> by the question you want to answer.</p>
 <ul class="simple">
 <li><p id="calculate-relative-synonymous-codon-usage-bias"><a class="reference internal" href="codon-usage.html"><span class="doc">Measure synonymous codon usage</span></a>. Compare the use
 of two codons for the same amino acid in budding yeast.</p>
 </li>
 <li><p><a class="reference internal" href="codon-comparisons.html"><span class="doc">Compare codon usage across samples</span></a>. Read a
 manifest and distinguish an absent family from a zero count.</p></li>
+<li><p><a class="reference internal" href="fly-codons.html"><span class="doc">Compare corresponding genes across 12 fruit flies</span></a>.
+See how pooling counts changes the distance between species.</p></li>
 <li><p id="estimating-codon-optimization"><a class="reference internal" href="codon-usage.html#tutorial-gene-wise-rscu"><span class="std std-ref">Summarize codon usage per gene</span></a>.
 Interpret each gene’s score against the same set of coding sequences.</p>
 </li>
