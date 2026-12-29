@@ -6,6 +6,12 @@ Change log
 
 Major changes to BioKIT are summarized here.
 
+Unreleased
+----------
+
+- Faster codon counting and gRSCU summaries, with the same results.
+  ``grscu`` and ``codon_profile`` gain the most.
+
 1.5.0
 -----
 

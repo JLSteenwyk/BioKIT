@@ -8,6 +8,14 @@ from ...helpers.files import iter_fasta_entries
 here = path.dirname(__file__)
 
 
+def count_codons(sequence: str, table: dict[str, str]) -> Counter[str]:
+    """Count recognized triplets in an in-frame, uppercase RNA sequence."""
+    counts = Counter(map("".join, zip(*[iter(sequence)] * 3)))
+    for triplet in counts.keys() - table.keys():
+        del counts[triplet]
+    return counts
+
+
 class CodingSequence(BaseService):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         self.fasta: str | None = kwargs.get("fasta")
@@ -29,15 +37,11 @@ class CodingSequence(BaseService):
         codon_counts: Counter[str] = Counter()
         if self.fasta is None:
             raise ValueError("fasta cannot be None")
-        valid_codons = set(translation_table.keys())
         for _, seq in iter_fasta_entries(self.fasta):
             sequence = seq.upper().replace("T", "U")
             if len(sequence) % 3 != 0:
                 continue
-            for position in range(0, len(sequence), 3):
-                codon = sequence[position:position + 3]
-                if codon in valid_codons:
-                    codon_counts[codon] += 1
+            codon_counts.update(count_codons(sequence, translation_table))
 
         # calculate rscu
         rscu: dict[str, float | int] = {}

@@ -1,12 +1,11 @@
 from collections import Counter
 from collections.abc import Iterator
 from pathlib import Path
-import statistics as stat
 from typing import Any
 
 from .base import CodingSequence
 from .codon_usage import count_codons
-from .comparative import Row, Table, external_reference, read_genes, scores_for_gene, write_rows
+from .comparative import CodonScores, Row, Table, external_reference, read_genes, write_rows
 from ...helpers.files import iter_fasta_entries
 
 
@@ -18,16 +17,17 @@ class GeneWiseRelativeSynonymousCodonUsage(CodingSequence):
     def reference_rows(self, table: Table, reference: str) -> Iterator[Row]:
         """An explicit reference uses the same coverage rules as codon_profile."""
         assert self.fasta is not None
-        reference_id, scores = external_reference(reference, table)
+        reference_id, reference_scores = external_reference(reference, table)
+        scores = CodonScores(reference_scores)
         for gene, seq in read_genes(Path(self.fasta)):
             counts = count_codons(seq, table) if len(seq) % 3 == 0 else Counter()
-            values = scores_for_gene(counts, scores)
+            scored = scores.summarize(counts)
             yield {
                 "gene_id": gene,
-                "mean_rscu": round(stat.mean(values), 4) if values else None,
-                "median_rscu": round(stat.median(values), 4) if values else None,
-                "stddev_rscu": round(stat.stdev(values), 4) if len(values) >= 2 else (0.0 if values else None),
-                "recognized_codons": counts.total(), "scored_codons": len(values), "reference_id": reference_id,
+                "mean_rscu": round(scored.mean, 4) if scored.mean is not None else None,
+                "median_rscu": round(scored.median, 4) if scored.median is not None else None,
+                "stddev_rscu": round(scored.stdev, 4) if scored.stdev is not None else (0.0 if scored.n else None),
+                "recognized_codons": counts.total(), "scored_codons": scored.n, "reference_id": reference_id,
             }
 
     def run(self) -> None:
@@ -40,32 +40,24 @@ class GeneWiseRelativeSynonymousCodonUsage(CodingSequence):
             return
 
         # get rscu values
-        rscu = self.calculate_rscu(translation_table)
+        rscu = CodonScores(self.calculate_rscu(translation_table))
 
         gw_rscu: list[tuple[str, float, float, float]] = []
-        translation_table_keys = set(translation_table.keys())
         if self.fasta is None:
             raise ValueError("fasta cannot be None")
         for seq_id, seq in iter_fasta_entries(self.fasta):
             sequence = seq.upper().replace("T", "U")
             if len(sequence) % 3 != 0:
                 continue
-            rscus_curr_gene: list[float] = []
-            for position in range(0, len(sequence), 3):
-                codon = sequence[position:position + 3]
-                if codon in translation_table_keys:
-                    rscus_curr_gene.append(float(rscu[codon]))
-            if not rscus_curr_gene:
+            summary = rscu.summarize(count_codons(sequence, translation_table))
+            if summary.mean is None or summary.median is None:
                 continue
-            if len(rscus_curr_gene) >= 2:
-                std_dev = round(stat.stdev(rscus_curr_gene), 4)
-            else:
-                std_dev = 0.0
+            std_dev = round(summary.stdev, 4) if summary.stdev is not None else 0.0
             gw_rscu.append(
                 (
                     seq_id,
-                    round(stat.mean(rscus_curr_gene), 4),
-                    round(stat.median(rscus_curr_gene), 4),
+                    round(summary.mean, 4),
+                    round(summary.median, 4),
                     std_dev,
                 )
             )

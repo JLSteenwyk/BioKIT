@@ -1,11 +1,12 @@
 """Input contracts and table output shared by the comparative CDS commands."""
 
 from collections import Counter
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Mapping
 import csv
 from dataclasses import dataclass
 import gzip
 import json
+from math import isqrt
 from pathlib import Path
 import shutil
 import sys
@@ -14,8 +15,7 @@ from typing import TextIO
 
 from Bio.SeqIO.FastaIO import SimpleFastaParser
 
-from .base import CodingSequence
-from .codon_usage import count_codons
+from .base import CodingSequence, count_codons
 
 
 type Row = dict[str, str | int | float | None]
@@ -230,6 +230,64 @@ def external_reference(filename: str, table: Table) -> tuple[str, dict[str, floa
     return "file:" + path.name, scores
 
 
-def scores_for_gene(counts: Counter[str], scores: dict[str, float]) -> list[float]:
-    """Weight each recognized triplet by its number of occurrences."""
-    return [scores[c] for c, n in counts.items() if c in scores for _ in range(n)]
+@dataclass
+class ScoreSummary:
+    """Unrounded statistics of the scores of every scored codon in a gene."""
+
+    n: int
+    mean: float | None = None
+    median: float | None = None
+    stdev: float | None = None
+
+
+class CodonScores:
+    """Summarize codon scores from counts, without listing one score per triplet.
+
+    A float is an integer divided by a power of two. Scaling all scores to one
+    denominator makes the sums exact, so results equal those of the statistics
+    module for the full list of scores.
+    """
+
+    def __init__(self, scores: Mapping[str, float]) -> None:
+        self.scores = {codon: float(score) for codon, score in scores.items()}
+        ratios = {codon: score.as_integer_ratio() for codon, score in self.scores.items()}
+        self.denominator = max((d for _, d in ratios.values()), default=1)
+        self.scaled = {codon: n * (self.denominator // d) for codon, (n, d) in ratios.items()}
+
+    def summarize(self, counts: Counter[str]) -> ScoreSummary:
+        """Weight each scored codon by its number of occurrences."""
+        scored = [(self.scores[c], self.scaled[c], n) for c, n in counts.items() if c in self.scores]
+        size = sum(n for _, _, n in scored)
+        if not size:
+            return ScoreSummary(0)
+        total = sum(value * n for _, value, n in scored)
+        summary = ScoreSummary(size, mean=total / (size * self.denominator))
+
+        scored.sort()
+        middle: list[float] = []
+        for position in ((size - 1) // 2, size // 2):
+            for score, _, n in scored:
+                if position < n:
+                    middle.append(score)
+                    break
+                position -= n
+        summary.median = middle[0] if size % 2 else (middle[0] + middle[1]) / 2
+
+        if size > 1:
+            squares = sum(value * value * n for _, value, n in scored)
+            summary.stdev = _sqrt_ratio(
+                size * squares - total * total, size * (size - 1) * self.denominator ** 2,
+            )
+        return summary
+
+
+def _sqrt_ratio(n: int, d: int) -> float:
+    """Correctly rounded square root of n / d, as used by statistics.stdev."""
+    # Keep well over the 53 bits of a float, and mark any remainder in the last
+    # bit, so that the division below is the only rounding.
+    shift = max(0, (130 - n.bit_length() + d.bit_length()) // 2)
+    n <<= 2 * shift
+    root = isqrt(n // d)
+    if root * root * d != n:
+        root |= 1
+    return root / (1 << shift)
