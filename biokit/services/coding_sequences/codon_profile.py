@@ -6,8 +6,8 @@ from collections.abc import Iterator
 import statistics
 
 from .comparative import (
-    CodonObservations, Row, Table, external_reference, labeled_genes, pooled_counts, read_labels,
-    read_manifest, reference_scores, scores_for_gene, write_rows,
+    CodonObservations, CodonScores, Row, Table, external_reference, labeled_genes, pooled_counts, read_labels,
+    read_manifest, reference_scores, write_rows,
 )
 from .effective_number_of_codons import EffectiveNumberOfCodons as ENC
 
@@ -25,7 +25,7 @@ def gc_thirds(counts: Counter[str]) -> float | None:
 
 
 def gene_measurements(
-    seq: str, table: Table, families: dict[str, list[str]], scores: dict[str, float],
+    seq: str, table: Table, families: dict[str, list[str]], scores: CodonScores,
 ) -> Row:
     """GC by position includes all characters. Codon metrics require a complete frame."""
     flags: list[str] = []
@@ -46,10 +46,10 @@ def gene_measurements(
     elif not synonymous:
         flags.append("no_synonymous_codons")
 
-    values = scores_for_gene(counts, scores)
-    if len(values) < counts.total():
+    scored = scores.summarize(counts)
+    if scored.n < counts.total():
         flags.append("missing_reference_family")
-    if not values:
+    if not scored.n:
         flags.append("no_scored_codons")
     enc = ENC._compute_enc(sense, families) if sense else None
     if enc is None:
@@ -57,11 +57,11 @@ def gene_measurements(
     return {
         "length_nt": len(seq), "recognized_codons": counts.total(),
         "sense_codons": sense.total(), "synonymous_codons": synonymous.total(),
-        "scored_codons": len(values), "unknown_triplets": unrecognized,
+        "scored_codons": scored.n, "unknown_triplets": unrecognized,
         "internal_stops": internal, "terminal_stop": terminal,
         "gc1": gc(seq[::3]), "gc2": gc(seq[1::3]), "gc3_all": gc(seq[2::3]),
         "gc3_sense": gc_thirds(sense), "gc3s": gc_thirds(synonymous),
-        "mean_grscu": round(statistics.mean(values), 4) if values else None,
+        "mean_grscu": round(scored.mean, 4) if scored.mean is not None else None,
         "enc": round(enc, 4) if enc is not None else None,
         "flags": ",".join(flags) or "ok",
     }
@@ -100,12 +100,15 @@ class CodonProfile:
     def rows(self) -> Iterator[Row]:
         samples, table = read_manifest(self.args.manifest)
         labels = read_labels(self.args.groups, samples, "group") if self.args.groups else {}
-        external = external_reference(self.args.reference, table) if self.args.reference else None
+        external = None
+        if self.args.reference:
+            external_id, external_scores = external_reference(self.args.reference, table)
+            external = external_id, CodonScores(external_scores)
         families = ENC._synonymous_families(table)
         for sample in samples:
             if external is None:
                 reference_id = "sample:" + sample.sample_id
-                scores = reference_scores(pooled_counts(sample.fasta, table), table)
+                scores = CodonScores(reference_scores(pooled_counts(sample.fasta, table), table))
             else:
                 reference_id, scores = external
 

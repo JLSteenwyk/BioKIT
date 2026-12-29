@@ -2,21 +2,11 @@ from collections import Counter
 from collections.abc import Iterator
 from typing import Any
 
-from .base import CodingSequence
+from .base import CodingSequence, count_codons
 from ...helpers.files import iter_fasta_entries
 
 
 FIELD_ORDER = ["codon", "amino_acid", "count", "per_thousand", "fraction", "rscu"]
-
-
-def count_codons(sequence: str, table: dict[str, str]) -> Counter[str]:
-    """Count recognized triplets in an in-frame, uppercase RNA sequence."""
-    counts: Counter[str] = Counter()
-    for position in range(0, len(sequence), 3):
-        codon = sequence[position:position + 3]
-        if codon in table:
-            counts[codon] += 1
-    return counts
 
 
 class CodonUsage(CodingSequence):
